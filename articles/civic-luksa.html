@@ -1,1 +1,1624 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="BAWAL DAW MAGSAYA KAPAG NAGLULUKSA?—ANG MAKITID NA PAGTINGIN NG ILAN SA PAGLULUKSA. Isang fact-based na Civic Explainer tungkol sa grief, mourning, kulturang Pilipino, social expectations, resilience, positive emotions habang nagluluksa, at pagkakaiba ng paggalang sa tradisyon at pagdidikta ng emosyon."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-luksa.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-luksa.html"
+  >
+
+  <title>BAWAL DAW MAGSAYA KAPAG NAGLULUKSA?—ANG MAKITID NA PAGTINGIN NG ILAN SA PAGLULUKSA | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          BAWAL DAW MAGSAYA KAPAG NAGLULUKSA?—ANG MAKITID NA PAGTINGIN NG ILAN SA PAGLULUKSA
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-luksa.png"
+            alt="Simbolikong visual ng pagluluksa na nagpapakita ng isang babaeng nakangiti habang yakap ang larawan ng yumao, napapalibutan ng mga kamay at imahe ng lamay, bilang representasyon ng pagdadalamhati, alaala, pakikiramay, at katotohanang hindi kailangang puro lungkot ang bawat sandali ng pagluluksa."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            Minsan, hindi pa nga natin alam kung gaano kabigat ang pinagdaraanan ng isang taong namatayan, hinahatulan na natin siya dahil lamang sa nakita nating masayang sandali sa kanyang buhay.
+          </p>
+
+          <p>
+            Kapag umiiyak, tunay na nagluluksa.<br>
+            Kapag tumatawa, parang walang namatayan.<br>
+            Kapag bumalik agad sa trabaho, parang walang pakialam.<br>
+            Kapag namasyal o nakipagkasiyahan, ipokrito at walang respeto sa yumao.
+          </p>
+
+          <p>
+            Para bang may itinakdang dami ng luhang kailangang ibuhos, antas ng lungkot na kailangang ipakita, at haba ng panahong kailangang ipagkait sa sarili ang kasiyahan upang mapatunayang tunay ang pagmamahal sa taong nawala.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa ganitong pagtingin, hindi na lamang ang sakit ng pagkawala ang kailangang harapin ng mga naulila. Kailangan pa nilang patunayan sa ibang tao na sapat ang kanilang pagdurusa.
+            </p>
+          </blockquote>
+
+          <p>
+            Pero saan ba talaga nakabatay ang ganitong pamantayan? Sa kultura nating mga Pilipino, sa siyentipikong pag-unawa sa pagdadalamhati, o sa personal na inaasahan lamang ng ilan kung paano dapat magluksa ang kapwa?
+          </p>
+
+          <p>
+            May iisang tamang paraan ba ng pagluluksa? Ang kalungkutan lamang ba ang tunay na pagpapakita nito? At maituturing bang kawalan ng pagmamahal o paglapastangan sa yumao ang muling pagdanas ng kasiyahan?
+          </p>
+
+          <p>
+            Upang masagot ang mga tanong na ito, mahalagang balikan ang sarili nating kultura, unawain ang likas na pagkakaiba-iba ng karanasan ng mga naulila, at suriin kung ano talaga ang ipinakikita ng mga dekada ng pananaliksik tungkol sa pagluluksa.
+          </p>
+
+          <h2>
+            ANG PAGLULUKSA SA KULTURANG PILIPINO
+          </h2>
+
+          <p>
+            Malalim ang pagpapahalaga nating mga Pilipino sa pamilya, pakikipagkapwa at pakikiramay.
+          </p>
+
+          <p>
+            Sa maraming pamayanang Pilipino, ang pagkamatay ng isang tao ay hindi lamang personal na karanasan ng naulila. Isa rin itong pangyayaring pinagsasaluhan ng mga kamag-anak, kaibigan, kapitbahay at komunidad.
+          </p>
+
+          <p>
+            Dito nakaugat ang mga tradisyon ng paglalamay, pag-aabuloy, pagdarasal, pasiyam, ikaapatnapung araw, babang-luksa at iba pang paraan ng paggunita sa yumao.
+          </p>
+
+          <p>
+            Mahalaga ang mga tradisyong ito hindi lamang bilang pagpapakita ng respeto sa namatay, kundi bilang paraan ng pagdamay sa mga naiwan.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Mary Joyce G. Gamad at mga kasama na <em>The Lived Experiences of Bereaved Filipino Families of the Deceased Due to the COVID-19 Pandemic</em>, na unang inilathala noong 2022, binigyang-diin ang malaking papel ng ugnayan sa kapwa, kultura at paniniwalang panrelihiyon sa pagharap ng mga pamilyang Pilipino sa pagkawala ng mahal sa buhay.
+          </p>
+
+          <p>
+            Nang malimitahan ang mga nakasanayang ritwal dahil sa pandemya, naging mas komplikado para sa mga kalahok ang kanilang pagdadalamhati.
+          </p>
+
+          <p>
+            Ipinapakita nito kung gaano kahalaga ang mga tradisyon at presensya ng kapwa.
+          </p>
+
+          <p>
+            Ngunit hindi ibig sabihin na ang pagsunod sa isang partikular na tradisyon ang tanging katibayan ng tunay na pagluluksa.
+          </p>
+
+          <p>
+            Magkakaiba ang relihiyon, rehiyon, nakagisnang kaugalian at personal na paniniwala ng mga Pilipino. Maging ang paraan at tagal ng ating mga ritwal sa pagluluksa ay hindi magkakapareho.
+          </p>
+
+          <p>
+            May mga pamantayang pangkultura at panrelihiyon sa pagpapahayag ng pagluluksa. Ngunit ang mga pamantayang ito ay hindi awtomatikong sukatan ng lalim ng personal na pagdadalamhati, pagmamahal o respeto sa yumao.
+          </p>
+
+          <blockquote>
+            <p>
+              May mga nakasanayang paraan ng pagluluksa sa ating kultura, ngunit hindi nangangahulugang may iisang wastong paraan ng pagdadalamhati ang bawat Pilipino.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG KONTRADIKSYON SA SARILI NATING MGA NAKASANAYAN
+          </h2>
+
+          <p>
+            Pagmasdan natin ang isang karaniwang lamay sa Pilipinas.
+          </p>
+
+          <p>
+            May umiiyak. May nagdarasal. May tahimik na nakaupo sa tabi ng kabaong.
+          </p>
+
+          <p>
+            Pero mayroon ding nagkukuwentuhan, nagtatawanan, nagkakape, nagsasalo-salo sa pagkain at nagbabalik-tanaw sa masasayang alaala ng yumao.
+          </p>
+
+          <p>
+            Minsan, ang mismong pamilya ng namatay ang nakikitawa habang ikinukuwento ang mga nakatutuwang karanasan nila kasama ang kanilang mahal sa buhay.
+          </p>
+
+          <p>
+            Hindi bago sa ating kultura ang ganitong tagpo.
+          </p>
+
+          <p>
+            Sa pananaliksik ni Noreen H. Sapalo na inilathala sa <em>Plaridel Journal</em> noong 2024, tinalakay ang mga naunang obserbasyong antropolohikal nina Mary Catherine Bateson noong 1968 at Maria Caridad Isidro noong 1978 tungkol sa pagluluksa ng mga Pilipino.
+          </p>
+
+          <p>
+            Naitala na noon pa man ang sabayang pag-iral ng pakikiramay, pakikisalamuha, mga laro at iba pang gawaing panlipunan sa paligid ng lamay. Ang lamay ay nagiging pagkakataon din ng muling pagsasama-sama ng mga kamag-anak at kaibigan.
+          </p>
+
+          <p>
+            Ilang dekada nang dokumentado sa mga pag-aaral ng ating kultura na ang pagluluksa at pakikisalamuha ay hindi kinakailangang magkasalungat.
+          </p>
+
+          <p>
+            Kung ang pagtawa at pagsasalo-salo ay awtomatikong kawalan ng respeto sa yumao, ilang henerasyon na pala ng mga Pilipino ang hindi marunong magluksa?
+          </p>
+
+          <p>
+            Kung katibayan ng kawalan ng pagmamahal ang isang sandali ng kasiyahan, paano natin ipaliliwanag ang masasayang alaala at kuwentuhang bahagi mismo ng ating mga lamay?
+          </p>
+
+          <blockquote>
+            <p>
+              Maging sa mga nakadokumentong tradisyon ng ating kultura, makikita na hindi kailangang puro lungkot ang bawat sandali ng pagluluksa.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAGKAIBA ANG NARARAMDAMAN AT ANG PARAAN NG PAGPAPAKITA NITO
+          </h2>
+
+          <p>
+            Sa psychology at bereavement research, mahalagang maunawaan ang pagkakaiba ng tatlong konsepto:
+          </p>
+
+          <p>
+            <strong>Bereavement</strong> — ang kalagayan o panahon ng pagharap sa pagkawala ng isang mahal sa buhay dahil sa kamatayan.
+          </p>
+
+          <p>
+            <strong>Grief</strong> — ang personal na tugon sa pagkawala, kabilang ang emosyonal, sikolohikal at pisikal na karanasan ng isang tao.
+          </p>
+
+          <p>
+            <strong>Mourning</strong> — ang panlabas at panlipunang pagpapahayag ng pagdadalamhati, kabilang ang mga ritwal at kaugaliang hinuhubog ng kultura, relihiyon at lipunang kinabibilangan.
+          </p>
+
+          <p>
+            Magkakaugnay ang tatlong ito, ngunit hindi sila iisang bagay.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang nakikita nating pagpapakita ng pagluluksa ay hindi kumpletong larawan ng pinagdaraanan ng isang tao.
+            </p>
+          </blockquote>
+
+          <p>
+            May mga taong umiiyak sa harap ng iba. May mga taong umiiyak lamang kapag nag-iisa.<br>
+            May mga naghahanap ng katahimikan. May mga naghahanap ng kasama.<br>
+            May mga pansamantalang humihinto sa kanilang mga gawain. May mga kumakapit sa nakasanayang gawain upang makayanan ang bigat ng pagkawala.<br>
+            May mga gustong pag-usapan ang nangyari. May mga hindi pa handang magsalita tungkol dito.
+          </p>
+
+          <p>
+            Ayon sa American Psychological Association, magkakaiba ang reaksyon ng mga tao sa pagkamatay ng mahal sa buhay, maging ang kanilang paraan ng pagharap dito. Wala ring iisang normal na haba ng panahon para sa pagdadalamhati.
+          </p>
+
+          <p>
+            Ang nakikita natin sa mukha ng isang tao ay hindi sapat na batayan upang sukatin ang bigat ng kanyang pinagdaraanan.
+          </p>
+
+          <h2>
+            ANO ANG SINASABI NG AKTWAL NA RESEARCH?
+          </h2>
+
+          <p>
+            Noong 2002, inilathala nina George Bonanno at mga kasama ang isang pag-aaral sa <em>Journal of Personality and Social Psychology</em> na sumubaybay sa 205 indibidwal.
+          </p>
+
+          <p>
+            May datos ang mga mananaliksik mula sa mga kalahok bago pa mamatay ang kanilang asawa, at muli silang sinuri anim at labingwalong buwan pagkatapos ng pagkawala.
+          </p>
+
+          <p>
+            Limang magkakaibang pattern ng pagharap sa pagkawala ang natukoy:
+          </p>
+
+          <ul>
+            <li>
+              Karaniwang pagdadalamhati na humuhupa sa paglipas ng panahon.
+            </li>
+
+            <li>
+              Matagal at mabigat na pagdadalamhati.
+            </li>
+
+            <li>
+              Patuloy na depresyon na naroroon na bago pa ang pagkawala.
+            </li>
+
+            <li>
+              Pagbuti ng kalagayan mula sa dating depresyon.
+            </li>
+
+            <li>
+              Resilience, o pagpapanatili ng relatibong matatag na sikolohikal na kalagayan sa kabila ng pagkawala.
+            </li>
+          </ul>
+
+          <p>
+            Mahalaga ang natuklasang ito dahil ipinapakita nitong hindi lahat ng nawalan ng mahal sa buhay ay dumaraan sa iisang antas, haba o daloy ng pagdurusa.
+          </p>
+
+          <p>
+            Ang resilience ay hindi awtomatikong pagtanggi sa nangyari. Hindi rin ito katibayan na mababaw ang naging ugnayan sa yumao.
+          </p>
+
+          <p>
+            Hindi kailangang maging lubos na wasak ang isang tao para masabing tunay ang kanyang pagmamahal at pangungulila.
+          </p>
+
+          <p>
+            Hindi rin ibig sabihin na mas mahina ang taong mas matagal o mas mabigat magdala ng lungkot.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi paligsahan sa pagtitiis ang pagluluksa.
+            </p>
+          </blockquote>
+
+                            <h2>
+            MAGKAIBA ANG PAGGALANG SA TRADISYON AT PAGDIDIKTA NG EMOSYON
+          </h2>
+
+          <p>
+            Hindi nangangahulugan ang pagkakaiba-iba ng pagluluksa na lahat ng kilos ay awtomatikong angkop o katanggap-tanggap.
+          </p>
+
+          <p>
+            Mahalaga pa rin ang respeto sa yumao, pagiging sensitibo sa naulilang pamilya, pagsasaalang-alang sa lugar at pagkakataon, at pagtupad sa mga pananagutang mayroon tayo.
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang magkakapareho ang lahat ng sitwasyong nagpapakita ng kasiyahan habang nagluluksa.
+          </p>
+
+          <p>
+            Magkakaiba ang konteksto ng pagtatawanan sa lamay, pagbabalik sa trabaho, pamamasyal habang may lamay at pagdalo sa isang selebrasyon.
+          </p>
+
+          <p>
+            Ang kaangkupan ng bawat kilos ay dapat suriin batay sa pagkakataon, ugnayan sa yumao, kalagayan ng naulilang pamilya at mga pananagutang mayroon ang taong sangkot.
+          </p>
+
+          <p>
+            Ngunit ang pagkakaroon mismo ng isang masayang sandali ay hindi sapat na ebidensiya upang ideklarang hindi tunay ang kanyang pagluluksa.
+          </p>
+
+          <p>
+            Makatarungang punahin ang tahasang pangungutya sa namatay, sadyang pambabastos sa seremonya o pagpapabaya sa isang malinaw na pananagutan.
+          </p>
+
+          <p>
+            Maaari ring pag-usapan kung ang isang partikular na kilos ay sensitibo sa kalagayan ng mga naulila.
+          </p>
+
+          <p>
+            Ngunit kailangang malinaw ang pagkakaiba.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagsasabing hindi angkop ang isang kilos sa partikular na pagkakataon ay iba sa pagdedeklarang hindi tunay ang pagmamahal o pagluluksa ng taong gumawa nito.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang una ay pagsusuri sa isang kilos batay sa konteksto.
+          </p>
+
+          <p>
+            Ang ikalawa ay paghatol sa panloob na damdaming hindi natin lubos na nalalaman.
+          </p>
+
+          <blockquote>
+            <p>
+              May mga pamantayan sa pagpapakita ng respeto sa yumao, ngunit walang iisang pamantayan ng pagdurusa na kailangang matugunan upang masabing tunay ang pagluluksa.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi kailangang isantabi ang tradisyon upang igalang ang pagkakaiba-iba ng pagdadalamhati.
+          </p>
+
+          <p>
+            At hindi kailangang diktahan ang emosyon ng ibang tao upang mapanatili ang respeto sa tradisyon.
+          </p>
+
+          <h2>
+            ANG TUNAY NA DIWA NG PAKIKIRAMAY
+          </h2>
+
+          <p>
+            Sa Sikolohiyang Pilipino, na tinalakay nina Rogelia Pe-Pua at Elizabeth Protacio-Marcelino noong 2000 mula sa mga kaisipan ni Virgilio Enriquez, sentral ang konsepto ng kapwa at mahalaga ang pakikiramdam sa ating pakikipag-ugnayan sa ibang tao.
+          </p>
+
+          <p>
+            Ang pagkilala sa pagkatao ng kapwa at pagiging sensitibo sa kanyang kalagayan ay mahalagang bahagi ng ating kultura.
+          </p>
+
+          <p>
+            Kung ilalapat natin ang mga pagpapahalagang ito sa usapin ng pagluluksa, dito rin dapat nakaugat ang pakikiramay.
+          </p>
+
+          <p>
+            Hindi sa pagbabantay kung gaano kadalas umiyak ang naulila.<br>
+            Hindi sa pagbibilang ng araw bago siya muling ngumiti.<br>
+            Hindi sa paghahanap ng ebidensiya kung sapat ba ang kanyang pagdurusa.
+          </p>
+
+          <blockquote>
+            <p>
+              Kundi sa pag-unawa, pagdamay at pagbibigay ng puwang upang harapin niya ang pagkawala sa paraang naaayon sa kanyang kalagayan.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang taong umiiyak ay nangangailangan ng pag-unawa.
+          </p>
+
+          <p>
+            Ang taong tahimik ay nangangailangan din nito.
+          </p>
+
+          <p>
+            Maging ang taong nakikita nating nakangiti at patuloy na namumuhay ay hindi nawawalan ng karapatang makatanggap ng parehong pag-unawa.
+          </p>
+
+          <p>
+            At kapag ang bigat ng pagdadalamhati ay patuloy na nakahahadlang sa pang-araw-araw na pamumuhay, ang paghingi ng propesyonal na tulong ay hindi rin kahinaan o pagkukulang.
+          </p>
+
+          <h2>
+            HINDI KAILANGANG MAMATAY RIN ANG BUHAY NG MGA NAIWAN
+          </h2>
+
+          <p>
+            May karapatang umiyak ang taong nagluluksa.
+          </p>
+
+          <p>
+            May karapatan din siyang tumawa, magpahinga, magtrabaho, makipagkaibigan, mamasyal, makaranas ng kasiyahan at magpatuloy sa buhay.
+          </p>
+
+          <p>
+            Hindi nawawala ang pagmamahal dahil lamang hindi na umiikot sa pagdurusa ang bawat sandali ng kanyang araw.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi pagtataksil sa yumao ang muling pagharap sa buhay.
+            </p>
+          </blockquote>
+
+          <p>
+            At hindi natin kailangang gawing habambuhay na parusa ang pagkawala ng isang mahal sa buhay para mapatunayan kung gaano natin siya kamahal.
+          </p>
+
+          <p>
+            Sukatan ba talaga ng respeto sa namatay ang dami ng luha, haba ng panahong hindi sumaya, o bigat ng pagdurusang nakikita ng ibang tao?
+          </p>
+
+          <p>
+            O baka ang ipinipilit nating pamantayan ay hindi na tungkol sa kapakanan ng nagluluksa, kundi sa kagustuhan nating makita silang magdusa sa paraang itinuturing nating katanggap-tanggap?
+          </p>
+
+          <blockquote>
+            <p>
+              ANG TUNAY NA PAGLULUKSA AY HINDI NASUSUKAT SA KUNG GAANO KAWASAK ANG BUHAY NG MGA NAIWAN.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi pakikiramay ang pagdidikta kung gaano dapat magdusa ang kapwa.
+          </p>
+
+          <p>
+            At hindi paglapastangan sa yumao ang patuloy na pamumuhay ng mga naiwan.
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYANG SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li class="source-group-title">
+              <strong>Kultura at lipunang Pilipino:</strong>
+            </li>
+
+            <li>
+              Sapalo, N.H. (2024). <em>Encountering Death on Facebook: A Digital Ethnography of Pandemic Deaths and Online Mourning.</em> Plaridel, 21(2), 207–244.
+              <a
+                href="https://doi.org/10.52518/2023-01sapalo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.52518/2023-01sapalo
+              </a>
+            </li>
+
+            <li>
+              Gamad, M.J.G., et al. (2022, online publication; 2025 journal issue). <em>The Lived Experiences of Bereaved Filipino Families of the Deceased Due to the COVID-19 Pandemic.</em> OMEGA – Journal of Death and Dying.
+              <a
+                href="https://doi.org/10.1177/00302228221129669"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/00302228221129669
+              </a>
+            </li>
+
+            <li>
+              Sadian-Cercado, Ruth Edisel Rylle B. (2021). <em>How Meanings Aid Coping among Bereaved Spouses of Eastern Visayas, Philippines.</em> Philippine Journal of Social Sciences and Humanities, 26, 16–32.
+              <a
+                href="https://pjssh.upv.edu.ph/how-meanings-aid-coping-among-bereaved-spouses-of-eastern-visayas-philippines/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pjssh.upv.edu.ph/how-meanings-aid-coping-among-bereaved-spouses-of-eastern-visayas-philippines/
+              </a>
+            </li>
+
+            <li>
+              Cabañero, M.K.F. &amp; Guison-Bautista, M.T.T. (2025, online publication). <em>Virtual Mourning: How Filipinos Utilize Facebook to Express Grief and Seek Support – A Hermeneutic Phenomenological Study.</em> OMEGA – Journal of Death and Dying.
+              <a
+                href="https://doi.org/10.1177/00302228251331343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/00302228251331343
+              </a>
+            </li>
+
+            <li>
+              Pe-Pua, R. &amp; Protacio-Marcelino, E.A. (2000). <em>Sikolohiyang Pilipino (Filipino Psychology): A Legacy of Virgilio G. Enriquez.</em> Asian Journal of Social Psychology.
+              <a
+                href="https://doi.org/10.1111/1467-839X.00054"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/1467-839X.00054
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>Psychology at bereavement research:</strong>
+            </li>
+
+            <li>
+              American Psychological Association (2020). <em>Grief: Coping with the Loss of Your Loved One.</em>
+              <a
+                href="https://www.apa.org/topics/families/grief"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.apa.org/topics/families/grief
+              </a>
+            </li>
+
+            <li>
+              National Cancer Institute. <em>Grief, Bereavement, and Coping With Loss (PDQ®) – Health Professional Version.</em>
+              <a
+                href="https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/bereavement-hp-pdq"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/bereavement-hp-pdq
+              </a>
+            </li>
+
+            <li>
+              Bonanno, G.A., et al. (2002). <em>Resilience to Loss and Chronic Grief: A Prospective Study from Preloss to 18-Months Postloss.</em> Journal of Personality and Social Psychology.
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/12416919/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/12416919/
+              </a>
+            </li>
+
+            <li>
+              Stroebe, M. &amp; Schut, H. (1999). <em>The Dual Process Model of Coping with Bereavement: Rationale and Description.</em> Death Studies.
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/10848151/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/10848151/
+              </a>
+            </li>
+
+            <li>
+              Fiore, J. (2021). <em>A Systematic Review of the Dual Process Model of Coping with Bereavement (1999–2016).</em> OMEGA – Journal of Death and Dying.
+              <a
+                href="https://doi.org/10.1177/0030222819893139"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/0030222819893139
+              </a>
+            </li>
+
+            <li>
+              Keltner, D. &amp; Bonanno, G.A. (1997). <em>A Study of Laughter and Dissociation: Distinct Correlates of Laughter and Smiling During Bereavement.</em> Journal of Personality and Social Psychology.
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/9325589/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/9325589/
+              </a>
+            </li>
+
+            <li>
+              Stroebe, M., Schut, H. &amp; Boerner, K. (2017). <em>Cautioning Health-Care Professionals: Bereaved Persons Are Misguided Through the Stages of Grief.</em> OMEGA – Journal of Death and Dying.
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/28355991/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/28355991/
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
