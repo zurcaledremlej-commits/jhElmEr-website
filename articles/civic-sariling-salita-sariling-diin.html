@@ -1,1 +1,1981 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="SARILING SALITA, SARILING DIIN? — ANG LEGAL NA BIGAT NG MGA RECORDED STATEMENT. Isang fact-based na Civic Explainer tungkol sa admissibility, probative value at sufficiency ng recorded statements, admissions at confessions, authentication ng video, context, sarcasm, corroboration, burden of proof, reasonable doubt, at legal na pananagutan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-sariling-salita-sariling-diin.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-sariling-salita-sariling-diin.html"
+  >
+
+  <title>SARILING SALITA, SARILING DIIN? — ANG LEGAL NA BIGAT NG MGA RECORDED STATEMENT | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          SARILING SALITA, SARILING DIIN? — ANG LEGAL NA BIGAT NG MGA RECORDED STATEMENT
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-sariling-salita-sariling-diin.png"
+            alt="Simbolikong visual ng recorded statements na nagpapakita ng bibig sa sirang salamin, mga piraso ng film strip, timbangan ng katarungan, magkasalungat na mukha at mga kamay na humahawak ng video clips, bilang representasyon ng sariling pahayag, konteksto, interpretasyon, ebidensiya, at legal na bigat ng mga naitalang salita."
+          >
+
+        </div>
+
+            </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            Sa isang kasong kriminal, hindi lamang ang mga pahayag ng mga testigo ang maaaring gamitin laban sa isang akusado. Maging ang sarili niyang mga sinabi sa isang interview, press conference o pampublikong pagtitipon, kahit maraming taon na ang nakalipas, ay maaaring magkaroon ng legal na bigat.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit magkaiba ang patunay na sinabi ng isang tao ang isang bagay at ang patunay na talagang ginawa niya, iniutos niya o nilayon niya ang kanyang sinabi.
+            </p>
+          </blockquote>
+
+          <p>
+            May mga taong kapag nakapanood ng video ng isang akusado na tila umaamin, nag-uutos o nagkukuwento tungkol sa isang krimen, itinuturing agad itong sapat na patunay ng pagkakasala.
+          </p>
+
+          <p>
+            Mayroon din namang agad binabalewala ang ganitong ebidensya sa pagsasabing biro lamang, sarcasm, pagmamalabis o pahayag na binigyan ng maling kahulugan.
+          </p>
+
+          <p>
+            Ngunit hindi ang bilis ng ating paghusga o ang bilis ng ating pagbibigay ng dahilan ang nagtatakda sa legal na bigat ng isang pahayag.
+          </p>
+
+          <blockquote>
+            <p>
+              Maaari bang gamitin laban sa isang akusado ang sarili niyang mga sinabi kahit hindi ito ginawa sa loob ng korte o sa ilalim ng panunumpa?
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Legally valid bang argumento ang pagsasabing nagbibiro lamang siya? At kailan nagiging sapat na batayan ang isang recorded statement upang mapatunayan ang kanyang legal na pananagutan?
+            </p>
+          </blockquote>
+
+          <p>
+            Upang masagot ang mga tanong na ito, mahalagang maunawaan kung paano tinatanggap, sinusuri at binibigyan ng bigat ng korte ang mga naitalang pahayag bilang ebidensya.
+          </p>
+
+          <h2>
+            ANG VIDEO AY MAAARING MAGING EBIDENSYA
+          </h2>
+
+          <p>
+            Hindi kailangang sa loob ng korte sinabi ang isang pahayag upang magkaroon ito ng legal na kabuluhan.
+          </p>
+
+          <p>
+            Ang mga kusang-loob na pahayag sa media interview, press conference, pampublikong pagtitipon at iba pang pagkakataon ay maaaring gamitin bilang ebidensya laban sa mismong taong nagsabi nito, alinsunod sa umiiral na batas at rules of evidence.
+          </p>
+
+          <p>
+            Sa Pilipinas, sa ilalim ng Rule 130, Section 2 ng 2019 Amendments to the Revised Rules on Evidence, kinikilala bilang documentary evidence ang mga recording, larawan at iba pang materyal na naglalaman ng mga salita, tunog o katumbas na impormasyon kapag iniharap upang patunayan ang kanilang nilalaman.
+          </p>
+
+          <p>
+            Saklaw nito ang audio at video recordings na iniharap para sa naturang layunin.
+          </p>
+
+          <p>
+            Kinikilala rin sa Sections 27 at 34 ng parehong Rule ang admission at confession.
+          </p>
+
+          <p>
+            May pagkakaiba ang dalawa.
+          </p>
+
+          <p>
+            Ang admission ay maaaring isang pahayag, kilos o omission na may kaugnayan sa isang katotohanang relevant sa kaso at maaaring gamitin bilang ebidensya laban sa mismong partido.<br>
+            Ang confession naman ay pagkilala ng akusado sa kanyang pagkakasala sa krimeng isinakdal o sa isang krimeng kinakailangang nakapaloob dito.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lahat ng admission ay confession.<br>
+              Hindi rin lahat ng pahayag na nakasasama sa posisyon ng isang akusado ay pag-amin na agad sa isang krimen.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI BAGO SA KORTE ANG PAGGAMIT NG MEDIA INTERVIEWS
+          </h2>
+
+          <p>
+            Sa kasong People v. Andan (G.R. No. 116437, March 3, 1997), kinilala ng Korte Suprema ng Pilipinas ang admissibility ng mga kusang-loob na pag-amin ng isang akusado sa mga mamamahayag.
+          </p>
+
+          <p>
+            Isinaalang-alang ng Korte ang mga kalagayan kung paano ginawa ang mga pahayag, kabilang ang kawalan ng pamimilit sa kanyang pakikipag-usap sa media.
+          </p>
+
+          <p>
+            Ang conviction sa naturang kaso ay nakabatay sa mga admissible na extrajudicial confession kasama ng iba pang ebidensya.
+          </p>
+
+          <p>
+            Muling kinilala ang prinsipyong ito sa People v. Guillermo (G.R. No. 147786, January 20, 2004), kung saan tinanggap bilang ebidensya ang mga kusang-loob na pahayag ng akusado sa mga mamamahayag, kahit hindi tinanggap ang kanyang sinasabing pag-amin sa pulisya dahil hindi nito natugunan ang kinakailangang constitutional safeguards.
+          </p>
+
+          <blockquote>
+            <p>
+              Ipinapakita ng mga kasong ito na hindi nawawalan ng legal na kabuluhan ang isang pahayag dahil lamang ginawa ito sa harap ng camera at hindi sa loob ng korte.
+            </p>
+          </blockquote>
+
+          <p>
+            Gayunpaman, hindi nangangahulugang lahat ng pahayag na ginawa sa harap ng media ay awtomatikong admissible.
+          </p>
+
+          <p>
+            Mahalaga rin kung paano nakuha ang pahayag, kung ito ay kusang-loob, kung may pamimilit at kung may nalabag na karapatan o batas sa pagkuha nito.
+          </p>
+
+          <p>
+            Kinikilala sa Article III, Sections 12 at 17 ng 1987 Philippine Constitution ang mga proteksiyon laban sa sapilitang pag-amin at self-incrimination.
+          </p>
+
+          <p>
+            Hindi nawawala ang mga constitutional protection na ito dahil lamang may camera o mamamahayag na naroroon, lalo na kung ang paraan ng pagkuha ng pahayag ay bahagi ng custodial investigation o ginagamit ang media bilang instrumento ng mga awtoridad sa interrogation.
+          </p>
+
+          <h2>
+            ANG AUTHENTIC NA VIDEO AY HINDI AWTOMATIKONG TAMANG INTERPRETASYON
+          </h2>
+
+          <p>
+            Dito mahalagang maintindihan ang tatlong magkakaibang usapin sa pagsusuri ng ebidensya:
+          </p>
+
+          <ul>
+            <li>
+              Admissibility — Maaari bang tanggapin bilang ebidensya?
+            </li>
+
+            <li>
+              Probative value — Gaano kalaki ang kakayahan nitong patunayan ang isang mahalagang alegasyon?
+            </li>
+
+            <li>
+              Sufficiency of evidence — Sapat ba ang ebidensya upang maabot ang legal na pamantayang kinakailangan para sa conviction?
+            </li>
+          </ul>
+
+          <p>
+            Maaaring authentic ang isang video, walang dinagdag, walang binago at malinaw na ang akusado mismo ang nagsasalita.
+          </p>
+
+          <p>
+            Ngunit may hiwalay pang tanong.
+          </p>
+
+          <blockquote>
+            <p>
+              Ano ba talaga ang ibig sabihin ng kanyang sinabi, at ano ang aktuwal na napapatunayan nito?
+            </p>
+          </blockquote>
+
+          <p>
+            Ang patunay na sinabi ng isang tao ang isang bagay ay hindi awtomatikong patunay na totoo ang kanyang sinabi o tama ang interpretasyon dito.
+          </p>
+
+          <p>
+            Maaaring nagsasabi siya ng totoo. Maaari ring nagmamalabis, nagyayabang, nagbibiro, nagsasalita nang sarcastic o umaangkin sa isang bagay na hindi naman niya ginawa.
+          </p>
+
+          <p>
+            Maaari ring maging mahalaga ang isang pahayag bilang ebidensya hindi dahil totoo ang lahat ng sinabi, kundi dahil may kaugnayan ang mismong pagbigkas nito sa kaalaman, intensiyon, utos o mensaheng nais iparating ng nagsasalita.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagiging authentic ng recording, katotohanan ng nilalaman at legal na kahulugan ng pahayag ay magkakaibang usapin.
+            </p>
+          </blockquote>
+
+          <h2>
+            LEGALLY VALID BA ANG ARGUMENTONG NAGBIBIRO LAMANG?
+          </h2>
+
+          <p>
+            Oo.
+          </p>
+
+          <p>
+            Lehitimong argumento ng depensa ang pagsasabing ang isang pahayag ay:
+          </p>
+
+          <ul>
+            <li>
+              Biro lamang.
+            </li>
+
+            <li>
+              Sarcasm o satire.
+            </li>
+
+            <li>
+              Political rhetoric o pagmamalabis.
+            </li>
+
+            <li>
+              Inalis sa buong konteksto.
+            </li>
+
+            <li>
+              Maling isinalin o binigyan ng maling interpretasyon.
+            </li>
+          </ul>
+
+          <p>
+            Maaaring gamitin ang mga argumentong ito upang kuwestiyunin ang kahulugan ng pahayag, ang bigat nito bilang ebidensya o ang pagkakaroon ng kinakailangang criminal intent.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit magkaiba ang karapatang magharap ng isang argumento at ang kakayahan ng argumentong iyon na pahinain ang alegasyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang pagsasabing biro, sarcasm o satire lamang ang isang pahayag ay hindi sa sarili nito legal na batayan upang awtomatikong mawala ang criminal liability.
+          </p>
+
+          <p>
+            Posible ring gumamit ng biro o sarcasm ang isang tao upang magpahayag ng seryosong intensiyon, kaalaman o mensahe.
+          </p>
+
+          <p>
+            Samakatuwid, hindi sapat na malaman lamang kung seryoso o pabiro ang paraan ng pagkakasabi. Kailangang suriin kung ano ang ipinahihiwatig nito at kung may kaugnayan iyon sa mga elementong kailangang patunayan sa kaso.
+          </p>
+
+          <p>
+            Hindi awtomatikong nawawalan ng bigat ang ebidensya dahil lamang sinabi ng akusado na nagbibiro siya.<br>
+            Hindi rin awtomatikong nagiging literal ang isang pahayag dahil lamang iyon ang interpretasyon ng prosekusyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Kapwa kailangang suriin ang mga interpretasyong ito batay sa konteksto at kabuuan ng ebidensya.
+            </p>
+          </blockquote>
+
+                            <h2>
+            MAY SCIENTIFIC BASIS ANG KAHALAGAHAN NG KONTEKSTO
+          </h2>
+
+          <p>
+            Hindi lamang sa batas kinikilala ang posibilidad na magkamali ang isang tao sa pagbibigay-kahulugan sa narinig o napanood niya.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Jennifer Woodland at Daniel Voyer noong 2011 na <em>Context and Intonation in the Perception of Sarcasm</em>, sinuri ang 82 participants upang malaman kung paano nakaaapekto ang konteksto at tono ng pananalita sa pagkilala sa sarcasm.
+          </p>
+
+          <p>
+            Gumamit ang mga researcher ng mga sitwasyong may positibo o negatibong konteksto, na sinundan ng mga pahayag na binigkas sa sarcastic o sincere na tono.
+          </p>
+
+          <p>
+            Ipinakita ng mga resulta na parehong nakaaapekto ang konteksto at tono sa interpretasyon ng isang pahayag.
+          </p>
+
+          <p>
+            Kapag hindi magkatugma ang dalawang ito, maaaring maging mas mahirap at mas mabagal ang pagkilala kung sarcastic o sincere ang sinabi.
+          </p>
+
+          <p>
+            Sa isa pang research nina Daniel Voyer, Sophie-Hélène Thibodeau at Breanna J. Delong, na inilathala sa journal noong 2016, gumamit ng apat na experiments upang higit pang suriin ang kaugnayan ng konteksto at tono sa perception of sarcasm.
+          </p>
+
+          <p>
+            Sinusuportahan ng mga resulta ang prinsipyong hindi sapat ang literal na kahulugan ng mga salita upang lubos na maunawaan ang lahat ng uri ng pahayag.
+          </p>
+
+          <p>
+            Samantala, sa experimental study nina G. Daniel Lassiter at mga kasamahan noong 2006 tungkol sa videotaped confessions, natuklasang maging ang anggulo ng camera ay maaaring makaimpluwensya sa pagtingin ng mga manonood sa pagiging kusang-loob ng isang pag-amin at sa inaakala nilang pagkakasala ng isang suspek.
+          </p>
+
+          <p>
+            Ipinakita rin ng kaugnay na pag-aaral noong 2007 na hindi awtomatikong nawawala ang ganitong bias kahit sa mga taong may professional expertise.
+          </p>
+
+          <p>
+            Mahalagang linawin na ang mga pag-aaral tungkol sa sarcasm ay hindi direktang pagsusuri sa criminal intent. Ang camera-perspective studies naman ay partikular na tumatalakay sa recorded confessions, hindi sa lahat ng uri ng public statements.
+          </p>
+
+          <p>
+            Hindi pinatutunayan ng mga research na ito na biro, seryoso, totoo o hindi mapagkakatiwalaan ang anumang partikular na pahayag ng isang akusado.
+          </p>
+
+          <p>
+            Ang ipinapakita nila ay may mga limitasyon ang paraan ng tao sa pag-unawa at pagbibigay-kahulugan sa kanyang nakikita at naririnig.
+          </p>
+
+          <blockquote>
+            <p>
+              Ito ang isa sa mga dahilan kung bakit hindi dapat ipagkamali ang personal na impresyon sa isang napatunayang legal na katotohanan.
+            </p>
+          </blockquote>
+
+          <h2>
+            BAKIT HINDI RIN SAPAT NA SABIHING BIRO LANG IYON?
+          </h2>
+
+          <p>
+            Isipin natin ang isang hypothetical na sitwasyon.
+          </p>
+
+          <p>
+            May isang opisyal na nagsabing siya ang nag-utos ng isang ilegal na gawain. Pagkatapos ay ipinaliwanag niyang nagbibiro lamang siya.
+          </p>
+
+          <p>
+            Kung iyon lamang ang nalalaman natin, maaaring hindi pa malinaw kung literal o hindi ang kanyang pahayag.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit paano kung may mga dokumento, komunikasyon, testimonya at aktuwal na pangyayaring sumusuporta sa literal na kahulugan ng kanyang sinabi?<br>
+              Paano kung may mga ebidensya ring sumasalungat dito at nagpapakitang wala siyang ibinigay na ganoong utos?
+            </p>
+          </blockquote>
+
+          <p>
+            Magbabago ang bigat ng recorded statement depende sa kung ano ang mapatutunayan ng iba pang ebidensya.
+          </p>
+
+          <p>
+            Gayunpaman, ang pagkakatugma lamang ng isang pahayag sa isang aktuwal na pangyayari ay hindi pa awtomatikong nagpapatunay na ang nagsalita ang nag-utos o naging dahilan ng pangyayaring iyon.
+          </p>
+
+          <p>
+            Kailangan pa ring maitatag ang kaugnayang hinihingi ng batas sa partikular na alegasyon.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong seryoso ang isang pahayag dahil paulit-ulit itong sinabi. Hindi naman awtomatikong biro dahil tumatawa ang nagsasalita o ang kanyang audience.
+          </p>
+
+          <p>
+            Ang mga ito ay bahagi lamang ng mas malawak na pagsusuri.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalagang suriin ang interpretasyon ng isang pahayag kasama ng mga napatunayang pangyayaring may kaugnayan dito.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO ANG MAAARING SURIIN NG KORTE?
+          </h2>
+
+          <p>
+            Sa pagsusuri ng isang recorded statement, maaaring isaalang-alang ang mga sumusunod:
+          </p>
+
+          <ul>
+            <li>
+              Authenticity — Totoo ba ang recording at mapagkakatiwalaan ba ang pinagmulan nito? May ginawa bang pagbabago o digital manipulation?
+            </li>
+
+            <li>
+              Completeness — Ano ang buong usapan bago at pagkatapos ng ipinakitang video clip? May mahalagang bahagi bang hindi isinama?
+            </li>
+
+            <li>
+              Context — Ano ang tanong, sitwasyon, audience at paraan ng pagkakasabi?
+            </li>
+
+            <li>
+              Translation — Tumpak ba ang pagkakasalin at napanatili ba ang kahulugan ng orihinal na pahayag?
+            </li>
+
+            <li>
+              Consistency — Tugma ba ito sa iba pang pahayag, kilos at napatunayang pangyayari?
+            </li>
+
+            <li>
+              Authority — May kaugnayan ba ang posisyon, kapangyarihan o aktuwal na papel ng nagsasalita sa alegasyon?
+            </li>
+
+            <li>
+              Corroborating evidence — Mayroon bang mapagkakatiwalaang testimonya, dokumento, komunikasyon o iba pang ebidensyang sumusuporta o sumasalungat dito?
+            </li>
+          </ul>
+
+          <p>
+            Hindi sapat na mukhang tunay ang isang video o nakikilala ng publiko ang taong nagsasalita. Kailangang maitatag ang authenticity at accuracy nito alinsunod sa applicable rules of evidence.
+          </p>
+
+          <p>
+            Sa Pilipinas, tinatalakay ng Rule 11, Section 1 ng Rules on Electronic Evidence ang pagkilala at authentication ng audio, photographic at video recordings sa pamamagitan ng taong gumawa ng recording o ibang taong may sapat na kakayahang magpatunay sa accuracy nito.
+          </p>
+
+          <p>
+            Sa kasong People v. Manansala (G.R. No. 233104, September 2, 2020), kinilala mismo ng Korte Suprema ang prinsipyong ito sa authentication ng CCTV footage na ginamit bilang ebidensya sa isang kasong kriminal.
+          </p>
+
+          <p>
+            Mahalaga ang authentication lalo na sa panahon ng edited videos, misleading subtitles, artificial intelligence at deepfakes.
+          </p>
+
+          <p>
+            Gayunpaman, hindi awtomatikong inadmissible ang isang recording dahil lamang ito ay kopya o bahagi ng mas mahabang video.
+          </p>
+
+          <p>
+            Sa ilalim ng Rule 130, Sections 3 hanggang 5 ng Revised Rules on Evidence, may mga kondisyong nagpapahintulot sa paggamit ng duplicate o iba pang ebidensya ng nilalaman ng original recording.
+          </p>
+
+          <p>
+            Mahalaga rin ang Rule 132, Section 17 ng parehong Rules on Evidence.
+          </p>
+
+          <p>
+            Kapag isang bahagi lamang ng pahayag, usapan o recording ang iniharap bilang ebidensya, maaaring siyasatin ng kabilang panig ang kabuuan ng parehong paksa at magharap ng iba pang kaugnay na bahagi na kinakailangan upang maunawaan nang tama ang naunang iniharap.
+          </p>
+
+          <p>
+            Hindi nangangahulugan na kailangang ipakita ang buong recording sa bawat pagkakataon. Ang mahalaga ay hindi maalis ang kontekstong kinakailangan upang magkaroon ng tama at makatarungang pagsusuri sa ebidensya.
+          </p>
+
+          <p>
+            Hindi rin dami ng video clips ang nagtatakda ng lakas ng ebidensya.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang isang malinaw at mapagkakatiwalaang recording ay maaaring magkaroon ng higit na bigat kaysa sa maraming video na malabo, paulit-ulit o walang sapat na konteksto.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI RIN KAILANGANG PERSONAL NA ISINAGAWA ANG KRIMEN PARA MAGKAROON NG PANANAGUTAN
+          </h2>
+
+          <p>
+            May mga pagkakataong ang isang pahayag ay hindi lamang paglalarawan o pagkukuwento tungkol sa isang pangyayari.
+          </p>
+
+          <p>
+            Maaari itong maging ebidensya ng pagbibigay ng utos, paghihikayat, kaalaman, intensiyon o pakikilahok sa isang kriminal na gawain.
+          </p>
+
+          <p>
+            Sa ilalim ng Article 25 ng Rome Statute ng International Criminal Court (ICC), maaaring magkaroon ng individual criminal responsibility ang isang tao sa pamamagitan ng iba't ibang paraan ng pakikilahok, kabilang ang pag-uutos, paghihikayat at pagtulong sa paggawa ng krimen, kung napatunayan ang mga kinakailangang legal na elemento nito.
+          </p>
+
+          <p>
+            Kinikilala rin ng Article 28 ang pananagutan ng mga commander at iba pang superior sa ilalim ng partikular na mga kondisyon.
+          </p>
+
+          <p>
+            Hindi sapat na mataas ang posisyon ng isang tao upang awtomatikong managot siya sa lahat ng krimeng ginawa ng kanyang mga nasasakupan.<br>
+            Ngunit hindi rin sapat na sabihing wala siya sa mismong pinangyarihan ng krimen upang awtomatikong mawala ang posibilidad ng kanyang legal na pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              Kailangang patunayan ang partikular na legal na batayan ng kanyang pananagutan.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa ilalim naman ng Article 30 ng Rome Statute, bilang pangkalahatang tuntunin, kailangang mapatunayan ang kinakailangang intent at knowledge kaugnay ng material elements ng krimen, maliban kung may ibang pamantayang itinakda ang Statute.
+          </p>
+
+          <p>
+            Maaaring gamitin ang sariling pahayag ng akusado bilang ebidensya ng kanyang intensiyon o kaalaman. Ngunit kailangang maipakita ang kaugnayan nito sa partikular na krimen at sa legal na batayan ng pananagutang iniuugnay sa kanya.
+          </p>
+
+          <p>
+            Hindi sapat na mapatunayang may agresibong retorika o masamang pananalita ang isang tao upang mapatunayan ang lahat ng kinakailangang elemento ng isang krimen.
+          </p>
+
+          <h2>
+            KAILANGAN BANG MAY IBANG EBIDENSYA BUKOD SA VIDEO?
+          </h2>
+
+          <p>
+            Mahalagang malaman na hindi eksaktong magkapareho ang rules of evidence ng lahat ng korte.
+          </p>
+
+          <p>
+            Sa Pilipinas, malinaw sa Rule 133, Section 3 na hindi sapat na batayan ng conviction ang extrajudicial confession kung walang corroborating evidence ng corpus delicti — ang katotohanang may krimeng aktuwal na naganap.
+          </p>
+
+          <p>
+            Ang requirement na ito ay partikular sa extrajudicial confession. Hindi ito awtomatikong nangangahulugang kailangang may hiwalay na corroborating evidence para sa bawat admission o recorded statement.
+          </p>
+
+          <p>
+            Sa ICC naman, hindi nagpapataw ang Rule 63(4) ng Rules of Procedure and Evidence ng pangkalahatang legal na requirement na kailangan ng corroborating evidence upang mapatunayan ang isang krimen.
+          </p>
+
+          <p>
+            Gayunpaman, nananatili ang obligasyong mapatunayan ang pagkakasala beyond reasonable doubt.
+          </p>
+
+          <p>
+            Hindi nangangahulugang hindi na mahalaga ang corroboration sa ICC. Maaari pa rin itong maging napakahalaga sa pagsusuri ng reliability at probative value ng isang partikular na ebidensya.
+          </p>
+
+          <p>
+            Sa ilalim din ng Rule 63(5), hindi awtomatikong inilalapat ng ICC ang national laws governing evidence, maliban alinsunod sa Article 21 ng Rome Statute.
+          </p>
+
+          <p>
+            May sariling legal framework ang ICC. Kaya hindi maaaring ipagpalagay na lahat ng evidentiary requirements sa Pilipinas ay eksaktong pareho sa mga sinusunod nito.
+          </p>
+
+          <blockquote>
+            <p>
+              Samakatuwid, hindi tamang sabihing hindi kailanman sapat ang recorded statement bilang ebidensya.<br>
+              Hindi rin tamang sabihing sapat na ito sa lahat ng pagkakataon.
+            </p>
+          </blockquote>
+
+          <p>
+            Nakasalalay iyon sa applicable law, uri ng pahayag, pagiging maaasahan nito at mga elementong kailangang patunayan.
+          </p>
+
+                            <h2>
+            SINO ANG MAY TUNGKULING MAGPATUNAY?
+          </h2>
+
+          <p>
+            Hindi tungkulin ng akusado na patunayan ang kanyang pagiging inosente.
+          </p>
+
+          <p>
+            Sa ilalim ng Articles 66 at 67 ng Rome Statute, nasa prosekusyon ang burden of proof. May karapatan ang akusado na kuwestiyunin ang mga ebidensya laban sa kanya at magharap ng sariling depensa nang hindi inililipat sa kanya ang obligasyong patunayan ang kanyang pagiging inosente.
+          </p>
+
+          <p>
+            Kinikilala rin ang presumption of innocence sa Article III, Section 14(2) ng 1987 Philippine Constitution.
+          </p>
+
+          <p>
+            Hindi obligadong patunayan ng akusado na nagbibiro lamang siya upang mapanatili ang kanyang presumption of innocence.
+          </p>
+
+          <p>
+            May karapatan din siyang manahimik.
+          </p>
+
+          <p>
+            Sa ilalim ng Article 67(1)(g) at (i) ng Rome Statute, hindi maaaring pilitin ang akusado na tumestigo o umamin sa kanyang pagkakasala. Hindi rin maaaring ituring ang kanyang pananahimik bilang indikasyon ng pagkakasala o ilipat sa kanya ang burden of proof.
+          </p>
+
+          <p>
+            Hindi siya obligadong magbigay ng paliwanag sa bawat recorded statement na iniharap laban sa kanya.
+          </p>
+
+          <blockquote>
+            <p>
+              Nasa prosekusyon pa rin ang obligasyong patunayan ang pagkakasala, kabilang ang kinakailangang criminal intent o iba pang mental element na hinihingi ng applicable law.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi rin layunin ng imbestigasyon na tipunin lamang ang mga ebidensyang maaaring magdiin sa isang tao.
+          </p>
+
+          <p>
+            Sa ilalim ng Article 54(1)(a) ng Rome Statute, tungkulin ng ICC Prosecutor na pantay na siyasatin ang mga pangyayaring maaaring magdiin sa taong iniimbestigahan at ang mga pangyayaring maaaring magpahina sa alegasyon o magpakitang wala siyang pananagutan.
+          </p>
+
+          <p>
+            Mahalaga rin ang Article 67(2), na nag-aatas sa Prosecutor na ibunyag sa depensa, alinsunod sa naturang provision, ang mga ebidensyang nasa kanyang possession o control na nagpapakita o maaaring magpakita ng kawalang-sala, magpagaan ng pagkakasala o makaapekto sa credibility ng ebidensya ng prosekusyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang paghahanap ng katotohanan ay nangangailangan ng pagsusuri hindi lamang sa ebidensyang sumusuporta sa isang alegasyon, kundi maging sa ebidensyang sumasalungat dito.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI LAHAT NG PAGDUDUDA AY REASONABLE DOUBT
+          </h2>
+
+          <p>
+            Kung pagkatapos suriin ang kabuuan ng ebidensya ay nananatili ang makatwirang pagdududa tungkol sa isang elementong kailangang patunayan, hindi maaaring magkaroon ng conviction para sa krimeng nangangailangan ng naturang elemento.
+          </p>
+
+          <p>
+            Ngunit ang reasonable doubt ay hindi katumbas ng anumang haka-haka o posibilidad na maaaring maisip.
+          </p>
+
+          <p>
+            Kailangang makatwiran ang pagdududa batay sa ebidensya o kakulangan nito.
+          </p>
+
+          <p>
+            Kapag ang isang mahalagang konklusyon tungkol sa pagkakasala ay kailangang buuin mula sa circumstantial evidence, mahalagang suriin kung may iba pang makatwirang konklusyong maaaring mabuo mula sa mga napatunayang pangyayari.
+          </p>
+
+          <p>
+            Sa Pilipinas, kinikilala ng Rule 133, Section 4 ang posibilidad ng conviction batay sa circumstantial evidence kung natugunan ang mga itinakdang kondisyon at ang pinagsama-samang mga pangyayari ay sapat upang mapatunayan ang pagkakasala beyond reasonable doubt.
+          </p>
+
+          <p>
+            Samantala, sa ICC, isang konkretong halimbawa ng kahalagahan ng pagsusuri sa sufficiency of evidence ang kasong Prosecutor v. Mathieu Ngudjolo Chui, kung saan pinagtibay ng Appeals Chamber noong February 27, 2015, sa pamamagitan ng majority decision, ang naunang acquittal ng akusado.
+          </p>
+
+          <p>
+            Ang naturang kaso ay hindi partikular na tungkol sa sarcasm o pagbibiro. Ipinapakita nito ang kahalagahan ng kinakailangang pamantayan ng patunay bago magkaroon ng conviction.
+          </p>
+
+          <p>
+            Hindi sapat ang basta paglikha ng alternatibong kuwento upang magkaroon ng reasonable doubt.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit hindi rin maaaring balewalain ang isang alternatibong paliwanag kung ito ay makatwiran batay sa ebidensya o sa kakulangan nito.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI HATOL ANG PAGTANGGAP SA EBIDENSYA
+          </h2>
+
+          <p>
+            Sa ilalim ng Article 69(4) ng Rome Statute, maaaring suriin ng ICC ang relevance at admissibility ng ebidensya, kabilang ang probative value nito at ang posibleng epekto sa pagiging patas ng paglilitis.
+          </p>
+
+          <p>
+            Kinikilala rin sa Article 69(7) ang mga kondisyong maaaring magresulta sa hindi pagtanggap ng ebidensyang nakuha sa paglabag sa Rome Statute o internationally recognized human rights.
+          </p>
+
+          <p>
+            Kabilang dito ang mga sitwasyong ang naturang paglabag ay nagdudulot ng malaking pagdududa sa reliability ng ebidensya, o ang pagtanggap dito ay makasisira nang malubha sa integridad ng paglilitis.
+          </p>
+
+          <p>
+            Sa Article 74, ang magiging desisyon ay dapat nakabatay sa pagsusuri ng ebidensyang iniharap at tinalakay sa trial at hindi maaaring lumampas sa mga facts at circumstances na nakasaad sa mga sakdal at anumang pinahihintulutang pagbabago rito.
+          </p>
+
+          <p>
+            Maging ang legal na pamantayan sa pag-isyu ng warrant of arrest, confirmation of charges at conviction ay magkakaiba.
+          </p>
+
+          <ul>
+            <li>
+              Reasonable grounds to believe — Article 58.<br>
+              Makatwirang batayan upang maniwalang nagawa ng tao ang isang krimeng saklaw ng hurisdiksiyon ng ICC. Isa ito sa mga kinakailangang kondisyon sa pag-isyu ng warrant of arrest.
+            </li>
+
+            <li>
+              Substantial grounds to believe — Article 61.<br>
+              Sapat na matibay na batayan upang maniwalang ginawa ng tao ang krimeng isinakdal at upang kumpirmahin ang sakdal para sa paglilitis.
+            </li>
+
+            <li>
+              Beyond reasonable doubt — Article 66.<br>
+              Kinakailangang mapatunayan ang pagkakasala nang lampas sa makatwirang pagdududa bago magkaroon ng conviction.
+            </li>
+          </ul>
+
+          <blockquote>
+            <p>
+              Ang pagkakaroon ng sapat na batayan upang arestuhin o litisin ang isang tao ay hindi katumbas ng pagkakaroon ng sapat na batayan upang hatulan siyang nagkasala.
+            </p>
+          </blockquote>
+
+          <p>
+            Gayundin, ang pagtanggap sa isang recorded statement bilang ebidensya ay hindi nangangahulugang tinanggap na rin ng korte bilang katotohanan ang bawat sinabi rito o ang lahat ng interpretasyon ng prosekusyon.
+          </p>
+
+          <p>
+            Bahagi pa lamang ito ng proseso ng pagsusuri sa ebidensya.
+          </p>
+
+          <h2>
+            ANG DAPAT MAUNAWAAN NG PUBLIKO
+          </h2>
+
+          <p>
+            Hindi kailangang balewalain ang isang ebidensya upang igalang ang presumption of innocence.<br>
+            Hindi rin kailangang ipagpalagay na nagkasala na ang isang akusado upang kilalanin na may mga ebidensyang nararapat seryosong suriin.
+          </p>
+
+          <p>
+            Maaaring maging mabigat na ebidensya ang sariling mga salita ng isang tao. Ngunit ang tunay na bigat ng mga ito ay hindi nasusukat sa dami ng views, shares, reactions o sa tindi ng reaksyon ng publiko.
+          </p>
+
+          <p>
+            Hindi rin dapat magbago ang pamantayan natin sa pagsusuri ng ebidensya depende sa kung sino ang nagsasalita.
+          </p>
+
+          <blockquote>
+            <p>
+              Kung kinikilala natin ang kahalagahan ng konteksto para sa taong sinusuportahan natin, dapat kilalanin din natin ito para sa taong hindi natin sinusuportahan.<br>
+              Kung hinihingi natin ang pananagutan ng isang taong hindi natin gusto, hindi dapat mawala ang prinsipyong iyon kapag ang sarili nating sinusuportahan ang nahaharap sa alegasyon.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              HINDI AWTOMATIKONG PAG-AMIN ANG BAWAT PAHAYAG NA NAKUNAN NG VIDEO.<br>
+              HINDI RIN AWTOMATIKONG NAPAPAWALANG-BISA ANG EBIDENSYA SA PAGSASABING BIRO LAMANG ITO.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang pagkilala sa karapatan ng akusado at ang seryosong pagsusuri sa mga ebidensya laban sa kanya ay hindi magkasalungat na prinsipyo.<br>
+            Pareho itong kinakailangan upang makamit ang makatarungang paglilitis.
+          </p>
+
+          <p>
+            Dahil ang layunin ng hustisya ay hindi ang makahanap lamang ng dahilan upang makapagdiin o makapagligtas ng isang tao.<br>
+            Ang layunin nito ay matukoy, sa pamamagitan ng batas at ebidensya, kung may pananagutang legal na napatunayan.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG SARILING SALITA NG ISANG AKUSADO AY MAAARING MAGING MABIGAT NA EBIDENSYA LABAN SA KANYA.<br>
+              NGUNIT HINDI ANG LITERAL NA PAGBASA O ANG PAGSASABING BIRO LAMANG ANG AWTOMATIKONG MAGTATAKDA NG LEGAL NA BIGAT NITO.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang batas, konteksto, pagiging maaasahan ng ebidensya at kabuuan ng mga napatunayang pangyayari ang dapat maging batayan ng makatarungang paghatol.
+          </p>
+
+          <p>
+            Hindi dapat ang katapatan natin sa isang personalidad ang magtakda kung ano ang ituturing nating ebidensya, biro o katotohanan.
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYANG SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li class="source-group-title">
+              <strong>BATAS AT LEGAL NA PAMANTAYAN</strong>
+            </li>
+
+            <li>
+              <strong>1987 Philippine Constitution</strong> — Article III, Sections 12, 14(2) at 17.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              <strong>2019 Amendments to the Revised Rules on Evidence (A.M. No. 19-08-15-SC)</strong> — Rule 130, Sections 2–5, 27 at 34; Rule 132, Section 17; Rule 133, Sections 2–4.<br>
+              <a
+                href="https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html
+              </a>
+            </li>
+
+            <li>
+              <strong>Rules on Electronic Evidence (A.M. No. 01-7-01-SC)</strong> — Rule 11, Section 1, kaugnay ng aplikasyon nito sa video authentication sa People v. Manansala.<br>
+              <a
+                href="https://lawphil.net/courts/supreme/am/am_01-7-01_sc_2001.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/courts/supreme/am/am_01-7-01_sc_2001.html
+              </a>
+            </li>
+
+            <li>
+              <strong>Rome Statute of the International Criminal Court</strong> — Articles 21, 25, 28, 30, 54, 58, 61, 66, 67, 69 at 74.<br>
+              <a
+                href="https://legal.un.org/icc/statute/99_corr/cstatute.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://legal.un.org/icc/statute/99_corr/cstatute.htm
+              </a>
+            </li>
+
+            <li>
+              <strong>ICC Rules of Procedure and Evidence</strong> — Rule 63(4) at (5).<br>
+              <a
+                href="https://www.icc-cpi.int/publications/core-legal-texts/rules-procedure-and-evidence"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.icc-cpi.int/publications/core-legal-texts/rules-procedure-and-evidence
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>ACTUAL JUDICIAL DECISIONS</strong>
+            </li>
+
+            <li>
+              <strong>People v. Andan, G.R. No. 116437, March 3, 1997</strong> — Admissibility of voluntary extrajudicial confessions made to members of the media.<br>
+              <a
+                href="https://lawphil.net/judjuris/juri1997/mar1997/gr_116437_1997.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/judjuris/juri1997/mar1997/gr_116437_1997.html
+              </a>
+            </li>
+
+            <li>
+              <strong>People v. Guillermo, G.R. No. 147786, January 20, 2004</strong> — Admissibility of voluntary media statements and constitutional safeguards governing custodial investigation.<br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/46759"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/46759
+              </a>
+            </li>
+
+            <li>
+              <strong>People v. Manansala, G.R. No. 233104, September 2, 2020</strong> — Authentication and admissibility of CCTV footage in criminal proceedings.<br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/66508"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/66508
+              </a>
+            </li>
+
+            <li>
+              <strong>The Prosecutor v. Mathieu Ngudjolo Chui</strong> — Appeals Judgment, February 27, 2015; corrected version, April 7, 2015, ICC-01/04-02/12-271-Corr.<br>
+              <a
+                href="https://www.icc-cpi.int/court-record/icc-01/04-02/12-271-corr"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.icc-cpi.int/court-record/icc-01/04-02/12-271-corr
+              </a>
+              <br>
+              Official ICC announcement confirming the acquittal:<br>
+              <a
+                href="https://www.icc-cpi.int/news/ngudjolo-chui-case-icc-appeals-chamber-confirms-acquittal-decision"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.icc-cpi.int/news/ngudjolo-chui-case-icc-appeals-chamber-confirms-acquittal-decision
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>EMPIRICAL RESEARCH AT SCIENTIFIC STUDIES</strong>
+            </li>
+
+            <li>
+              <strong>Woodland, J., &amp; Voyer, D. (2011).</strong> <em>Context and Intonation in the Perception of Sarcasm.</em> Metaphor and Symbol, 26(3), 227–239.<br>
+              <a
+                href="https://doi.org/10.1080/10926488.2011.583197"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/10926488.2011.583197
+              </a>
+            </li>
+
+            <li>
+              <strong>Voyer, D., Thibodeau, S.-H., &amp; Delong, B. J. (2016).</strong> <em>Context, Contrast, and Tone of Voice in Auditory Sarcasm Perception.</em> Journal of Psycholinguistic Research.<br>
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/25286867/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/25286867/
+              </a>
+            </li>
+
+            <li>
+              <strong>Lassiter, G. D., et al. (2006).</strong> <em>Camera Perspective Bias in Videotaped Confessions: Experimental Evidence of Its Perceptual Basis.</em> Journal of Experimental Psychology: Applied.<br>
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/17154769/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/17154769/
+              </a>
+            </li>
+
+            <li>
+              <strong>Lassiter, G. D., et al. (2007).</strong> <em>Evaluating Videotaped Confessions: Expertise Provides No Defense Against the Camera-Perspective Effect.</em> Psychological Science.<br>
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/17444917/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/17444917/
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
