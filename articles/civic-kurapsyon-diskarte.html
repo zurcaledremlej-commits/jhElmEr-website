@@ -1,1 +1,2326 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="KORUPSIYON KAPAG SILA, DISKARTE KAPAG TAYO?—ANG NAKATAGONG BUWIS NA IPINAPASA NATIN SA ISA'T ISA. Isang fact-based na Civic Explainer tungkol sa korupsiyon bilang nakatagong buwis, personal at institutional accountability, tax morale, social norms, patronage, vote-buying, bribery, pandaraya, at pananagutan ng pamahalaan at mamamayan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-kurapsyon-diskarte.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-kurapsyon-diskarte.html"
+  >
+
+  <title>KORUPSIYON KAPAG SILA, DISKARTE KAPAG TAYO?—ANG NAKATAGONG BUWIS NA IPINAPASA NATIN SA ISA'T ISA | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          KORUPSIYON KAPAG SILA, DISKARTE KAPAG TAYO?—ANG NAKATAGONG BUWIS NA IPINAPASA NATIN SA ISA'T ISA
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-kurapsyon-diskarte.png"
+            alt="Simbolikong visual ng korupsiyon at diskarte na nagpapakita ng malalaking kamay na kumakamkam ng pera, mga mamamayang nag-uunahan sa pakinabang, nasisirang imprastraktura at mga ordinaryong taong pasan ang epekto, bilang representasyon ng katiwalian, pansariling pakinabang, nakatagong buwis, at pasaning ipinapasa sa kapwa."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <blockquote>
+            <p>
+              Madaling kondenahin ang korupsiyon kapag tayo ang nalulugi. Ang tunay na pagsubok sa ating integridad ay kung kaya rin nating kondenahin at tanggihan ang katiwalian kapag tayo na mismo ang may pagkakataong makinabang.
+            </p>
+          </blockquote>
+
+          <p>
+            Galit tayo kapag bilyon-bilyong piso ang ninanakaw sa kaban ng bayan.<br>
+            Galit tayo kapag may opisyal na tumatanggap ng suhol, kontratistang kumikita sa maanomalyang proyekto, o politikong gumagamit ng kapangyarihan para sa sariling interes.
+          </p>
+
+          <p>
+            At tama lamang na magalit tayo. Pampublikong yaman, karapatan at kinabukasan ng mamamayan ang nakataya sa bawat katiwaliang nagaganap.
+          </p>
+
+          <blockquote>
+            <p>
+              Pero bakit nagiging maluwag ang ating pamantayan kapag maliit na halaga na lamang ang pinag-uusapan, ordinaryong mamamayan na ang gumagawa, o tayo na mismo ang nakikinabang?
+            </p>
+          </blockquote>
+
+          <p>
+            Kapag nakaiwas sa lehitimong multa dahil sa lagay, nakakuha ng espesyal na pabor dahil sa kakilala, o nakalamang sa kapwa dahil sa pandaraya, hindi na agad katiwalian ang nakikita ng ilan.
+          </p>
+
+          <p>
+            Diskarte. Praktikalidad. Pakikisama. Pagiging marunong sa buhay.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nagbabago ang katangian ng isang maling gawain dahil lamang lumiit ang halaga, nagbago ang katayuan ng gumawa, o tayo na mismo ang nakikinabang.
+            </p>
+          </blockquote>
+
+          <p>
+            Magkaiba ang bigat ng pinsala at pananagutan, ngunit hindi dapat magkaiba ang ating batayang pamantayan sa pagkilala sa tama at mali.
+          </p>
+
+          <p>
+            Dito kailangang lumawak ang usapan.
+          </p>
+
+          <p>
+            Ang korupsiyon ay hindi lamang usapin ng mga tiwaling opisyal at nawawalang pampublikong pondo. Isa rin itong problemang panlipunan na pinatitibay ng mga gawaing ating kinukunsinti, binibigyang-katwiran at unti-unting tinatanggap bilang normal na bahagi ng pang-araw-araw na buhay.
+          </p>
+
+          <p>
+            At sa bawat katiwaliang nagbibigay ng hindi nararapat na pakinabang sa isang tao, maaaring may ibang taong nawawalan ng pera, oras, karapatan, serbisyo o oportunidad.
+          </p>
+
+          <blockquote>
+            <p>
+              Dito natin higit na mauunawaan kung bakit ang korupsiyon ay maituturing na isang nakatagong buwis—isang pasaning hindi lamang ipinapataw sa mamamayan ng mga tiwaling nasa kapangyarihan, kundi maaari ring likhain at ipasa ng mga mamamayan sa isa't isa.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG KORUPSIYON BILANG NAKATAGONG BUWIS
+          </h2>
+
+          <p>
+            Ang buwis ay obligasyong pinansiyal na ipinapataw alinsunod sa batas upang makalikom ang pamahalaan ng pondong kailangan para sa mga pampublikong pangangailangan—edukasyon, kalusugan, imprastraktura, seguridad at iba pang serbisyo.
+          </p>
+
+          <p>
+            Ang korupsiyon, sa kabilang banda, ay lumilikha ng karagdagang pasaning walang lehitimong batayan ngunit binabayaran ng mamamayan sa iba't ibang paraan.
+          </p>
+
+          <p>
+            Nagbabayad tayo ng buwis para sa maayos na kalsada. Kapag ninakaw ang bahagi ng pondong nakalaan dito at naging substandard ang proyekto, tayo rin ang gumagastos sa pagkasira ng ating sasakyan.<br>
+            Nagbabayad tayo ng buwis para sa pampublikong ospital. Kapag nabawasan ang serbisyong dapat nating matanggap dahil sa katiwalian, napipilitan tayong gumastos mula sa sariling bulsa.<br>
+            Nagbabayad tayo ng buwis para sa mga proyektong magpoprotekta sa atin laban sa pagbaha. Kapag hindi maayos ang pagkakagawa ng mga ito dahil sa korupsiyon, tayo rin ang sumasagot sa pinsala sa ating mga tahanan, kabuhayan at kaligtasan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lamang pera ang nawawala.<br>
+              Oras, oportunidad, kalidad ng buhay, seguridad at tiwala sa mga institusyon ang kasama sa binabayaran natin.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa pagsusuri ng International Monetary Fund (IMF) noong 2019, natukoy na ang mga bansang may pinakamababang antas ng korupsiyon ay nakakakolekta ng kita mula sa buwis na mas mataas nang katumbas ng humigit-kumulang apat na percentage points ng Gross Domestic Product (GDP), kumpara sa mga bansang nasa katulad na antas ng economic development ngunit may pinakamataas na antas ng korupsiyon.
+          </p>
+
+          <p>
+            Upang mas madaling maunawaan, kung ang dalawang bansang magkatulad ang laki at antas ng pag-unlad ng ekonomiya ay may tax revenue na katumbas ng 15% at 19% ng kanilang GDP, apat na percentage points ang pagkakaiba.
+          </p>
+
+          <p>
+            Halimbawa lamang ito upang maipaliwanag ang sukat na ginamit sa research. Hindi ito aktwal na pagtatantiya ng halagang nawawala sa Pilipinas dahil sa korupsiyon.
+          </p>
+
+          <p>
+            Ipinapakita ng paghahambing ng IMF na ang korupsiyon ay hindi lamang nag-aaksaya ng nakolektang pondo. Nauugnay rin ito sa mas mahinang kakayahan ng pamahalaan na makalikom ng kita mula sa buwis.
+          </p>
+
+          <p>
+            Kapag nagiging laganap ang suhulan, pandaraya sa deklarasyon ng kita, hindi makatarungang pagbibigay ng tax privileges at pakikipagsabwatan sa mga tiwaling tagakolekta ng buwis, maaaring hindi makarating sa kaban ng bayan ang pondong dapat sana ay magagamit sa pampublikong serbisyo.
+          </p>
+
+          <p>
+            May epekto rin ang korupsiyon sa tiwala ng mga nagbabayad ng buwis.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Raymond Pacaldo at Rodiel Ferrer na inilathala sa DLSU Business &amp; Economics Review noong 2020, sinuri ang datos mula sa 864 na negosyo sa Pilipinas upang matukoy ang mga salik na may kaugnayan sa kanilang tax morale.
+          </p>
+
+          <p>
+            Ang tax morale ay tumutukoy sa kahandaan at panloob na motibasyon ng isang tao o negosyo na tumupad sa obligasyong magbayad ng buwis.
+          </p>
+
+          <p>
+            Natukoy sa pag-aaral na ang tiwala sa pamahalaan ay isa sa mga salik na may makabuluhang kaugnayan sa tax morale ng mga negosyong sinuri.
+          </p>
+
+          <p>
+            Mahalaga ang finding na ito dahil ipinapakita nitong hindi lamang takot sa multa o kaparusahan ang maaaring makaapekto sa pagsunod sa mga obligasyong pangbuwis. Mahalaga rin kung gaano kapani-paniwala at mapagkakatiwalaan ang institusyong nangongolekta at gumagamit ng buwis.
+          </p>
+
+          <p>
+            Dito makikita ang panganib ng isang paikot na problema.
+          </p>
+
+          <p>
+            Maaaring humina ang tiwala sa pamahalaan dahil sa korupsiyon. Ang paghina ng tiwalang ito ay maaaring makaapekto sa kahandaang magbayad ng tamang buwis. Kapag humina ang aktwal na tax compliance, maaaring lumiit ang pondong magagamit para sa pampublikong serbisyo.
+          </p>
+
+          <p>
+            At kapag lalo namang humina ang serbisyo, maaari itong magdulot ng karagdagang pagkadismaya at kawalan ng tiwala.
+          </p>
+
+          <p>
+            Hindi direktang sinukat ng iisang pag-aaral ang bawat bahagi ng siklong ito. Isa itong posibleng mekanismong maipapaliwanag sa pamamagitan ng pinagsamang economic at institutional research.
+          </p>
+
+          <p>
+            Hindi rin nito binibigyang-katwiran ang tax evasion.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang katiwalian sa paggamit ng buwis ay dahilan upang maningil tayo ng pananagutan sa pamahalaan, hindi lisensya upang takasan ang sarili nating legal na obligasyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Ito ang dahilan kung bakit makabuluhang ihambing ang korupsiyon sa isang nakatagong buwis o hidden tax.
+          </p>
+
+          <p>
+            Hindi ito literal na buwis na nakasulat sa batas. Hindi rin ito isang tiyak na halagang makikita sa resibo, o isang estadistikang nagpapatunay na mas malaki ang gastos mula sa korupsiyon kaysa sa lahat ng legal na buwis.
+          </p>
+
+          <p>
+            Isa itong karagdagang pasaning nililikha ng katiwalian at ipinapasan sa lipunan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang legal na buwis ay nilalayong pondohan ang mga pampublikong pangangailangan. Sa korupsiyon, ang pansariling pakinabang ng ilan ay maaaring maging karagdagang pasanin ng marami.
+            </p>
+          </blockquote>
+
+          <p>
+            Ngunit hindi lamang ang mga nasa gobyerno ang maaaring lumikha ng ganitong pasanin.
+          </p>
+
+          <p>
+            Maging tayong mga ordinaryong mamamayan ay maaaring magpasa nito sa ating kapwa.
+          </p>
+
+          <h2>
+            HINDI LAHAT NG KORUPSIYON AY NASA GOBYERNO
+          </h2>
+
+          <p>
+            Ayon sa Transparency International, ang korupsiyon ay ang pag-abuso sa ipinagkatiwalang kapangyarihan para sa pansariling pakinabang.
+          </p>
+
+          <p>
+            Hindi limitado ang konseptong ito sa mga halal na opisyal o empleyado ng pamahalaan.
+          </p>
+
+          <p>
+            Maaari itong mangyari sa mga pribadong kumpanya, negosyo, paaralan, organisasyon at iba pang institusyon kung saan may ipinagkatiwalang awtoridad, responsibilidad o kapangyarihang magpasya.
+          </p>
+
+          <p>
+            May tinatawag na grand corruption—malawakang katiwalian na karaniwang kinasasangkutan ng matataas na opisyal, makapangyarihang personalidad, malalaking transaksyon at malawak na pinsala sa lipunan.<br>
+            Mayroon ding petty corruption—mga pang-araw-araw na katiwaliang karaniwang nangyayari sa pakikipagtransaksyon ng mamamayan sa mga opisyal o tagapagbigay ng pampublikong serbisyo.
+          </p>
+
+          <p>
+            Ang salitang petty ay karaniwang tumutukoy sa mas mababang antas ng kapangyarihan o laki ng transaksyon. Hindi nito ibig sabihing bale-wala ang pinsala nito.
+          </p>
+
+          <p>
+            Mayroon ding mga pandaraya at pag-abuso sa tiwala sa pribadong sektor na nakatutulong sa pagpapatibay ng parehong kultura ng katiwalian.
+          </p>
+
+          <p>
+            Hindi lahat ng kasinungalingan, pandaraya o paglabag sa patakaran ay awtomatikong korupsiyon sa mahigpit na depinisyon nito o krimen ng korupsiyon sa ilalim ng batas.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkakaiba ang kanilang legal na katangian. Ngunit marami sa mga ito ang nagpapakita ng parehong suliranin sa integridad: ang pagsasantabi sa patas na proseso, responsibilidad o karapatan ng ibang tao para sa sariling pakinabang.
+            </p>
+          </blockquote>
+
+          <p>
+            At dito nagiging personal ang usapin.
+          </p>
+
+          <h2>
+            ANG KATIWALIAN AT PANDARAYANG TINATAWAG NATING DISKARTE
+          </h2>
+
+          <p>
+            Hindi mahirap makakita ng mga sitwasyong pamilyar sa ating pang-araw-araw na buhay.
+          </p>
+
+          <ul>
+            <li>
+              Pagbibigay ng lagay sa traffic enforcer upang makaiwas sa lehitimong multa.
+            </li>
+
+            <li>
+              Pakikipagsabwatan sa fixer upang makalusot kahit hindi kumpleto ang kinakailangang dokumento.
+            </li>
+
+            <li>
+              Paggamit ng kakilala sa isang tanggapan upang makakuha ng hindi nararapat na pabor o mauna sa ibang aplikanteng dumaan sa tamang proseso.
+            </li>
+
+            <li>
+              Pakikipagsabwatan upang maaprubahan ang benepisyong hindi naman tayo kwalipikadong matanggap.
+            </li>
+
+            <li>
+              Sadyang pagsisinungaling sa deklarasyon ng kita upang makaiwas sa tamang pagbabayad ng buwis.
+            </li>
+
+            <li>
+              Pagmanipula ng resibo, reimbursement o liquidation upang may maibulsang pera.
+            </li>
+
+            <li>
+              Paggamit ng posisyon sa isang pribadong kumpanya upang makakuha ng lihim na komisyon kapalit ng pagpili sa partikular na supplier.
+            </li>
+
+            <li>
+              Hindi makatarungang pagpabor sa kamag-anak o kaibigan sa paglalaan ng oportunidad, salungat sa mga patakaran ng patas na proseso.
+            </li>
+
+            <li>
+              Kusang pagbebenta ng boto kapalit ng pera o personal na pabor.
+            </li>
+          </ul>
+
+          <p>
+            Magkakaiba ang legal na katangian, bigat at epekto ng mga gawaing ito. Ngunit hindi dapat maging dahilan ang maliit na halaga o ordinaryong katayuan ng gumagawa upang ituring na katanggap-tanggap ang maling gawain.
+          </p>
+
+          <p>
+            Hindi rin masama ang pagiging madiskarte.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang tunay na diskarte ay paggamit ng talino, kakayahan at oportunidad upang makahanap ng solusyon nang hindi nandaraya o nanlalamang ng kapwa.
+            </p>
+          </blockquote>
+
+          <p>
+            Wala ring masama sa paghingi ng lehitimong tulong, impormasyon o payo mula sa isang kakilala, o paggamit ng priority system na pinahihintulutan ng mga umiiral na patakaran.
+          </p>
+
+          <p>
+            Nagiging problema lamang ito kapag ginagamit ang koneksyon upang malampasan ang mga obligasyong kailangang sundin, makakuha ng hindi nararapat na pabor o maisantabi ang karapatan ng ibang tao.
+          </p>
+
+          <p>
+            Hindi diskarte ang paggamit ng sariling koneksyon, pera o posisyon upang makakuha ng hindi nararapat na pakinabang sa pamamagitan ng pandaraya o paglabag sa patas na proseso.
+          </p>
+
+          <blockquote>
+            <p>
+              Kapag ginamit natin ang salitang diskarte upang pagtakpan ang isang maling gawain, hindi natin binabago ang tunay na katangian nito.<br>
+              Binabago lamang natin ang paraan ng pagtingin natin dito.
+            </p>
+          </blockquote>
+
+                            <h2>
+            ANO ANG SINASABI NG AKTWAL NA MGA DATOS?
+          </h2>
+
+          <p>
+            Sa Global Corruption Barometer–Asia 2020 ng Transparency International, lumabas ang mga sumusunod na datos para sa Pilipinas:
+          </p>
+
+          <ul>
+            <li>
+              86% ang naniniwalang malaking problema ang korupsiyon sa gobyerno.
+            </li>
+
+            <li>
+              19% ng mga gumamit ng pampublikong serbisyo ang nag-ulat na nagbayad sila ng suhol sa nakaraang labindalawang buwan.
+            </li>
+
+            <li>
+              22% ng mga gumamit ng pampublikong serbisyo ang nag-ulat na gumamit sila ng personal na koneksyon sa pagkuha ng serbisyo sa parehong panahon.
+            </li>
+
+            <li>
+              28% ang nagsabing inalok sila ng suhol kapalit ng kanilang boto.
+            </li>
+          </ul>
+
+          <p>
+            Hindi dapat pagsama-samahin ang mga porsiyentong ito upang makabuo ng bilang ng mga tiwaling Pilipino. Magkakaiba ang sinusukat ng mga ito at maaaring may mga respondent na kabilang sa higit sa isang kategorya.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong nangangahulugang tiwali ang lahat ng gumamit ng personal na koneksyon o nagbayad ng suhol.
+          </p>
+
+          <p>
+            May mga taong humingi lamang ng lehitimong tulong, at mayroon ding mga napilitang magbayad dahil sa pangingikil. Ang pagtanggap ng alok na bilhin ang boto ay hindi rin katumbas ng aktwal na pagbebenta nito.
+          </p>
+
+          <p>
+            Gayunman, malinaw na ang korupsiyon ay hindi lamang isang malayong problemang nangyayari sa matataas na tanggapan ng pamahalaan.
+          </p>
+
+          <blockquote>
+            <p>
+              Bahagi rin ito ng mga transaksyong direktang nararanasan ng ordinaryong mamamayan.
+            </p>
+          </blockquote>
+
+          <p>
+            Mas lumalalim ang usapin kapag sinusuri natin kung pare-pareho ba ang pagkilala ng mga Pilipino sa iba't ibang anyo ng korupsiyon.
+          </p>
+
+          <p>
+            Sa nationwide Ulat ng Bayan survey ng Pulse Asia noong Setyembre 27–30, 2025, tinanong ang 1,200 adultong respondent kung alin sa iba't ibang gawain ang itinuturing nilang korupsiyon, sa pampubliko man o pribadong sektor.
+          </p>
+
+          <p>
+            Batay sa resulta:
+          </p>
+
+          <ul>
+            <li>
+              75% — Pagtanggap o pagbibigay ng suhol.
+            </li>
+
+            <li>
+              67% — Maling paggamit ng pampublikong pondo o yaman ng kumpanya.
+            </li>
+
+            <li>
+              64% — Pag-aalok o pagtanggap ng kickback para sa kontrata o serbisyo.
+            </li>
+
+            <li>
+              49% — Insider trading o financial fraud.
+            </li>
+
+            <li>
+              41% — Pag-iwas sa mga obligasyong pangbuwis o regulatory requirements.
+            </li>
+
+            <li>
+              38% — Nepotism o favoritism sa hiring at promotion.
+            </li>
+
+            <li>
+              27% — Hindi pagsisiwalat ng conflict of interest.
+            </li>
+          </ul>
+
+          <p>
+            Ang mga respondent ay pinahintulutang pumili ng higit sa isang sagot.
+          </p>
+
+          <p>
+            Kapansin-pansin ang malaking pagkakaiba sa pagkilala sa mga gawaing ito.
+          </p>
+
+          <p>
+            Tatlo sa bawat apat na respondent ang kumilala sa suhulan bilang korupsiyon. Ngunit mas mababa sa kalahati ang kumilala sa pag-iwas sa buwis o regulatory requirements, nepotism o favoritism, at hindi pagsisiwalat ng conflict of interest bilang mga anyo nito.
+          </p>
+
+          <p>
+            Hindi nito ibig sabihing ang mga hindi pumili sa isang partikular na sagot ay sumusuporta, gumagawa o pumapayag sa naturang gawain.<br>
+            Hindi rin nito pinatutunayang may dobleng pamantayan ang bawat indibidwal na respondent.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang direktang ipinapakita ng survey ay hindi pare-pareho ang pagkilala ng mamamayan sa iba't ibang gawaing maaaring magkaroon ng kaugnayan sa korupsiyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Mahalaga ito dahil maaaring madaling matukoy bilang korupsiyon ang isang gawaing hayagang kinasasangkutan ng suhol o maling paggamit ng pampublikong pondo, samantalang hindi ganoon kalawak ang pagkilala sa iba pang gawaing may kinalaman sa pansariling pakinabang, hindi makatarungang pagpapabor o pag-iwas sa legal na obligasyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi sapat na alam nating masama ang korupsiyon. Mahalaga ring nauunawaan natin kung ano ang iba't ibang anyo nito, kabilang ang mga gawaing maaaring makapagbigay ng pakinabang sa atin.
+            </p>
+          </blockquote>
+
+          <p>
+            Samantala, sa October 2025 Mega Manila survey ng Social Weather Stations (SWS), batay sa mga iniulat na resulta, 75% ng mga respondent ang nagtukoy sa mga empleyado ng gobyernong humihingi ng suhol bilang pangunahing nagpapasimula ng suhulan, samantalang 23% ang nagtukoy sa mga mamamayang nagbibigay nito.
+          </p>
+
+          <p>
+            Datos ito tungkol sa pananaw ng mga respondent sa Mega Manila, hindi aktwal na bilang ng mga insidenteng pinasimulan ng bawat panig sa buong bansa.
+          </p>
+
+          <p>
+            Ngunit mahalaga ang pagkakaibang tinutukoy nito.
+          </p>
+
+          <p>
+            May mga pagkakataong ang mamamayan ang biktima ng isang tiwaling sistema. Mayroon ding mga pagkakataong ang mamamayan mismo ang kusang naghahanap ng paraan upang makinabang sa sistemang iyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi dapat paghaluin ang dalawang sitwasyong ito.
+            </p>
+          </blockquote>
+
+          <h2>
+            BAKIT MADALI NATING MAKITA ANG MALAKING KORUPSIYON PERO MADALI RIN NATING PALUSUTIN ANG MALIIT?
+          </h2>
+
+          <p>
+            Sa behavioral psychology, may konseptong tinatawag na moral disengagement na malawak na tinalakay sa mga pag-aaral ni Albert Bandura.
+          </p>
+
+          <p>
+            Ito ang proseso kung saan nakakahanap ang isang tao ng mga katwirang nagpapahintulot sa kanyang gumawa ng mali nang hindi niya kailangang tingnan ang sarili bilang masamang tao o lubusang harapin ang moral na pananagutan sa kanyang ginawa.
+          </p>
+
+          <p>
+            Pamilyar ang ilan sa mga ganitong katwiran:<br>
+            Maliit na halaga lang naman.<br>
+            Ginagawa rin naman ng iba.<br>
+            Wala namang direktang nasaktan.<br>
+            Sayang ang pagkakataon.<br>
+            Hindi naman ako ang nagpasimula.<br>
+            Mas malaki pa nga ang ninanakaw ng mga politiko.
+          </p>
+
+          <p>
+            May iba't ibang mekanismong makatutulong upang maipaliwanag ang ganitong pag-uugali.
+          </p>
+
+          <p>
+            Ang euphemistic labeling ay pagpapalit ng tawag sa isang maling gawain upang magmukhang hindi gaanong masama—gaya ng pagtawag sa pandaraya bilang diskarte.<br>
+            Ang advantageous comparison ay paghahambing ng sariling maling gawain sa mas malalang kasalanan ng iba upang magmukhang katanggap-tanggap ang sariling ginagawa.<br>
+            Ang diffusion of responsibility ay pagpapahina sa pagkilala sa sariling pananagutan kapag marami ang sangkot o ginagawa rin ito ng ibang tao.<br>
+            Ang minimization of consequences naman ay pagmamaliit o pagbabalewala sa pinsalang dulot ng sariling gawain.
+          </p>
+
+          <p>
+            Sa halip na suriin kung tama o mali ang mismong ginagawa, naghahanap tayo ng paraan upang hindi lubusang harapin ang pananagutan dito.
+          </p>
+
+          <p>
+            Dito rin pumapasok ang selective morality o piling pamantayang moral.
+          </p>
+
+          <p>
+            Mahigpit tayo sa maling ginagawa ng ibang tao ngunit nagiging maluwag tayo kapag sarili nating interes, pamilya, kaibigan o pinapanigang personalidad ang sangkot.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nagbago ang maling gawain.<br>
+              Ang nagbago ay ang pamantayang ginagamit natin sa paghusga rito.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang pagkakaroon ng mas malaking magnanakaw ay hindi nagpapawalang-sala sa mas maliit na magnanakaw.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi sukatan ng sariling integridad ang laki ng kasalanan ng ibang tao.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG MALI AY NAGIGING NORMAL SA LIPUNAN
+          </h2>
+
+          <p>
+            May mahalagang pagkakaiba ang isang maling gawaing paminsan-minsang nangyayari at isang maling gawaing tinatanggap na bilang normal na bahagi ng sistema.
+          </p>
+
+          <p>
+            Sa social science, mahalaga rito ang konsepto ng social norms—mga inaasahan at impormal na pamantayang nakaaapekto sa pag-uugali ng isang tao sa loob ng kanyang komunidad.
+          </p>
+
+          <p>
+            Kapag nakikita nating ginagawa ng maraming tao ang isang maling gawain nang walang kaparusahan, maaaring humina ang ating pagnanais na sumunod sa tamang proseso.<br>
+            Kapag ang mga nandaraya ang mabilis na nakakakuha ng benepisyo habang ang mga sumusunod sa patakaran ang nahuhuli, nagmumukhang kawalan pa ng diskarte ang pagiging matapat.<br>
+            Kapag ang taong tumatangging makisali ay tinatawag na mahina, tanga, walang pakisama o masyadong idealistic, nagkakaroon ng panlipunang pressure na makisabay sa maling gawain.
+          </p>
+
+          <p>
+            Sa isang pag-aaral nina Simon Gächter at Jonathan Schulz na inilathala sa scientific journal na Nature noong 2016, sinuri ang pag-uugali kaugnay ng katapatan ng 2,568 kabataang kalahok mula sa 23 bansa.
+          </p>
+
+          <p>
+            Gumamit ang mga mananaliksik ng index ng paglaganap ng paglabag sa mga patakaran sa lipunan na nakabatay sa country-level data tungkol sa korupsiyon, tax evasion at pandaraya sa politika.
+          </p>
+
+          <p>
+            Natuklasan nila ang makabuluhang ugnayan sa pagitan ng mas laganap na paglabag sa mga patakaran sa isang lipunan at ng mas mababang antas ng personal na katapatang nasusukat sa kanilang behavioral experiment.
+          </p>
+
+          <p>
+            Hindi nito sinasabing awtomatikong magiging mandaraya ang bawat taong lumaki sa tiwaling kapaligiran. Hindi rin nito pinatutunayang iisang salik lamang ang sanhi ng personal na kawalan ng katapatan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit ipinapakita nitong may mahalagang kaugnayan ang kapaligirang panlipunan sa personal na integridad.
+            </p>
+          </blockquote>
+
+          <p>
+            Ganito rin ang isang suliraning ipinaliliwanag ng mga pag-aaral tungkol sa collective action problem sa korupsiyon, kabilang ang research nina Anna Persson, Bo Rothstein at Jan Teorell noong 2013 at ang pagsusuri ng OECD tungkol sa public integrity noong 2018.
+          </p>
+
+          <p>
+            Kapag naniniwala ang mga tao na laganap na ang pandaraya at walang saysay ang pagiging matapat nang mag-isa, mas nagiging mahirap ang sama-samang pagbabago.
+          </p>
+
+          <p>
+            Maaaring alam ng isang tao na mali ang katiwalian ngunit naniniwala siyang siya lamang ang malulugi kapag tumangging makisali habang nagpapatuloy naman sa pandaraya ang iba.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa ganitong kalagayan, hindi sapat ang simpleng pagpapayo na maging mabuting tao ang lahat. Kailangan ding baguhin ang mga sistemang nagbibigay ng pakinabang sa pandaraya at nagpapahirap sa mga sumusunod sa tamang proseso.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang problema ay hindi lamang kung sino ang unang gumawa ng mali.<br>
+            Problema rin kung paano nagiging katanggap-tanggap sa iba ang patuloy na paggawa nito.
+          </p>
+
+          <p>
+            Kapag ang pandaraya ay ginagantimpalaan at ang pagiging matapat ay pinagtatawanan, ang maling gawain ay hindi na lamang personal na pagkukulang. Nagiging bahagi na ito ng kulturang pinananatili ng lipunan.
+          </p>
+
+          <h2>
+            PAKIKISAMA, UTANG NA LOOB AT PALAKASAN
+          </h2>
+
+          <p>
+            Mahalaga ring maunawaan kung paano maaaring maabuso ang ilang pagpapahalagang nakaugat sa ating kultura.
+          </p>
+
+          <p>
+            Ang pakikisama ay hindi masama.<br>
+            Ang utang na loob ay hindi masama.<br>
+            Ang pagtulong sa pamilya, kaibigan at kakilala ay hindi rin masama.
+          </p>
+
+          <p>
+            Nagiging problema ang mga ito kapag ginagamit na dahilan upang balewalain ang patas na proseso, pagtakpan ang maling gawain o umiwas sa pananagutan.
+          </p>
+
+          <p>
+            Kapag ginagamit ang pakikisama bilang dahilan upang sadyang pagtakpan o ipagtanggol ang katiwalian, hindi na simpleng pakikisama ang usapin.<br>
+            Kapag ang utang na loob ay ginagawang obligasyon nating suportahan ang isang tao kahit umaabuso na siya sa kapangyarihan, maaari itong maging instrumento ng political patronage.<br>
+            Kapag ang pagtulong sa kamag-anak ay nangangahulugang hindi makatarungang pagkakait ng oportunidad sa ibang mas kwalipikadong tao, hindi na ordinaryong pagtulong ang nangyayari.
+          </p>
+
+          <p>
+            Sa pag-aaral ni Jacklyn Cleofas na inilathala sa Kritika Kultura noong 2019, tinalakay ang utang na loob bilang isang pagpapahalagang Pilipino na maaaring maging mabuting katangian kapag naisasabuhay nang naaayon sa makatarungang ugnayan at wastong pagpapasya.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalaga ang ganitong pagtingin upang maunawaan na hindi kailangang talikuran ang ating mga pagpapahalaga para labanan ang korupsiyon. Ang kailangang tanggihan ay ang mga mapaminsalang aplikasyon ng mga ito na sumasalungat sa katarungan.
+            </p>
+          </blockquote>
+
+          <p>
+            Mayroon ding direktang research tungkol sa papel ng organizational culture sa katiwalian sa mga institusyon sa Pilipinas.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Ma. Regina Hechanova, Isabel Melgar, Patrick Falguera at Mario Villaverde noong 2014, na kinabibilangan ng 350 respondent mula sa walong pampublikong ospital sa Pilipinas sa kanilang final survey sample, natukoy ang mahalagang kaugnayan ng halimbawa ng mga pinuno at empleyado, mga umiiral na sistema at mekanismo ng kontrol sa pagtanggap at napapansing paglaganap ng mga tiwaling gawain.
+          </p>
+
+          <p>
+            Ang sinukat sa survey ay ang pagtanggap ng mga respondent sa iba't ibang corrupt practices at ang kanilang pananaw kung gaano kadalas itong nangyayari sa kanilang organisasyon. Hindi ito independent audit ng aktwal na bilang ng mga insidente ng korupsiyon sa mga ospital.
+          </p>
+
+          <p>
+            Ipinapakita ng research na parehong mahalaga ang personal na pag-uugali at ang kapaligirang institusyonal.
+          </p>
+
+          <p>
+            Hindi sapat na may nakasulat na code of conduct kung ang mismong mga taong may awtoridad ay hindi nagbibigay ng mabuting halimbawa, o kung mahina ang mekanismo ng pagpapanagot sa mga lumalabag dito.
+          </p>
+
+          <p>
+            Samantala, sa pag-aaral nina Tristan Canare, Ronald Mendoza at Mario Antonio Lopez na inilathala noong 2018, batay sa datos mula sa mga botanteng mababa ang kita sa Metro Manila kaugnay ng 2016 elections, lumabas na ang vote-buying ay hindi lamang isinasagawa sa pamamagitan ng pera kundi maging sa iba pang materyal na benepisyo.
+          </p>
+
+          <p>
+            Mahalagang maunawaan ang ganitong gawain sa mas malawak na konteksto ng political patronage at clientelism—mga ugnayang nakabatay sa pagpapalitan ng personal na pabor, benepisyo at suportang pampolitika.
+          </p>
+
+          <p>
+            Hindi naman awtomatikong nangangahulugang ang bawat tumanggap ng benepisyo ay bumoto sa kandidatong nagbigay nito o na iyon ang pangunahing dahilan ng kanyang pagboto.
+          </p>
+
+          <p>
+            Gayunman, ang paulit-ulit na pagpapalitan ng personal na pabor at suportang pampolitika ay maaaring makatulong sa pagpapanatili ng isang sistemang nakasalalay sa koneksyon at dependency sa halip na patas na pamamahala.
+          </p>
+
+          <p>
+            Hindi lamang isang araw ng eleksyon ang pinag-uusapan dito.
+          </p>
+
+          <blockquote>
+            <p>
+              Kasama rito ang paghubog ng isang sistemang ang serbisyong dapat ay karapatan ng mamamayan ay nagmumukhang personal na pabor mula sa isang makapangyarihang tao.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi ibig sabihin nito na likas na tiwali ang kulturang Pilipino.
+          </p>
+
+          <p>
+            Ang problema ay hindi ang mismong mga pagpapahalagang Pilipino, kundi ang paggamit sa mga ito upang bigyang-katwiran ang mga gawaing salungat sa katarungan at kabutihang panlahat.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nasusukat ang mabuting pakikisama sa dami ng maling gawaing kaya nating palampasin para sa taong malapit sa atin.
+            </p>
+          </blockquote>
+
+                            <h2>
+            ANG BAWAT PANSARILING LAMANG AY MAAARING MAGING PASANIN NG IBANG TAO
+          </h2>
+
+          <p>
+            Dito higit na mauunawaan kung bakit maihahambing ang korupsiyon sa isang nakatagong buwis na ipinapasa natin sa isa't isa.
+          </p>
+
+          <p>
+            Kapag gumamit tayo ng koneksyon upang makasingit sa pila, ang ibang taong dumaan sa tamang proseso ang maaaring magbayad sa pamamagitan ng karagdagang oras ng paghihintay.<br>
+            Kapag kumuha tayo ng benepisyong hindi naman tayo kwalipikadong makatanggap, maaaring mabawasan ang pondong magagamit ng mga tunay na nangangailangan.<br>
+            Kapag sadyang umiwas tayo sa tamang pagbabayad ng buwis sa pamamagitan ng pandaraya, nababawasan ang kitang dapat mapunta sa pamahalaan.
+          </p>
+
+          <p>
+            Ang kakulangang ito ay maaaring humantong sa mas limitadong serbisyo, pagbabawas ng ibang pampublikong paggasta, karagdagang pangungutang o iba pang hakbang upang makalikom ng kita.
+          </p>
+
+          <p>
+            Hindi nangangahulugang awtomatikong tataas ang tax rate ng bawat mamamayan. Ngunit ang pagkawala ng pondong dapat sana ay magagamit para sa pampublikong pangangailangan ay maaaring lumikha ng karagdagang pasanin sa lipunan.
+          </p>
+
+          <p>
+            Kapag nakakuha ng kontrata ang isang negosyo dahil sa suhol sa halip na kalidad at patas na kompetisyon, maaaring mawalan ng oportunidad ang mga negosyong sumusunod sa tamang proseso.<br>
+            Kapag naging bahagi na ng gastos sa negosyo ang pagbabayad ng suhol, maaari nitong pataasin ang operating costs, pahinain ang patas na kompetisyon at hikayatin ang ilang negosyo na ipasa ang bahagi ng gastos sa presyo ng kanilang produkto o serbisyo.
+          </p>
+
+          <p>
+            Maaari rin nitong pahinain ang kagustuhang mamuhunan ng mga negosyong naghahanap ng maaasahang patakaran at patas na kondisyon sa pagnenegosyo.
+          </p>
+
+          <p>
+            Kapag nabigyan ng posisyon ang isang tao dahil sa hindi makatarungang pagpapabor, maaaring mawalan ng oportunidad ang isang mas kwalipikadong aplikante.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi laging nakikita kung sino ang direktang nagbabayad sa ating panlalamang.<br>
+              Ngunit hindi nangangahulugang walang napipinsala.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa economics, ang ilan sa mga pinsalang ito ay maipapaliwanag sa pamamagitan ng konsepto ng negative externality—ang masamang epekto ng isang gawain na ipinapasa sa ibang tao sa halip na lubusang sagutin ng mismong gumagawa nito.
+          </p>
+
+          <p>
+            Mayroon ding opportunity cost—ang halaga ng mga oportunidad o benepisyong nawawala dahil ang mga yaman, pondo at serbisyo ay nagagamit sa maling paraan sa halip na sa mas kapaki-pakinabang na layunin.
+          </p>
+
+          <p>
+            Halimbawa, ang pondong nawala dahil sa katiwalian ay maaaring pondong hindi na magagamit para sa karagdagang gamot, silid-aralan o iba pang serbisyong kailangan ng mamamayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa madaling salita, may pansariling pakinabang na ang kabayaran ay ipinapasa sa ibang tao.
+            </p>
+          </blockquote>
+
+          <p>
+            At hindi rin pantay-pantay ang kakayahan nating sagutin ang mga pasaning ito.
+          </p>
+
+          <p>
+            Ang taong may sapat na pera ay maaaring makalipat sa pribadong ospital, makahanap ng ibang serbisyo o gumastos upang makabawi sa pinsala.<br>
+            Ang taong kapos sa kita at higit na umaasa sa pampublikong serbisyo ay maaaring walang ganoong alternatibo.
+          </p>
+
+          <p>
+            Kaya ang korupsiyon ay hindi lamang usapin ng nawawalang pera. Maaari rin nitong palalain ang umiiral na hindi pagkakapantay-pantay sa lipunan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang diskarte ng isang tao na nakabatay sa pandaraya ay maaaring maging dagdag na pasanin ng kapwang piniling maging matapat.
+            </p>
+          </blockquote>
+
+          <p>
+            At kapag paulit-ulit itong nangyayari sa iba't ibang bahagi ng lipunan, tayo mismo ang tumutulong sa pagpapanatili ng sistemang inirereklamo natin.
+          </p>
+
+          <h2>
+            HINDI PARE-PAREHO ANG BIGAT NG PANANAGUTAN
+          </h2>
+
+          <p>
+            Mahalagang linawin na ang pagkilala sa papel ng ordinaryong mamamayan ay hindi dapat gamitin upang pagaanin ang pananagutan ng mga tiwaling opisyal.
+          </p>
+
+          <p>
+            Hindi maaaring basta ipantay ang ilang daang pisong suhol sa pagnanakaw ng daan-daang milyong piso sa kaban ng bayan.
+          </p>
+
+          <p>
+            Gayunman, hindi rin sapat na halaga lamang ng perang sangkot ang gawing sukatan ng bigat ng katiwalian.
+          </p>
+
+          <p>
+            Ang maliit na suhol upang makalusot ang isang hindi ligtas na gusali, sasakyan o produkto sa kinakailangang inspeksyon ay maaaring humantong sa napakalaking pinsala.
+          </p>
+
+          <p>
+            Mahalaga ring isaalang-alang ang kapangyarihang inabuso, karapatang nilabag, dami ng taong naapektuhan at lawak ng pinsalang maaaring idulot ng isang gawain.
+          </p>
+
+          <p>
+            Hindi rin magkapantay ang pananagutan ng taong kusang nanunuhol at ng taong napilitang magbayad dahil sa pangingikil, pagbabanta o pangangailangang makuha ang serbisyong karapatan naman niyang matanggap.
+          </p>
+
+          <p>
+            May mga mamamayang walang sapat na kapangyarihan upang tutulan ang katiwalian nang hindi nalalagay sa panganib ang kanilang kabuhayan, kaligtasan o access sa mahahalagang serbisyo.
+          </p>
+
+          <p>
+            Hindi rin lahat ng hindi nakapagsusumbong ng katiwalian ay kunsintidor. Maaaring wala silang ligtas at epektibong paraan upang gawin ito.
+          </p>
+
+          <blockquote>
+            <p>
+              May mga taong pinagsasamantalahan ng sistema.<br>
+              May mga taong sadyang nagsasamantala sa sistema.
+            </p>
+          </blockquote>
+
+          <p>
+            At may mga taong may kapangyarihang magpanatili o magbago ng mismong sistema.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi dapat ituring na magkakapantay ang kanilang pananagutan.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa Article XI, Section 1 ng 1987 Philippine Constitution, malinaw na ang pampublikong katungkulan ay isang tiwalang ipinagkakaloob ng mamamayan.
+          </p>
+
+          <p>
+            Ang mga opisyal at empleyado ng pamahalaan ay may natatanging obligasyong managot sa publiko.
+          </p>
+
+          <p>
+            May higit silang kapangyarihan, access sa pampublikong yaman at kakayahang gumawa ng mga desisyong nakaaapekto sa maraming tao.
+          </p>
+
+          <p>
+            Kaya nararapat lamang na mas mataas ang pamantayan ng integridad at pananagutang hinihingi sa kanila.
+          </p>
+
+          <p>
+            Gayunman, kinikilala rin ng ating mga batas na hindi lamang mga opisyal ng pamahalaan ang maaaring magkaroon ng legal na pananagutan sa mga tiwaling transaksyon.
+          </p>
+
+          <p>
+            Ang Republic Act No. 3019 o Anti-Graft and Corrupt Practices Act ay sumasaklaw sa mga partikular na ipinagbabawal na gawain ng mga opisyal at pribadong indibidwal.
+          </p>
+
+          <p>
+            Sa ilalim naman ng Article 212 ng Revised Penal Code, maaaring magkaroon ng kriminal na pananagutan ang taong nag-aalok, nangangako o nagbibigay ng suhol sa isang pampublikong opisyal sa mga sitwasyong saklaw ng kaugnay na mga probisyon tungkol sa bribery.
+          </p>
+
+          <p>
+            Ipinagbabawal din ng Section 261(a) ng Omnibus Election Code ang vote-buying at vote-selling.
+          </p>
+
+          <p>
+            Samantala, ipinagbabawal ng Republic Act No. 11032 ang fixing at pakikipagsabwatan sa mga fixer kapalit ng pakinabang sa mga sitwasyong saklaw ng batas.
+          </p>
+
+          <p>
+            Sa usapin naman ng pagbabayad ng buwis, ipinagbabawal ng Section 254 ng National Internal Revenue Code, as amended, ang sadyang pagtatangkang umiwas sa buwis na ipinapataw ng naturang batas o sa pagbabayad nito.
+          </p>
+
+          <p>
+            Mahalagang maunawaan ang pagkakaiba ng legal na tax avoidance at ilegal na tax evasion.
+          </p>
+
+          <p>
+            Ang paggamit ng lehitimong tax exemptions, deductions, incentives at iba pang paraang pinahihintulutan ng batas ay hindi awtomatikong pandaraya o korupsiyon.
+          </p>
+
+          <p>
+            Ibang usapin ang sadyang pagtatago ng taxable income, pagsisinungaling sa mga kinakailangang deklarasyon o paggamit ng mapanlinlang na paraan upang takasan ang legal na obligasyong magbayad ng buwis.
+          </p>
+
+          <p>
+            Ang partikular na kriminal na pananagutan sa lahat ng nabanggit na gawain ay nakabatay pa rin sa mga elemento ng paglabag, ebidensiya, mga naaangkop na legal na depensa at wastong proseso.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pananagutan ng mamamayan ay hindi kapalit ng pananagutan ng pamahalaan. Ang mas malaking pananagutan ng pamahalaan ay hindi rin lisensya para sa pansariling katiwalian ng mamamayan.
+            </p>
+          </blockquote>
+
+          <p>
+            Pareho itong dapat kilalanin nang hindi pinapantay ang kanilang bigat.
+          </p>
+
+          <h2>
+            HINDI SAPAT ANG PERSONAL NA KATAPATAN, PERO HINDI RIN ITO PUWEDENG MAWALA
+          </h2>
+
+          <p>
+            Sa national survey ng Social Weather Stations noong Hunyo 20–29, 2026, 52% ng mga adultong Pilipino ang sumang-ayon sa pahayag na walang magagawa ang isang taong katulad nila upang mabawasan ang korupsiyon sa gobyerno.
+          </p>
+
+          <p>
+            Tatlongpu't porsiyento ang hindi sumang-ayon, samantalang 17% ang hindi makapagpasya.
+          </p>
+
+          <p>
+            Ang kabuuang 99% ay resulta ng rounding ng mga inilathalang porsiyento.
+          </p>
+
+          <p>
+            Hindi ito ebidensiyang tiwali, walang pakialam o kunsintidor ang karamihan sa mga Pilipino.
+          </p>
+
+          <p>
+            Ngunit mahalagang indikasyon ito ng mahinang paniniwala ng maraming mamamayan sa sarili nilang kakayahang makapag-ambag sa paglaban sa korupsiyon.
+          </p>
+
+          <p>
+            Nauunawaan kung bakit may ganitong pakiramdam.
+          </p>
+
+          <p>
+            Hindi kayang buwagin ng isang matapat na mamamayan lamang ang isang malawak at makapangyarihang network ng katiwalian.
+          </p>
+
+          <p>
+            Hindi sapat ang pagiging mabuting tao upang ayusin ang mahihinang institusyon, pigilan ang pagnanakaw ng pampublikong pondo o matiyak ang makatarungang pagpapatupad ng batas.
+          </p>
+
+          <p>
+            Kailangan ang independent oversight, transparent na paggamit ng pondo, maayos at patas na public procurement, epektibong audit, proteksyon sa mga nagsusumbong ng katiwalian, mahusay na serbisyo at makatarungang pagpapanagot sa mga lumalabag sa batas.<br>
+            Kailangan ding gawing mas malinaw, mabilis at madaling ma-access ang mga lehitimong proseso upang mabawasan ang mga pagkakataon para sa pangingikil, fixing at hindi makatarungang pagpapabor.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi dapat maging parusa sa mamamayan ang pagpiling sumunod sa tamang proseso.<br>
+              Ngunit hindi rin magiging sapat ang pagbabago ng mga institusyon kung patuloy nating gagamitin ang mga kahinaan ng sistema para sa sariling pakinabang.
+            </p>
+          </blockquote>
+
+          <p>
+            May konkretong papel ang bawat sektor ng lipunan.
+          </p>
+
+          <ul>
+            <li>
+              Ang mga opisyal ay kailangang gumamit ng kapangyarihan para sa publiko, hindi para sa sariling interes.
+            </li>
+
+            <li>
+              Ang mga negosyo ay kailangang makipagkompetensya nang patas, tumupad sa kanilang legal na obligasyon at tumangging gumamit ng suhol at pandaraya.
+            </li>
+
+            <li>
+              Ang mga empleyado ay kailangang maging tapat sa paggamit ng mga yaman at responsibilidad na ipinagkatiwala sa kanila.
+            </li>
+
+            <li>
+              Ang mga mamamayan ay kailangang umiwas sa kusang pakikipagsabwatan, hindi humingi ng espesyal na pabor na lumalabag sa patas na proseso, at magbantay sa paggamit ng pampublikong pondo.
+            </li>
+
+            <li>
+              Ang mga botante ay kailangang maningil ng pananagutan batay sa mga ginawa at ebidensiya, hindi sa personal na pakinabang o katapatan sa isang politiko.
+            </li>
+
+            <li>
+              Ang mga pamilya at komunidad ay kailangang itigil ang pagpuri sa pandaraya bilang tanda ng katalinuhan at pagiging madiskarte.
+            </li>
+          </ul>
+
+          <p>
+            Maaari ring magsumbong sa mga naaangkop na institusyon kapag may sapat na batayan at ligtas na paraan upang gawin ito.
+          </p>
+
+          <p>
+            Hindi kailangang pare-pareho ang kapangyarihan natin upang magkaroon tayo ng kanya-kanyang pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang layunin ay hindi lamang hikayatin ang mamamayan na maging matapat, kundi bumuo rin ng sistemang hindi nagpapahirap sa mga taong pinipiling maging matapat.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PAGLABAN SA KORUPSIYON AY HINDI DAPAT NAGTATAPOS KUNG SAAN NAGSISIMULA ANG ATING PANSARILING INTERES
+          </h2>
+
+          <p>
+            Hindi natin kailangang tumigil sa pagpuna sa mga tiwaling opisyal upang masuri ang sarili nating mga gawain.<br>
+            Hindi natin kailangang mamili sa pagitan ng institutional accountability at personal responsibility.
+          </p>
+
+          <blockquote>
+            <p>
+              Parehong kailangan.
+            </p>
+          </blockquote>
+
+          <p>
+            Makatwiran ang paghingi natin ng isang gobyernong hindi nagnanakaw, hindi nandaraya at hindi gumagamit ng kapangyarihan para sa sariling pakinabang.<br>
+            Ngunit makatwiran din na hingin natin sa ating sarili ang integridad na hinihingi natin sa kanila.
+          </p>
+
+          <p>
+            Hindi lahat ng Pilipino ay tiwali.<br>
+            Hindi lahat ay nakikinabang sa korupsiyon.
+          </p>
+
+          <p>
+            Marami ang matapat, sumusunod sa batas at tumatangging makisali sa maling gawain kahit sila pa ang nahihirapan dahil dito.
+          </p>
+
+          <p>
+            Wala ring sapat na batayan sa mga datos na tinalakay upang ideklarang personal na gumagawa ng korupsiyon ang karamihan sa mga Pilipino.
+          </p>
+
+          <p>
+            Ngunit hindi natin kailangang patunayang tiwali ang karamihan upang kilalaning may problemang panlipunan sa pagkunsinti, pagbibigay-katwiran at pagtanggap sa iba't ibang anyo ng katiwalian.
+          </p>
+
+          <p>
+            Sila mismong mga taong pinipiling maging matapat ang mas lalong nalulugi kapag patuloy nating ginagawang katanggap-tanggap ang pandaraya ng iba at ng ating sarili.
+          </p>
+
+          <p>
+            Kaya bago natin tawaging diskarte ang isang gawain, mahalagang itanong:
+          </p>
+
+          <blockquote>
+            <p>
+              May nilabag ba tayong patas na proseso?<br>
+              May karapatan o oportunidad ba ng ibang tao na nasagasaan?<br>
+              May ginamit ba tayong kapangyarihan, koneksyon o tiwala para sa hindi nararapat na pakinabang?<br>
+              At kung ibang tao ang gumawa ng eksaktong parehong bagay laban sa ating interes, diskarte pa rin ba ang itatawag natin dito?
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi dapat nakadepende sa kung sino ang nakikinabang ang ating pamantayan sa tama at mali.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG KORUPSIYON AY NAKATAGONG BUWIS NA BINABAYARAN NG BAYAN. SA TUWING GUMAGAWA TAYO NG KATIWALIAN AT TINATAWAG ITONG DISKARTE, TAYO RIN ANG LUMILIKHA AT NAGPAPASA NG PASANING IYAN SA ATING KAPWA.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang tunay na paglaban sa korupsiyon ay hindi lamang nasusukat sa tindi ng galit natin kapag tayo ang ninanakawan.<br>
+            Nasusukat din ito sa kakayahan nating tumanggi sa katiwalian kahit tayo na mismo ang may pagkakataong makinabang.
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYANG SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li class="source-group-title">
+              <strong>AKTWAL NA DATOS AT PHILIPPINE SURVEYS</strong>
+            </li>
+
+            <li>
+              <strong>Transparency International (2020).</strong> <em>Global Corruption Barometer: Asia 2020 — Philippines Country Data.</em><br>
+              <a
+                href="https://www.transparency.org/en/gcb/asia/asia-2020"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.transparency.org/en/gcb/asia/asia-2020
+              </a>
+              <br>
+              <a
+                href="https://www.transparency.org/en/countries/philippines"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.transparency.org/en/countries/philippines
+              </a>
+            </li>
+
+            <li>
+              <strong>Transparency International (2020).</strong> <em>How Much Is Your Vote Worth?</em><br>
+              <a
+                href="https://www.transparency.org/en/news/how-much-is-your-vote-worth"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.transparency.org/en/news/how-much-is-your-vote-worth
+              </a>
+            </li>
+
+            <li>
+              <strong>Pulse Asia Research, Inc. (2025).</strong> <em>September 2025 Nationwide Survey on Corruption.</em> Ulat ng Bayan Survey, September 27–30, 2025. Media Release, October 15, 2025. Table 1.<br>
+              <a
+                href="https://pulseasia.ph/updates/september-2025-nationwide-survey-on-corruption/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pulseasia.ph/updates/september-2025-nationwide-survey-on-corruption/
+              </a>
+            </li>
+
+            <li>
+              <strong>Social Weather Stations (2025).</strong> <em>October 19–22, 2025 Mega Manila Survey on Corruption.</em> Mga iniulat na resulta mula sa presentasyon ng SWS.<br>
+              <a
+                href="https://newsinfo.inquirer.net/2140103/governance-overtakes-economy-as-top-concern-84-see-a-lot-of-corruption-in-ph-govt/amp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://newsinfo.inquirer.net/2140103/governance-overtakes-economy-as-top-concern-84-see-a-lot-of-corruption-in-ph-govt/amp
+              </a>
+            </li>
+
+            <li>
+              <strong>Social Weather Stations (2026).</strong> <em>Social Weather Survey, June 20–29, 2026. Net Disagreement That a Person Like Me Cannot Do Anything to Reduce Corruption Stays Worst-on-Record at –22 in June 2026.</em><br>
+              <a
+                href="https://sws.org.ph/social-weather-report-net-disagreement-that-a-person-like-me-cannot-do-anything-to-reduce-corruption-stays-worst-on-record-at-22-in-june-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sws.org.ph/social-weather-report-net-disagreement-that-a-person-like-me-cannot-do-anything-to-reduce-corruption-stays-worst-on-record-at-22-in-june-2026/
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>ECONOMIC, CORRUPTION AT TAXATION RESEARCH</strong>
+            </li>
+
+            <li>
+              <strong>International Monetary Fund (2019).</strong> <em>Fiscal Monitor: Curbing Corruption.</em><br>
+              <a
+                href="https://www.elibrary.imf.org/abstract/book/9781498302180/ch002.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.elibrary.imf.org/abstract/book/9781498302180/ch002.xml
+              </a>
+            </li>
+
+            <li>
+              <strong>Mauro, P., Medas, P. &amp; Fournier, J. M. (2019).</strong> <em>The True Cost of Global Corruption.</em> IMF Finance &amp; Development.<br>
+              <a
+                href="https://www.imf.org/en/publications/fandd/issues/2019/09/the-true-cost-of-global-corruption-mauro"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.imf.org/en/publications/fandd/issues/2019/09/the-true-cost-of-global-corruption-mauro
+              </a>
+            </li>
+
+            <li>
+              <strong>Pacaldo, R. S. &amp; Ferrer, R. C. (2020).</strong> <em>Determinants of Tax Morale Using Structural Equation Model (SEM).</em> DLSU Business &amp; Economics Review, 29(2), 40–57.<br>
+              <a
+                href="https://animorepository.dlsu.edu.ph/ber/vol29/iss2/5/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://animorepository.dlsu.edu.ph/ber/vol29/iss2/5/
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>BEHAVIORAL, SOCIO-CULTURAL AT INSTITUTIONAL RESEARCH</strong>
+            </li>
+
+            <li>
+              <strong>Bandura, A. (1999).</strong> <em>Moral Disengagement in the Perpetration of Inhumanities.</em> Personality and Social Psychology Review, 3(3), 193–209.<br>
+              <a
+                href="https://doi.org/10.1207/S15327957PSPR0303_3"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1207/S15327957PSPR0303_3
+              </a>
+            </li>
+
+            <li>
+              <strong>Gächter, S. &amp; Schulz, J. F. (2016).</strong> <em>Intrinsic Honesty and the Prevalence of Rule Violations Across Societies.</em> Nature, 531, 496–499.<br>
+              <a
+                href="https://doi.org/10.1038/nature17160"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1038/nature17160
+              </a>
+            </li>
+
+            <li>
+              <strong>Hechanova, M. R., Melgar, I., Falguera, P. Z. &amp; Villaverde, M. (2014).</strong> <em>Organisational Culture and Workplace Corruption in Government Hospitals.</em> Journal of Pacific Rim Psychology, 8(2), 62–70.<br>
+              <a
+                href="https://doi.org/10.1017/prp.2014.5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1017/prp.2014.5
+              </a>
+            </li>
+
+            <li>
+              <strong>Canare, T. A., Mendoza, R. U. &amp; Lopez, M. A. (2018).</strong> <em>An Empirical Analysis of Vote Buying Among the Poor: Evidence from Elections in the Philippines.</em> South East Asia Research, 26(1), 58–84.<br>
+              <a
+                href="https://doi.org/10.1177/0967828X17753420"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/0967828X17753420
+              </a>
+            </li>
+
+            <li>
+              <strong>Cleofas, J. A. (2019).</strong> <em>Towards a Practical and Empirically Grounded Account of Útang-na-Loób as a Filipino Virtue.</em> Kritika Kultura.<br>
+              <a
+                href="https://archium.ateneo.edu/kk/vol1/iss33/8/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://archium.ateneo.edu/kk/vol1/iss33/8/
+              </a>
+            </li>
+
+            <li>
+              <strong>Persson, A., Rothstein, B. &amp; Teorell, J. (2013).</strong> <em>Why Anticorruption Reforms Fail—Systemic Corruption as a Collective Action Problem.</em> Governance, 26(3), 449–471.<br>
+              <a
+                href="https://doi.org/10.1111/j.1468-0491.2012.01604.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1468-0491.2012.01604.x
+              </a>
+            </li>
+
+            <li>
+              <strong>Organisation for Economic Co-operation and Development (OECD, 2018).</strong> <em>Behavioural Insights for Public Integrity.</em><br>
+              <a
+                href="https://www.oecd.org/en/publications/behavioural-insights-for-public-integrity_9789264297067-en.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.oecd.org/en/publications/behavioural-insights-for-public-integrity_9789264297067-en.html
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>LEGAL NA BATAYAN</strong>
+            </li>
+
+            <li>
+              <strong>1987 Philippine Constitution</strong> — Article XI, Section 1.
+            </li>
+
+            <li>
+              <strong>Republic Act No. 3019</strong> — Anti-Graft and Corrupt Practices Act.
+            </li>
+
+            <li>
+              <strong>Act No. 3815, as amended</strong> — Revised Penal Code, Article 212: Corruption of Public Officials.
+            </li>
+
+            <li>
+              <strong>Batas Pambansa Blg. 881</strong> — Omnibus Election Code, Section 261(a): Vote-buying and Vote-selling.
+            </li>
+
+            <li>
+              <strong>Republic Act No. 11032</strong> — Ease of Doing Business and Efficient Government Service Delivery Act of 2018, Sections 4(e), 21(h) at 22.
+            </li>
+
+            <li>
+              <strong>Republic Act No. 8424, as amended</strong> — National Internal Revenue Code, Section 254: Attempt to Evade or Defeat Tax.
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
