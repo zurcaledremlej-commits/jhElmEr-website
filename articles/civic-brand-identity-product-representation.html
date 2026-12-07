@@ -1,1 +1,1880 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="MAY NAISAGOT KA, PERO MAY NASAGOT KA BA? — BRAND IDENTITY VS PRODUCT REPRESENTATION AT ANG KAPILOSOPOHANG BALUKTOT ANG LOHIKA. Isang fact-based na Civic Explainer tungkol sa pagkakaiba ng brand identity at product representation, packaging imagery, consumer perception, false analogy, red herring, straw man, motivated reasoning, myside bias, belief bias, at wastong pagsusuri ng argumento at ebidensya."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-brand-identity-product-representation.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-brand-identity-product-representation.html"
+  >
+
+  <title>MAY NAISAGOT KA, PERO MAY NASAGOT KA BA? — BRAND IDENTITY VS PRODUCT REPRESENTATION AT ANG KAPILOSOPOHANG BALUKTOT ANG LOHIKA | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+.sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+    
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+      }
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          MAY NAISAGOT KA, PERO MAY NASAGOT KA BA? — BRAND IDENTITY VS PRODUCT REPRESENTATION AT ANG KAPILOSOPOHANG BALUKTOT ANG LOHIKA
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-brand-identity-product-representation.png"
+            alt="Simbolikong visual ng brand identity at product representation na nagpapakita ng baluktot na timbangan na may Jollibee mascot sa isang panig at banana chips packaging na may larawan ng saging sa kabilang panig, bilang representasyon ng maling paghahambing, baluktot na lohika, at pagkakaiba ng pagkakakilanlan ng tatak at representasyon ng produkto."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <h2>
+            BRAND IDENTITY VS PRODUCT REPRESENTATION AT ANG KAPILOSOPOHANG BALUKTOT ANG LOHIKA
+          </h2>
+
+          <p>
+            Hindi lahat ng sagot ay sumasagot sa argumento. May mga sagot na mahusay lamang pakinggan, nakakatawa sa mga nakikinig at kapani-paniwala sa mga taong gusto nang maniwala sa konklusyon nito.
+          </p>
+
+          <p>
+            Ngunit kapag sinuri ang lohika, maaaring wala naman talaga itong nasagot sa pangunahing usapin.
+          </p>
+
+          <p>
+            May mga pagkakataong mas pinagkakaabalahan nating humanap ng maisasagot kaysa unawain kung ano talaga ang kailangang sagutin.
+          </p>
+
+          <p>
+            Ang mas nakababahala, ipinagmamalaki pa natin ang ating kapilosopohan kahit ang nagawa lamang nito ay ilihis ang usapin mula sa argumentong dapat sagutin at magsilbing depensa sa naratibong nais nating paniwalaan.
+          </p>
+
+          <p>
+            Isang magandang halimbawa nito ang paghahambing sa mascot ng isang tatak at sa larawan ng isang sangkap sa packaging ng isang produkto.
+          </p>
+
+          <blockquote>
+            <p>
+              Dahil pareho silang gumagamit ng larawan, pareho na ba ang kanilang tungkulin, kahulugan at pamantayan?
+            </p>
+          </blockquote>
+
+          <h2>
+            BRAND IDENTITY VS PRODUCT REPRESENTATION
+          </h2>
+
+          <p>
+            Sa larangan ng marketing, ang BRAND IDENTITY ay binubuo ng mga elementong ginagamit upang makilala at maiba ang isang tatak mula sa iba.
+          </p>
+
+          <p>
+            Kabilang dito ang pangalan, logo, mascot, kulay, typography at iba pang simbolo ng pagkakakilanlan.
+          </p>
+
+          <p>
+            Ayon sa American Marketing Association (AMA), ang brand ay maaaring makilala sa pamamagitan ng natatanging pangalan, disenyo, simbolo o iba pang katangiang nagbibigay ng pagkakaiba sa mga produkto o serbisyo.
+          </p>
+
+          <p>
+            May bubuyog na mascot ang Jollibee, ngunit hindi nito ipinahahayag na bubuyog ang pagkaing ibinebenta nito.<br>
+            May simbolo ng mansanas ang Apple, ngunit hindi ito pangako na prutas ang mabibili sa kanilang mga tindahan.<br>
+            May kabayong simbolo ang Ferrari, ngunit hindi kabayo ang pangunahing produktong ibinebenta nito.
+          </p>
+
+          <p>
+            Ang mga simbolong ito ay pangunahing ginagamit bilang pagkakakilanlan ng tatak, hindi bilang literal na deklarasyon ng komposisyon ng produkto.
+          </p>
+
+          <p>
+            Samantala, ang PRODUCT REPRESENTATION, sa konteksto ng marketing at packaging, ay tumutukoy sa paraan ng pagpapakilala at paglalarawan sa mismong produkto, kabilang ang mga sangkap, katangian, komposisyon, pinagmulan at paraan ng pagkakaproseso nito.
+          </p>
+
+          <p>
+            Ang larawan ng patatas sa packaging ng potato chips at ang larawan ng buong saging sa packaging ng banana chips ay maaaring kumatawan sa pinagmulang sangkap ng naprosesong produkto.
+          </p>
+
+          <p>
+            Hindi kinakailangang literal na katulad ng larawan ang pisikal na anyo ng laman.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang BRAND IDENTITY ay pangunahing tumutulong upang makilala kung kaninong tatak ang produkto.<br>
+              Ang PRODUCT REPRESENTATION ay tumutulong upang maunawaan kung ano ang produkto at ano ang makatwirang maaari nating asahan mula rito.
+            </p>
+          </blockquote>
+
+          <p>
+            Magkaiba ang kanilang pangunahing tungkulin, bagaman maaari silang magsanib sa iisang packaging. Maaari ring magpahiwatig ang brand name o simbolo ng katangian, kalidad o pinagmulan ng produkto.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang mahalaga ay hindi lamang kung ano ang nakalarawan, kundi kung ano ang ipinahahayag o ipinahihiwatig nito sa kabuuang konteksto.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI LAMANG DEKORASYON ANG LARAWAN SA PACKAGING
+          </h2>
+
+          <p>
+            May aktwal na scientific research na nagpapakitang nakaiimpluwensya ang mga larawan sa packaging sa inaasahan at kagustuhang bumili ng mamimili.
+          </p>
+
+          <p>
+            Noong 2017, inilathala nina Rubén Rebollar at kanyang mga kasamahan sa Food Research International ang resulta ng isang two-part online experiment na nilahukan ng 174 katao tungkol sa packaging ng potato chips sa Spain.
+          </p>
+
+          <p>
+            Sa unang bahagi ng eksperimento, ang larawan ang tanging factor na nagkaroon ng statistically significant na main effect sa inaasahang alat, pagiging malutong at willingness to buy. May natukoy din na epekto ng kombinasyon ng larawan at materyales sa packaging.
+          </p>
+
+          <p>
+            Mas mataas ang ratings sa larawang nagpapakita ng potato chips na handa nang kainin kaysa sa larawang nagpapakita rin ng hilaw na patatas.
+          </p>
+
+          <p>
+            Noong 2019, nagsagawa naman sina Nicole Timmerman at Betina Piqueras-Fiszman ng tatlong pag-aaral tungkol sa ingredient imagery sa packaging ng apple-mango juice, na may kabuuang 760 participant observations mula sa mga Dutch student samples.
+          </p>
+
+          <p>
+            Sa unang dalawang pag-aaral, ganito ang average perceived deception ratings sa seven-point scale:
+          </p>
+
+          <p>
+            Study 1 — 436 kalahok:<br>
+            4.1 sa mga nakaramdam ng mismatch kumpara sa 2.9 sa mga hindi nakaramdam nito.
+          </p>
+
+          <p>
+            Study 2 — 216 kalahok:<br>
+            4.1 kumpara sa 2.7.
+          </p>
+
+          <p>
+            Ang mas mataas na perceived deception ay may kaugnayan din sa mas mababang kagustuhang bilhin ang produkto.
+          </p>
+
+          <p>
+            Gayunman, maraming kalahok ang hindi nakapansin sa mismatch. Hindi rin awtomatikong nagresulta sa statistically significant na pagkakaiba sa perceived deception o purchase intention ang mismong experimental mismatch sa unang dalawang pag-aaral.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalagang distinction ito dahil ang pakiramdam na nalinlang ang isang mamimili ay hindi awtomatikong katumbas ng legal na finding ng panlilinlang.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang mga pag-aaral na ito ay sumusukat sa consumer expectations, perception at willingness to buy, hindi sa aktwal na sales performance o pag-uugali ng lahat ng mamimiling Pilipino.
+          </p>
+
+          <p>
+            Sinusuportahan din ng literature review nina Gil-Pérez, Rebollar at Lidón noong 2020 ang kahalagahan ng packaging imagery sa paghubog ng consumer perception.
+          </p>
+
+          <p>
+            Hindi nangangahulugang mapanlinlang ang lahat ng larawan sa packaging. Ang ipinakikita ng research ay may kakayahan ang mga larawang ito na maghatid ng impormasyon at bumuo ng inaasahan tungkol sa produkto.
+          </p>
+
+          <h2>
+            MAY LEGAL AT REGULATORY NA BATAYAN ANG PAGKAKAIBANG ITO
+          </h2>
+
+          <p>
+            Sa Section 121.1 ng Republic Act No. 8293, o Intellectual Property Code of the Philippines, kinikilala ang mark bilang isang nakikitang palatandaang nagbibigay ng pagkakaiba sa mga produkto o serbisyo ng isang negosyo.
+          </p>
+
+          <p>
+            Gayunman, sa Section 123.1(g), maaaring hindi mairehistro ang isang mark na malamang makapagbigay ng maling impresyon tungkol sa uri, kalidad, katangian o heograpikal na pinagmulan ng produkto.
+          </p>
+
+          <blockquote>
+            <p>
+              Samakatuwid, hindi rin absolutong depensa ang pagsasabing branding lamang ang isang pangalan o simbolo.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa ilalim naman ng Republic Act No. 7394, o Consumer Act of the Philippines, may mga partikular na probisyon tungkol sa:
+          </p>
+
+          <ul>
+            <li>
+              Article 50 — Deceptive Sales Acts or Practices.
+            </li>
+
+            <li>
+              Article 77 — Minimum Labeling Requirements.
+            </li>
+
+            <li>
+              Article 85 — Mislabeled Food.
+            </li>
+
+            <li>
+              Article 110 — False, Deceptive or Misleading Advertisement.
+            </li>
+          </ul>
+
+          <p>
+            Naaayon ang mga ito sa tungkulin ng Estado sa ilalim ng Article XVI, Section 9 ng 1987 Constitution na protektahan ang mga mamimili laban sa masasamang gawain sa kalakalan at substandard o mapanganib na produkto.
+          </p>
+
+          <h2>
+            MAY PARTIKULAR NA REGULASYON MISMO SA PAGGAMIT NG LARAWAN NG SANGKAP
+          </h2>
+
+          <p>
+            Sa DOH Administrative Order No. 2014-0030, magkahiwalay na tinatalakay sa Sections VI(A)(1) at VI(A)(2) ang PRODUCT NAME at BRAND NAME O TRADEMARK.
+          </p>
+
+          <p>
+            Dapat maipakilala nang wasto ng product name ang tunay na uri ng pagkain. Ang brand name o trademark na ginagamit ay hindi rin dapat magbigay ng maling impresyon tungkol sa produkto.
+          </p>
+
+          <p>
+            Sa Section VII(N) naman, may partikular na kondisyon sa paggamit ng mga larawan:
+          </p>
+
+          <ul>
+            <li>
+              PHOTOGRAPHS — Maaaring gumamit ng litrato ng buo, hiniwa, hilaw o lutong sangkap kung taglay ng produkto ang sangkap o substance na natural na nagmula rito. May kinakailangang disclosure kapag may idinagdag na flavoring upang palakasin ang natural na lasa.
+            </li>
+
+            <li>
+              GRAPHIC REPRESENTATIONS — May hiwalay na kondisyon para sa illustrations na hindi matingkad na ginagaya ang aktwal na anyo ng sangkap.
+            </li>
+
+            <li>
+              SERVING SUGGESTIONS — Maaaring gumamit ng larawan ng inihandang putahe sa mga saklaw na produktong ginagamit bilang sangkap nito, kasama ang kinakailangang disclosure.
+            </li>
+          </ul>
+
+          <p>
+            May katulad ding mga prinsipyo sa Codex Alimentarius CXS 1-1985, ang international standard tungkol sa labeling ng prepackaged foods.
+          </p>
+
+          <p>
+            Hindi awtomatikong kapalit ng pambansang batas ang Codex, ngunit mahalaga itong sanggunian sa food regulation.
+          </p>
+
+          <p>
+            Dito malinaw na hindi kailangang literal na katulad ng finished product ang bawat larawang ginagamit sa packaging.
+          </p>
+
+          <p>
+            Halimbawa, maaaring makatwiran ang larawan ng buong saging sa banana chips dahil maaari itong kumatawan sa pinagmulang sangkap.
+          </p>
+
+          <p>
+            Ngunit hindi sapat na may nakasulat na strawberry-flavored o beef-flavored upang awtomatikong pahintulutan ang anumang uri ng larawan ng strawberry o baka. Kailangan pa ring suriin ang aktwal na sangkap, uri ng larawan, disclosure at naaangkop na regulasyon.
+          </p>
+
+          <p>
+            Hindi rin dapat awtomatikong pagparehohin ang requirements ng retail, bulk at export packaging.
+          </p>
+
+          <p>
+            May conditional exemptions sa Section VIII(B) ng naturang DOH Administrative Order para sa ilang bulk food materials na hindi inilaan sa retail sale, basta maayos ang pagkakakilanlan at may kaukulang product specifications sa supporting documents.
+          </p>
+
+          <p>
+            May hiwalay ding Codex CXS 346-2021 para sa non-retail food containers.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi ang literal na pagkakatulad ng larawan at laman ang tanging pamantayan. Ang mahalaga ay ang katumpakan ng impormasyong ipinahihiwatig ng kabuuang representasyon at ang pagsunod sa naaangkop na regulasyon.
+            </p>
+          </blockquote>
+
+                            <h2>
+            KAPAG ANG PAGHAHAMBING AY BALUKTOT ANG LOHIKA
+          </h2>
+
+          <p>
+            Isaalang-alang ang isang posibleng argumento:<br>
+            May bubuyog sa logo ng Jollibee pero hindi naman ito nagtitinda ng bubuyog.<br>
+            May buong saging sa packaging ng banana chips pero hindi buong saging ang laman nito.
+          </p>
+
+          <p>
+            Samakatuwid, wala raw anumang dapat kuwestiyunin tungkol sa representasyon ng produkto.
+          </p>
+
+          <p>
+            Maaaring parehong tama ang unang dalawang pahayag. Ngunit hindi awtomatikong sumusunod mula sa mga ito ang ikatlong pahayag.
+          </p>
+
+          <p>
+            Sa informal logic, tinatawag na FALSE ANALOGY ang paghahambing na hindi sapat ang pagkakatulad ng mga bagay sa katangiang mahalaga sa konklusyong nais patunayan.
+          </p>
+
+          <p>
+            Parehong may larawan ang mapa at litrato, ngunit hindi nangangahulugang pareho ang kanilang tungkulin at impormasyong ipinahahayag.
+          </p>
+
+          <p>
+            Gayundin, parehong maaaring gumamit ng larawan ang brand identity at product representation, ngunit hindi sapat ang pagkakatulad na iyon upang mapatunayang wasto ang isang partikular na product representation.
+          </p>
+
+          <p>
+            Kapag ginagamit ang isang hindi sapat na kaugnay na paghahambing upang ilayo ang diskusyon mula sa pangunahing usapin, maaari itong maging RED HERRING o paglihis sa argumento.<br>
+            Kapag binago naman ang argumento ng kausap upang makabuo ng bersyong mas madaling tutulan o pagtawanan, tinatawag itong STRAW MAN FALLACY.
+          </p>
+
+          <p>
+            Gayunman, kung ang orihinal na argumento ay nagsasabing dapat literal na katumbas ng produkto ang lahat ng larawan sa branding at packaging, maaaring maging relevant na counterexample ang brand mascot.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalagang alamin muna kung ano talaga ang argumentong kailangang sagutin.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Hindi natin napabulaanan ang argumento ng ating kausap kung ang pinabulaanan natin ay argumentong tayo mismo ang bumuo.
+            </p>
+          </blockquote>
+
+          <h2>
+            BAKIT MAY MGA TAONG MAS MAHUSAY PANG MAGHANAP NG PALUSOT KAYSA TUMANGGAP NG PAGKAKAMALI?
+          </h2>
+
+          <p>
+            May paliwanag din ang cognitive psychology sa ganitong uri ng pangangatwiran.
+          </p>
+
+          <h3>
+            MOTIVATED REASONING
+          </h3>
+
+          <p>
+            Sa research review ni Ziva Kunda noong 1990 na <em>The Case for Motivated Reasoning</em>, ipinaliwanag kung paano maaaring maimpluwensyahan ng nais nating maging konklusyon ang paghahanap, pagpili at pagsusuri natin sa impormasyon.
+          </p>
+
+          <p>
+            Sa halip na hayaang ang ebidensya ang gumabay sa konklusyon, maaari tayong maghanap ng makatwirang paliwanag para sa konklusyong nais na nating paniwalaan.
+          </p>
+
+          <h3>
+            MYSIDE BIAS
+          </h3>
+
+          <p>
+            Sa tatlong eksperimento nina Keith Stanovich at Richard West noong 2008, na kinasangkutan ng mahigit 1,200 kalahok, natuklasang hindi naging maaasahang predictor ang cognitive ability ng antas ng myside bias.
+          </p>
+
+          <p>
+            Ito ang tendensiyang mas paboran ang mga argumento at ebidensyang sumusuporta sa sarili nating posisyon.
+          </p>
+
+          <p>
+            Halimbawa, mahigpit nating sinusuri ang maling paghahambing kapag ginagamit ito laban sa ating pinapanigan, ngunit tinatanggap natin ang parehong lohika kapag tayo ang nakikinabang dito.
+          </p>
+
+          <h3>
+            BELIEF BIAS
+          </h3>
+
+          <p>
+            Sa research nina Evans, Barston at Pollard noong 1983, ipinakita kung paano maaaring maimpluwensyahan ng pagiging kapani-paniwala ng konklusyon ang pagsusuri natin sa logical validity ng argumento.
+          </p>
+
+          <p>
+            Halimbawa:<br>
+            Lahat ng Pilipino ay tao.<br>
+            Si Pedro ay tao.<br>
+            Samakatuwid, Pilipino si Pedro.
+          </p>
+
+          <p>
+            Maaaring Pilipino nga si Pedro, ngunit hindi iyon napatunayan ng mga ibinigay na dahilan dahil hindi lahat ng tao ay Pilipino.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nagiging lohikal na tama ang isang argumento dahil lamang sang-ayon tayo sa konklusyon nito.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG HUSAY SA PAGDEPENSA AY HINDI GARANTIYA NG WASTONG PANGANGATWIRAN
+          </h2>
+
+          <p>
+            Sa kanilang argumentative theory of reasoning noong 2011, binigyang-diin nina Hugo Mercier at Dan Sperber ang papel ng pangangatwiran sa pagbuo at pagsusuri ng mga argumento.
+          </p>
+
+          <p>
+            Sa follow-up research review ni Mercier noong 2016, higit pang tinalakay ang dalawang prosesong ito:
+          </p>
+
+          <ul>
+            <li>
+              ARGUMENT PRODUCTION — Pagbuo ng mga dahilan upang suportahan ang isang posisyon.
+            </li>
+
+            <li>
+              ARGUMENT EVALUATION — Pagsusuri kung sapat, relevant at makatwiran ang lohika at ebidensya ng argumento.
+            </li>
+          </ul>
+
+          <p>
+            Maaaring mahusay tayo sa pagbuo ng depensa ngunit hindi nangangahulugang mahusay din tayong kumilala sa mga kahinaan ng sarili nating argumento.
+          </p>
+
+          <p>
+            Isa itong research-based theoretical framework, hindi ang nag-iisa at ganap nang napatunayang paliwanag sa lahat ng pangangatwiran ng tao.
+          </p>
+
+          <blockquote>
+            <p>
+              Gayunman, mahalaga ang distinction nito:<br>
+              Ang husay sa pagbuo ng depensa ay hindi awtomatikong patunay na tama ang ipinagtatanggol.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi rin lahat ng maling argumento ay bunga ng sadyang panlilinlang.
+          </p>
+
+          <p>
+            Sa dalawang pag-aaral nina Gordon Pennycook at David Rand noong 2019, na may kabuuang 3,446 kalahok mula sa Amazon Mechanical Turk, nakitang nauugnay ang analytical thinking sa mas mahusay na pagkilala sa mali at totoong balita.
+          </p>
+
+          <p>
+            Ipinakikita nitong maaari ring magmula sa kakulangan ng masusing pagsusuri ang maling paniniwala, hindi lamang sa pagkiling.
+          </p>
+
+          <p>
+            Ang mga psychological studies na ito ay hindi direktang patunay ng personal na motibo ng sinumang nakikipagdebate.
+          </p>
+
+          <blockquote>
+            <p>
+              Maaari nating suriin ang kamalian ng argumento nang hindi hinuhulaan ang intensyon ng taong nagsabi nito.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG DAMI NG TUMAWA AY HINDI SUKATAN NG KATUMPAKAN
+          </h2>
+
+          <p>
+            Sa social media, madaling mapagkamalang tagumpay sa argumento ang maraming reactions, shares, likes at nakakatawang rebuttal.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit hindi nagiging tama ang maling lohika dahil maraming natawa o sumang-ayon dito.
+            </p>
+          </blockquote>
+
+          <p>
+            Tinatawag na APPEAL TO POPULARITY o ad populum ang paggamit ng popularidad bilang hindi sapat na batayan upang patunayang totoo ang isang paniniwala.
+          </p>
+
+          <p>
+            Walang masama sa pagpapatawa kung nakatutulong ito sa pagpapaliwanag o paglalantad ng tunay na inconsistency.
+          </p>
+
+          <p>
+            Ang problema ay kapag ang pagpapatawa na mismo ang ipinapalit sa pangangatwiran.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi patunay ng katalinuhan ang kakayahang gawing katatawanan ang isang seryosong tanong. Hindi rin patunay ng katotohanan ang kakayahang makakuha ng palakpak.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI RIN DAPAT BALUKTOT ANG ATING SARILING REBUTTAL
+          </h2>
+
+          <p>
+            Hindi dahil mali ang isang argumento ay awtomatikong mali na rin ang konklusyong sinusuportahan nito.
+          </p>
+
+          <p>
+            Tinatawag itong FALLACY FALLACY.
+          </p>
+
+          <p>
+            Maaaring tama ang isang konklusyon kahit mali o kulang ang argumentong ginamit upang patunayan ito.
+          </p>
+
+          <p>
+            Ang larawan ng buong saging sa packaging ng banana chips ay hindi sa sarili nito patunay ng panlilinlang. Ngunit hindi rin sapat ang paghahambing sa isang mascot upang patunayang wasto ang isang partikular na packaging.
+          </p>
+
+          <p>
+            Sa mga usaping may kinalaman sa katiwalian o pandaraya, kailangang suriin ang aktwal na dokumento, transaksiyon, paliwanag at ebidensya.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi sapat ang larawan sa isang kahon upang patunayan ang katiwalian.<br>
+              Hindi rin sapat ang paghahambing nito sa isang kilalang mascot upang pabulaanan ang katiwalian.
+            </p>
+          </blockquote>
+
+          <p>
+            May tungkuling magbigay ng sapat na batayan ang nag-aangkin ng isang factual conclusion. Maaari namang kuwestiyunin ang kakulangan ng ebidensya nang hindi kailangang patunayan ang kabaligtaran ng paratang.
+          </p>
+
+          <p>
+            Sa mga legal na proseso, nananatili ang naaangkop na burden of proof.
+          </p>
+
+                            <blockquote>
+            <p>
+              ANG PAGTITIWALA SA ISANG NARATIBO AY HINDI KAPALIT NG PAGPAPATUNAY RITO.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG PAGTATANGGOL SA NARATIBO AY MAS MAHALAGA NA KAYSA PAGHAHANAP NG KATOTOHANAN
+          </h2>
+
+          <p>
+            Bago tayo humanga, tumawa o magbahagi ng isang rebuttal, itanong muna natin:
+          </p>
+
+          <blockquote>
+            <p>
+              Ano ba talaga ang orihinal na argumento?<br>
+              May kaugnayan ba ang paghahambing sa konklusyong nais patunayan?<br>
+              May sapat bang lohika at ebidensya ang sagot?<br>
+              Tatanggapin din ba natin ang parehong pangangatwiran kung gagamitin ito laban sa sarili nating pinapanigan?
+            </p>
+          </blockquote>
+
+          <p>
+            Walang masama sa pagkakaroon ng sariling paniniwala, opinyon o pinapanigan.
+          </p>
+
+          <p>
+            Ang problema ay kapag mas mahalaga nang magkaroon ng maisasagot kaysa magkaroon ng tamang sagot.
+          </p>
+
+          <p>
+            Kapag mas mahalaga nang mapahiya ang kausap kaysa maitama ang kanyang argumento.<br>
+            Kapag mas mahalaga nang maprotektahan ang sariling naratibo kaysa kilalanin ang katotohanang maaaring sumalungat dito.
+          </p>
+
+          <p>
+            Sa mga pampublikong usaping may kinalaman sa pananagutan, maaaring maisantabi ang pagsusuri sa mga dokumento at ebidensya kapag nauubos ang atensyon ng publiko sa mga nakakatawang paghahambing na hindi naman nakasasagot sa pangunahing usapin.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi napabulaanan ang argumento. Napalitan lamang ang pinag-uusapan.<br>
+              Hindi napagtibay ang katotohanan. Naprotektahan lamang ang naratibo.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang maling argumento na nagmula sa kakulangan ng kaalaman ay maaaring maitama sa pamamagitan ng wastong impormasyon.
+          </p>
+
+          <p>
+            Ngunit ang sadyang paggamit ng maling argumento upang pagtakpan ang kamaliang alam nating mali ay ibang usapin na.
+          </p>
+
+          <p>
+            Hindi na lamang ito kakulangan sa critical thinking.<br>
+            Usapin na rin ito ng integridad.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG KAPILOSOPOHANG WALANG MATINONG LOHIKA AY HINDI DAPAT IPAGMALAKI BILANG KATALINUHAN.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi nasusukat ang talino sa dami ng argumentong kaya nating baluktutin para maipagtanggol ang ating pinapanigan, kundi sa kakayahan nating kilalanin ang katotohanan kahit hindi ito pumapabor sa atin.
+          </p>
+
+          <p>
+            Hindi kahinaan ang pagtanggap na mali ang ating argumento.
+          </p>
+
+          <p>
+            Ang kahinaan ay ang pangangailangang baluktutin ang katotohanan upang hindi lamang tayo magmukhang mali.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG SADYANG PAGLIHIS SA ARGUMENTO UPANG PAGTAKPAN ANG KAMALIAN AY HINDI KATALINUHAN — PANDARAYA ITO SA KATOTOHANAN.
+            </p>
+          </blockquote>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYANG SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li class="source-group-title">
+              <strong>MARKETING AT CONSUMER PSYCHOLOGY</strong>
+            </li>
+
+            <li>
+              <strong>American Marketing Association</strong> — <em>Brand and Branding.</em><br>
+              <a
+                href="https://www.ama.org/topics/brand-and-branding/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.ama.org/topics/brand-and-branding/
+              </a>
+            </li>
+
+            <li>
+              <strong>Rebollar et al. (2017)</strong> — <em>Packaging Cues, Consumer Expectations and Willingness to Buy.</em><br>
+              <a
+                href="https://doi.org/10.1016/j.foodres.2017.05.024"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.foodres.2017.05.024
+              </a>
+            </li>
+
+            <li>
+              <strong>Timmerman &amp; Piqueras-Fiszman (2019)</strong> — <em>Ingredient Item Depiction and Product Evaluations.</em><br>
+              <a
+                href="https://doi.org/10.3390/foods8080354"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.3390/foods8080354
+              </a>
+            </li>
+
+            <li>
+              <strong>Gil-Pérez et al. (2020)</strong> — <em>Without Words: The Effects of Packaging Imagery on Consumer Perception and Response.</em><br>
+              <a
+                href="https://doi.org/10.1016/j.cofs.2019.12.006"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.cofs.2019.12.006
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>BATAS AT REGULASYON</strong>
+            </li>
+
+            <li>
+              <strong>1987 Philippine Constitution</strong> — Article XVI, Section 9.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              <strong>RA 8293</strong> — Intellectual Property Code, Sections 121.1 at 123.1(g).<br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html
+              </a>
+            </li>
+
+            <li>
+              <strong>RA 7394</strong> — Consumer Act, Articles 50, 77, 85 at 110.<br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302
+              </a>
+            </li>
+
+            <li>
+              <strong>DOH AO No. 2014-0030</strong> — Sections VI(A)(1–2), VII(N)(1–3) at VIII(B).<br>
+              <a
+                href="https://faolex.fao.org/docs/pdf/phi174223.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://faolex.fao.org/docs/pdf/phi174223.pdf
+              </a>
+            </li>
+
+            <li>
+              <strong>Codex Alimentarius</strong> — CXS 1-1985 at CXS 346-2021.<br>
+              <a
+                href="https://www.fao.org/fao-who-codexalimentarius/codex-texts/all-standards/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.fao.org/fao-who-codexalimentarius/codex-texts/all-standards/en/
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>LOGIC, ARGUMENTATION AT COGNITIVE PSYCHOLOGY</strong>
+            </li>
+
+            <li>
+              <strong>Stanford Encyclopedia of Philosophy</strong> — <em>Fallacies.</em><br>
+              <a
+                href="https://plato.stanford.edu/entries/fallacies/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://plato.stanford.edu/entries/fallacies/
+              </a>
+            </li>
+
+            <li>
+              <strong>Stanford Encyclopedia of Philosophy</strong> — <em>Informal Logic.</em><br>
+              <a
+                href="https://plato.stanford.edu/entries/logic-informal/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://plato.stanford.edu/entries/logic-informal/
+              </a>
+            </li>
+
+            <li>
+              <strong>Kunda (1990)</strong> — <em>The Case for Motivated Reasoning.</em><br>
+              <a
+                href="https://doi.org/10.1037/0033-2909.108.3.480"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1037/0033-2909.108.3.480
+              </a>
+            </li>
+
+            <li>
+              <strong>Stanovich &amp; West (2008)</strong> — <em>Myside and One-Sided Thinking Biases.</em><br>
+              <a
+                href="https://doi.org/10.1080/13546780701679764"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/13546780701679764
+              </a>
+            </li>
+
+            <li>
+              <strong>Stanovich, West &amp; Toplak (2013)</strong> — <em>Myside Bias, Rational Thinking, and Intelligence.</em><br>
+              <a
+                href="https://doi.org/10.1177/0963721413480174"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/0963721413480174
+              </a>
+            </li>
+
+            <li>
+              <strong>Evans, Barston &amp; Pollard (1983)</strong> — <em>On the Conflict Between Logic and Belief in Syllogistic Reasoning.</em><br>
+              <a
+                href="https://doi.org/10.3758/BF03196976"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.3758/BF03196976
+              </a>
+            </li>
+
+            <li>
+              <strong>Mercier &amp; Sperber (2011)</strong> — <em>Why Do Humans Reason? Arguments for an Argumentative Theory.</em><br>
+              <a
+                href="https://doi.org/10.1017/S0140525X10000968"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1017/S0140525X10000968
+              </a>
+            </li>
+
+            <li>
+              <strong>Mercier (2016)</strong> — <em>The Argumentative Theory: Predictions and Empirical Evidence.</em><br>
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/27450708/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pubmed.ncbi.nlm.nih.gov/27450708/
+              </a>
+            </li>
+
+            <li>
+              <strong>Pennycook &amp; Rand (2019)</strong> — <em>Lazy, Not Biased.</em><br>
+              <a
+                href="https://doi.org/10.1016/j.cognition.2018.06.011"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.cognition.2018.06.011
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
