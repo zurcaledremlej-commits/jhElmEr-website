@@ -1,1 +1,1894 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="GRADO NG ANAK O ATTENDANCE NG MAGULANG? Isang fact-based na Civic Explainer tungkol sa parental involvement, report card distribution, Parent-Teacher Conference, flexible communication, opportunity cost, PTA, classroom needs, learning crisis, at pananagutan ng magulang, guro, paaralan at pamahalaan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-grado-attendance.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-grado-attendance.html"
+  >
+
+  <title>GRADO NG ANAK O ATTENDANCE NG MAGULANG? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+      }
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          GRADO NG ANAK O ATTENDANCE NG MAGULANG?
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-grado-attendance.png"
+            alt="Simbolikong visual ng grado ng anak at attendance ng magulang na nagpapakita ng batang nag-aaral sa gitna habang pasan ng kanyang mga magulang ang bigat ng trabaho, oras, gastusin at responsibilidad, bilang representasyon ng parental involvement, pisikal na presensya, aktwal na paggabay at mga kakulangan sa sistema ng edukasyon."
+          >
+
+        </div>
+
+      </figure>
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <h2>
+            KAPAG ANG PAGIGING RESPONSABLENG MAGULANG AY SINUSUKAT SA PISIKAL NA PRESENSYA, HINDI SA AKTWAL NA PAGGABAY
+          </h2>
+
+          <p>
+            Report card ng bata ang dapat sinusuri tuwing bigayan ng grado. Ngunit bakit tila pati ang pagiging responsableng magulang ay minamarkahan na rin batay sa kanyang pagdalo sa paaralan?
+          </p>
+
+          <p>
+            May magulang na hindi makapunta sa bigayan ng card dahil kailangan niyang pumasok sa trabaho. Ngunit siya rin ang kumakayod upang matustusan ang pangangailangan ng kanyang anak at naglalaan pa rin ng oras upang gabayan ito sa pag-aaral.
+          </p>
+
+          <blockquote>
+            <p>
+              Pabaya na ba siya dahil lamang wala ang kanyang pangalan sa attendance sheet?<br>
+              Kailangan ba niyang isakripisyo ang paghahanapbuhay para sa kanyang anak upang patunayang mahalaga sa kanya ang edukasyon nito?
+            </p>
+          </blockquote>
+
+          <p>
+            Marami sa atin ang lumaki sa sistemang ipinauuwi sa mga mag-aaral ang report card upang makita at mapirmahan ng kanilang mga magulang.
+          </p>
+
+          <p>
+            Bakit ngayong mas moderno na ang komunikasyon ay tila mas nagiging mahigpit pa ang inaasahang pisikal na pagdalo?
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi ang kahalagahan ng pakikilahok ng magulang sa edukasyon ang kinukuwestiyon dito, kundi ang paraan ng pagpapatupad nito sa ating pampublikong edukasyon.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO BA TALAGA ANG OBLIGASYON NG MAGULANG?
+          </h2>
+
+          <p>
+            Sa Article 220 ng Family Code at Section 14 ng Batas Pambansa Blg. 232 o Education Act of 1982, tungkulin ng magulang na suportahan, gabayan at pag-aralin ang anak, gayundin ang makipagtulungan sa paaralan.
+          </p>
+
+          <p>
+            Ngunit may pananagutan din ang paaralan at mga guro.
+          </p>
+
+          <p>
+            Sa Section 8 ng BP Blg. 232, kinikilala ang karapatan ng magulang na magkaroon ng access sa opisyal na school records ng kanyang anak.
+          </p>
+
+          <p>
+            Sa Section 16(3), tungkulin naman ng guro na regular na ipaalam sa mag-aaral at sa kanyang magulang o guardian ang academic performance nito at magbigay ng mga mungkahi para sa improvement.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lamang obligasyon ng magulang na alamin ang kalagayan ng kanyang anak. Obligasyon din ng guro na maiparating sa magulang ang impormasyong iyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Walang tahasang nakasaad sa mga probisyong ito na kailangang personal na pumunta ang bawat magulang sa paaralan sa tuwing ipamamahagi ang report card.
+          </p>
+
+          <p>
+            Kinikilala naman sa Sections 12 at 13 ng parehong batas ang kapangyarihan ng paaralan at mga administrador na magtakda ng mga administrative procedures alinsunod sa umiiral na batas at regulasyon.
+          </p>
+
+          <p>
+            Hindi nangangahulugang ilegal agad ang attendance requirements, ngunit nararapat suriin kung makatwiran at kinakailangan ang mga ito, lalo na kung may ibang epektibong paraan upang makamit ang parehong layunin.
+          </p>
+
+          <h2>
+            MAY BATAYAN ANG PARENT-TEACHER CONFERENCE, NGUNIT ANO BA ANG LAYUNIN NITO?
+          </h2>
+
+          <p>
+            Hindi bago ang pagsasabay ng Parent-Teacher Conference (PTC) at pamamahagi ng report card.
+          </p>
+
+          <p>
+            Sa DepEd Order No. 9, s. 2015 at DepEd Order No. 34, s. 2022, nakabatay sa mga itinakdang Sabado ang scheduling ng mga conference na ito.
+          </p>
+
+          <p>
+            Sa Paragraph 28 ng DepEd Order No. 009, s. 2026, sa ilalim ng three-term school calendar, itinakda naman ang pamamahagi ng performance reports sa PTC na isinasagawa sa isang working day sa loob ng End-of-Term Block.
+          </p>
+
+          <p>
+            May lehitimong layunin ang conference. Hindi lahat ng academic, behavioral at emotional concerns ng bata ay makikita sa kanyang grado. Mahalaga rin ang mga obserbasyon ng magulang na maaaring hindi alam ng guro.
+          </p>
+
+          <p>
+            Ngunit ang pagtatakda ng schedule ng conference ay hindi katumbas ng tahasang utos na ipagkait ang access sa report card kapag hindi personal na nakadalo ang magulang.
+          </p>
+
+          <p>
+            Hindi rin nito awtomatikong ginagarantiyahan ang anumang alternatibong paraan ng card distribution. Kailangang iayon ang mga arrangement sa umiiral na patakaran ng paaralan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang Parent-Teacher Conference ay instrumento para sa mas mahusay na komunikasyon, hindi pagsusulit sa pagiging mabuting magulang.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI LAHAT NG MAGULANG AY MAY PRIBILEHIYONG LUMIBAN SA TRABAHO
+          </h2>
+
+          <p>
+            Madaling sabihing ilang oras lamang naman o kung talagang mahal ng magulang ang kanyang anak ay gagawan niya ng paraan.
+          </p>
+
+          <p>
+            Ngunit hindi lahat ay may bayad na leave, kontrol sa working schedule o employer na madaling magbigay ng pahintulot.
+          </p>
+
+          <p>
+            May mga magulang na arawan ang sahod, may maliliit na kabuhayan, may nagtatrabaho sa malalayong lugar at may mga solo parent na walang ibang maaasahan.
+          </p>
+
+          <p>
+            Ayon sa Philippine Statistics Authority (PSA), bumaba ang poverty incidence mula 15.5% noong 2023 tungong 9.7% noong 2025.
+          </p>
+
+          <p>
+            Mahalagang improvement ito, ngunit katumbas pa rin ng 11.08 milyong Pilipino o humigit-kumulang 1.90 milyong mahihirap na pamilya noong 2025.
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang lahat ng pamilyang nasa ibabaw ng poverty threshold ay may sapat na kakayahang magsakripisyo ng kita.
+          </p>
+
+          <p>
+            Sa economics, tinatawag na OPPORTUNITY COST ang halaga ng pinakamainam na alternatibong kailangang isakripisyo kapag pinili ang isang gawain sa halip na iba.
+          </p>
+
+          <p>
+            Para sa ilan, ilang oras lamang ang pagpunta sa paaralan. Para sa iba, maaaring katumbas ito ng bawas na sahod, nawalang benta at dagdag na gastusin.
+          </p>
+
+          <blockquote>
+            <p>
+              Pareho ang hinihinging attendance, ngunit hindi pareho ang halagang kailangang isakripisyo.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang paghahanapbuhay upang matustusan ang edukasyon at pangangailangan ng anak ay bahagi rin ng pagiging responsableng magulang.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO ANG SINASABI NG RESEARCH TUNGKOL SA PARENTAL INVOLVEMENT?
+          </h2>
+
+          <p>
+            Hindi lamang pagdalo sa paaralan ang kinikilalang paraan ng parental involvement sa educational research.
+          </p>
+
+          <p>
+            May SCHOOL-BASED INVOLVEMENT o pakikilahok sa mga aktibidad at pakikipag-ugnayan sa paaralan.<br>
+            May HOME-BASED INVOLVEMENT o aktwal na paggabay at pagsubaybay sa pag-aaral ng anak sa tahanan.<br>
+            May ACADEMIC SOCIALIZATION o paghubog sa pagpapahalaga ng bata sa edukasyon, study habits, mga layunin at kinabukasan nito.
+          </p>
+
+          <p>
+            Sa meta-analysis nina Hill at Tyson (2009), na sumuri sa 50 pag-aaral tungkol sa middle school students, ang academic socialization ang nagpakita ng pinakamalakas na positibong kaugnayan sa academic achievement sa mga pangunahing anyong sinuri.
+          </p>
+
+          <p>
+            Sa mas malawak na research ni Sungwon Kim (2022), na sumaklaw sa 23 meta-analyses at 1,177 pangunahing pag-aaral, kabilang sa may pinakamalakas na positibong kaugnayan sa academic achievement ang educational expectations at aspirations ng mga magulang.
+          </p>
+
+          <p>
+            Sa isang qualitative study naman tungkol sa Filipino parents, natukoy sa mga kalahok na low-income parents ang kagustuhang makilahok sa edukasyon ng anak sa kabila ng kakulangan sa oras, resources at tiwala sa sariling kakayahang tumulong.
+          </p>
+
+          <p>
+            Hindi nito kinakatawan ang lahat ng Pilipinong magulang, ngunit ipinapakita nitong hindi palaging kawalan ng malasakit ang dahilan ng limitadong pakikilahok.<br>
+            Hindi rin direktang pinatutunayan ng mga research na ito na mas mahusay ang isang partikular na paraan ng report card distribution.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang malinaw ay hindi lamang dami o dalas ng paglahok ang mahalaga, kundi ang uri at kalidad nito.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang parental presence sa paaralan ay hindi awtomatikong katumbas ng parental involvement sa edukasyon.
+            </p>
+          </blockquote>
+
+                            <h2>
+            BAKIT HINDI GAMITIN ANG MAS PRAKTIKAL NA PARAAN NG KOMUNIKASYON?
+          </h2>
+
+          <p>
+            Hindi perpekto ang dating pagpapauwi ng report card. Maaaring hindi ito makarating sa magulang, magkaroon ng pekeng pirma o hindi sapat na maunawaan ang kalagayan ng bata.
+          </p>
+
+          <p>
+            Ngunit mayroon na ngayong text messaging, private chat, telephone calls at video conferencing upang mapahusay ang komunikasyon.
+          </p>
+
+          <p>
+            May experimental research na sumusuporta sa potensyal ng ganitong pamamaraan.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Kraft at Rogers (2015), ang pagpapadala ng regular at personalized na mensahe ng mga guro sa mga magulang ay nagpababa sa course-credit failure mula 15.8% tungong 9.3% sa mga mag-aaral na kalahok sa isang credit recovery program.
+          </p>
+
+          <p>
+            Sa randomized study naman nina Bergman at Chan (2021), ang automated alerts tungkol sa grado, attendance at hindi natapos na assignments ay nagresulta sa 27% relative reduction sa course failures at 12% pagtaas sa class attendance, bagaman walang nakitang epekto sa state test scores.
+          </p>
+
+          <p>
+            Isinagawa ang mga ito sa ibang educational context at hindi garantiya ng kaparehong resulta sa Pilipinas. Ngunit ipinapakita nilang maaaring maging epektibo ang komunikasyon kahit hindi laging personal na magkaharap ang guro at magulang.
+          </p>
+
+          <p>
+            Hindi rin dapat gawing purely digital ang sistema.
+          </p>
+
+          <p>
+            Ayon sa 2024 PSA–DICT household survey, tumaas mula 17.7% noong 2019 tungong 48.8% noong 2024 ang mga kabahayang may internet access sa tahanan.
+          </p>
+
+          <p>
+            Nangangahulugan itong hindi pa pantay-pantay ang digital access ng mga pamilya.
+          </p>
+
+          <p>
+            Dapat ding protektahan ang confidentiality ng grades at school records, na kabilang sa sensitive personal information sa ilalim ng RA 10173 o Data Privacy Act of 2012.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang modernization ay dapat nagpapadali sa pakikipagtulungan, hindi nagpapalit lamang ng isang hadlang ng panibagong hadlang.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG BIGAYAN NG CARD AY NAUUWI RIN SA USAPIN NG MGA KAKULANGAN SA CLASSROOM
+          </h2>
+
+          <p>
+            Sa ilang paaralan, pamilyar na karanasan ng mga magulang na maging bahagi rin ng usapan sa bigayan ng card ang mga kakulangan sa classroom.
+          </p>
+
+          <p>
+            Kulang ang electric fan, may sirang upuan, may kailangang ayusin o may mungkahing gawing PTA project ang isang pangangailangan. Minsan, may pahaging na baka may nais tumulong.
+          </p>
+
+          <p>
+            Hindi awtomatikong mali ang ganitong talakayan.
+          </p>
+
+          <p>
+            Sa Section 13.2.1.3 ng DepEd Order No. 013, s. 2022, may batayan ang pagsasabay ng homeroom PTA meetings at report card distribution. Kinikilala rin sa Section 13.1 ang face-to-face, remote at hybrid PTA meetings.
+          </p>
+
+          <p>
+            Maaaring tunay ang mga pangangailangan at nagmumula sa pagmamalasakit ang paglalahad ng guro. Hindi rin naman makatwirang asahan na personal niyang sasagutin ang mga gastusing iyon.
+          </p>
+
+          <p>
+            Ngunit ano ang maaaring maramdaman ng magulang kapag nakita niyang ang sarili niyang anak ang direktang apektado ng mga kakulangang ito?
+          </p>
+
+          <p>
+            Maaaring mahirapan siyang tumanggi o makaramdam ng guilt kahit limitado rin ang kanyang kakayahang pinansyal.
+          </p>
+
+          <p>
+            Hindi dahil may tahasang naniningil o namimilit sa kanya, kundi dahil kapakanan ng kanyang anak ang nakataya.
+          </p>
+
+          <blockquote>
+            <p>
+              Dito pumapasok ang posibilidad ng HINDI DIREKTANG MORAL AT PSYCHOLOGICAL PRESSURE.
+            </p>
+          </blockquote>
+
+          <p>
+            Maaaring walang intensyong mang-guilt-trip ang guro, ngunit hindi nito inaalis ang posibilidad na makaramdam ng guilt ang magulang.
+          </p>
+
+          <p>
+            Hindi ipinapalagay na ganito ang nangyayari sa lahat ng paaralan o na fundraising ang motibo ng personal na pagdalo. Wala ring sapat na pambansang datos upang matukoy ang dalas ng ganitong karanasan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang dapat suriin ay ang epekto ng sitwasyon, hindi basta ang intensyon ng guro.
+            </p>
+          </blockquote>
+
+          <p>
+            May mga legal safeguards din sa RA 4206, as amended by RA 5546, at DepEd Order No. 013, s. 2022.
+          </p>
+
+          <p>
+            Sa Sections 26.2.3.1 hanggang 26.2.3.8 ng naturang DepEd Order, ang pinahihintulutang voluntary school contributions ay kailangang boluntaryo, dumaan sa wastong approval process, kolektahin ng awtorisadong kinatawan at magkaroon ng kaukulang resibo.
+          </p>
+
+          <p>
+            Hindi rin maaaring gawing batayan ang hindi pagbabayad upang ipagkait ang report card o iba pang benepisyo ng mag-aaral.
+          </p>
+
+          <p>
+            Muli itong binigyang-diin sa DepEd memorandum tungkol sa No Collection Policy noong Agosto 14, 2025.
+          </p>
+
+          <p>
+            Ang mga probisyong ito ay legal na hangganan ng pinahihintulutang pagtutulungan, hindi akusasyon na may ilegal na pangongolekta sa tuwing pinag-uusapan ang pangangailangan ng classroom.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang kakulangan sa kakayahang pinansyal ay hindi kakulangan sa pagmamalasakit.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PTA AY KATUWANG NG PAARALAN, HINDI KAPALIT NG PAMAHALAAN
+          </h2>
+
+          <p>
+            Batay sa classroom backlog na tinalakay ng EDCOM II sa final report nito noong 2026, umabot sa 165,443 classroom units ang national classroom shortage.
+          </p>
+
+          <p>
+            May mga problema rin sa deteriorating facilities, learning materials at administrative workload ng mga guro.
+          </p>
+
+          <p>
+            Tunay ang mga kakulangang ito. Ngunit kaninong pangunahing responsibilidad ang pagtugon sa mga ito?
+          </p>
+
+          <p>
+            Sa Article XIV, Section 2(2) ng 1987 Philippine Constitution, tungkulin ng Estado na magtatag at magpanatili ng sistema ng libreng pampublikong edukasyon sa elementarya at high school.
+          </p>
+
+          <p>
+            Hindi nito ipinagbabawal ang pinahihintulutang boluntaryong suporta ng mga magulang at komunidad, ngunit hindi rin nito inaalis ang pangunahing pananagutan ng pamahalaan.<br>
+            Hindi dapat mapunta ang guro sa sitwasyong kailangan niyang gumastos mula sa sarili niyang bulsa upang regular na matugunan ang mga pangunahing pangangailangan sa pagtuturo.<br>
+            Hindi rin dapat mapunta ang magulang sa sitwasyong nararamdaman niyang kailangan niyang punan ang mga kakulangang iyon upang matiyak ang maayos na kalagayan ng kanyang anak.
+          </p>
+
+          <p>
+            Ang kusang pagtulong ay maaaring makalutas ng agarang pangangailangan, ngunit hindi nito awtomatikong nalulutas ang problema sa government funding, procurement, maintenance at institutional accountability.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagkukulang ng pamahalaan ay hindi dapat gawing pagkukulang ng magulang o personal na pasanin ng guro.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi sila magkalaban. Pareho silang maaaring napipilitang humanap ng solusyon sa problemang hindi sapat na natutugunan ng institusyon.
+          </p>
+
+          <h2>
+            SA GITNA NG LEARNING CRISIS, ANO BA ANG DAPAT PAGTUUNAN NG PANSIN?
+          </h2>
+
+          <p>
+            Sa PISA 2022 at PISA 2025 ng OECD, ganito ang pagbabago sa porsyento ng mga kalahok na 15-year-old Filipino students na umabot sa minimum proficiency level:
+          </p>
+
+          <ul>
+            <li>
+              Mathematics — 16% tungong 21%.
+            </li>
+
+            <li>
+              Reading — 24% tungong 31%.
+            </li>
+
+            <li>
+              Science — 23% tungong 32%.
+            </li>
+          </ul>
+
+          <p>
+            May improvement, ngunit malayo pa rin sa 2025 OECD averages na 65%, 69% at 74% sa naturang mga larangan.
+          </p>
+
+          <p>
+            Sa 2024 Functional Literacy, Education and Mass Media Survey ng PSA, 70.8% ng mga Pilipinong edad 10–64 ang umabot sa pamantayan ng functional literacy.
+          </p>
+
+          <p>
+            Halos tatlo sa bawat sampu ang hindi umabot sa nasabing pamantayan.
+          </p>
+
+          <p>
+            Magkaiba ang populasyon at kakayahang sinusukat ng PISA at FLEMMS. May pagbabago rin sa methodology ng 2024 literacy survey, kaya hindi ito maaaring basta ikumpara sa mga naunang literacy rates.
+          </p>
+
+          <p>
+            Gayunman, malinaw na nananatili ang seryosong hamon sa pagkatuto.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa ganitong kalagayan, hindi ba dapat higit na pinahuhusay ang kalidad ng pagtuturo at pinaiigting ang mga hakbang para sa maagang pagtukoy sa learning gaps, angkop na intervention at epektibong komunikasyon sa mga magulang?
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi lahat ng magulang ay may sapat na educational background, oras o training upang punan ang learning gaps ng kanilang anak.
+          </p>
+
+          <p>
+            Hindi propesyonal na guro ang bawat magulang.
+          </p>
+
+          <p>
+            Tungkulin ng magulang na suportahan at gabayan ang anak. Tungkulin ng guro na magturo, mag-assess at magbigay ng feedback. Tungkulin ng pamahalaan na tiyaking may sapat na resources at suportang kailangan sa edukasyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi maaaring ipasa nang buo ng isa sa iba ang kanyang sariling obligasyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Wala ring sapat na ebidensyang nagpapatunay na ang mandatory physical attendance ang sanhi ng learning crisis o na ang hindi pagdalo ng magulang ang pangunahing dahilan nito.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa panahon ng learning crisis, ang dapat nating paramihin ay mga batang tunay na natututo, hindi lamang mga magulang na pumipirma sa attendance sheet.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI LAHAT NG BATA AT MAGULANG AY MAY PAREHONG PANGANGAILANGAN
+          </h2>
+
+          <p>
+            May mga batang nangangailangan ng masinsinang konsultasyon dahil sa learning difficulties, behavioral concerns o iba pang problemang nangangailangan ng intervention.
+          </p>
+
+          <p>
+            Mayroon ding mga batang maayos ang pangkalahatang kalagayan at regular na nasusubaybayan ng kanilang mga magulang.
+          </p>
+
+          <p>
+            Hindi sapat ang mataas na grado upang masabing walang ibang problema ang bata. Ngunit hindi rin nangangahulugang kailangang pare-pareho ang paraan, dalas at antas ng personal na konsultasyon para sa lahat.
+          </p>
+
+          <p>
+            Sa halip na iisang pamamaraan, maaaring isaalang-alang ang FLEXIBLE AT NEEDS-BASED PARENTAL ENGAGEMENT:
+          </p>
+
+          <ul>
+            <li>
+              Report card na may verified acknowledgment o secure na alternatibong paraan ng pamamahagi.
+            </li>
+
+            <li>
+              Regular at napapanahong feedback, hindi lamang tuwing bigayan ng card.
+            </li>
+
+            <li>
+              Masinsinang konsultasyon ayon sa kabuuang pangangailangan ng bata.
+            </li>
+
+            <li>
+              Flexible schedules, authorized representatives at alternatibong komunikasyon, alinsunod sa umiiral na patakaran.
+            </li>
+
+            <li>
+              Malinaw na paghihiwalay ng academic consultation at mga usapin ng PTA na may financial implications.
+            </li>
+
+            <li>
+              Wastong pag-uulat, pagpaplano at pagpopondo sa mga pangunahing kakulangan ng paaralan.
+            </li>
+          </ul>
+
+          <p>
+            Mga mungkahing pagpapahusay ito sa sistema, hindi deklarasyon ng awtomatikong karapatan sa anumang paraan ng card distribution.
+          </p>
+
+          <p>
+            Hindi rin ito nangangahulugang kailangang maging available ang guro sa lahat ng oras. Kailangan din niyang magkaroon ng makatwirang workload at sapat na institutional support.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang oras ng magulang at guro ay parehong mahalaga. Dapat itong gamitin kung saan may pinakamalaking pakinabang sa edukasyon ng bata.
+            </p>
+          </blockquote>
+
+                            <h2>
+            ANG PAGIGING RESPONSABLENG MAGULANG AY HINDI NASUSUKAT SA ATTENDANCE SHEET
+          </h2>
+
+          <p>
+            Hindi dapat gawing permanenteng dahilan ng magulang ang kanyang trabaho upang pabayaan ang edukasyon ng anak.<br>
+            Ngunit hindi rin makatarungang husgahan ang kanyang pagmamalasakit dahil lamang hindi siya makadalo sa paaralan.
+          </p>
+
+          <p>
+            Hindi masama ang personal na konsultasyon. Hindi rin masama ang paglalahad ng mga kakulangan sa classroom at paghikayat sa bayanihan.<br>
+            Ngunit hindi kailangang may tahasang pamimilit o masamang intensyon upang makaramdam ng pressure ang isang magulang.
+          </p>
+
+          <p>
+            Maaaring parehong may malasakit ang guro at magulang, ngunit pareho silang nailalagay sa sitwasyong kailangan nilang magsakripisyo upang punan ang mga kakulangang pangunahing responsibilidad ng pamahalaan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang paaralan ay dapat maging katuwang ng tahanan, at ang tahanan ay dapat maging katuwang ng paaralan.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang pakikipagtulungan ay dapat pinadadali, hindi ipinipilit sa iisang pamamaraan.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang tunay na pagiging responsableng magulang ay hindi lamang nakikita sa ilang oras na pagdalo sa paaralan, kundi sa araw-araw na pagtupad sa mga responsibilidad na hindi naman naitatala sa attendance sheet.
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG GAWING SUKATAN NG PAGMAMALASAKIT ANG PISIKAL NA PRESENSYA, AT HUWAG HAYAANG MAGING MORAL NA PASANIN NG MGA MAGULANG ANG MGA KAKULANGAN NG INSTITUSYON.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang edukasyon at kapakanan ng bata ang dapat manatiling sentro ng pagtutulungan.
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYANG SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li class="source-group-title">
+              <strong>BATAS AT OPISYAL NA POLISIYA</strong>
+            </li>
+
+            <li>
+              <strong>BP Blg. 232</strong> — Education Act of 1982, Sections 8, 12, 13, 14 at 16.<br>
+              <a
+                href="https://lawphil.net/statutes/bataspam/bp1982/bp_232_1982.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/bataspam/bp1982/bp_232_1982.html
+              </a>
+            </li>
+
+            <li>
+              <strong>Family Code of the Philippines</strong> — Article 220.<br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/5/95173"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/5/95173
+              </a>
+            </li>
+
+            <li>
+              <strong>1987 Philippine Constitution</strong> — Article XIV, Section 2.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              <strong>RA 4206, as amended by RA 5546.</strong><br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1969/ra_5546_1969.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1969/ra_5546_1969.html
+              </a>
+            </li>
+
+            <li>
+              <strong>RA 10173</strong> — Data Privacy Act of 2012.<br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html
+              </a>
+            </li>
+
+            <li>
+              <strong>DepEd Order No. 9, s. 2015</strong> — School Calendar.<br>
+              <a
+                href="https://www.deped.gov.ph/wp-content/uploads/2015/04/DO_s2015_09.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.deped.gov.ph/wp-content/uploads/2015/04/DO_s2015_09.pdf
+              </a>
+            </li>
+
+            <li>
+              <strong>DepEd Order No. 34, s. 2022</strong> — School Calendar and Activities.<br>
+              <a
+                href="https://www.deped.gov.ph/wp-content/uploads/2022/07/DO_s2022_034.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.deped.gov.ph/wp-content/uploads/2022/07/DO_s2022_034.pdf
+              </a>
+            </li>
+
+            <li>
+              <strong>DepEd Order No. 009, s. 2026</strong> — Three-Term School Calendar, Paragraph 28.<br>
+              <a
+                href="https://ozamiz.deped.gov.ph/wp-content/uploads/2026/04/DM-208-S.-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://ozamiz.deped.gov.ph/wp-content/uploads/2026/04/DM-208-S.-2026.pdf
+              </a>
+            </li>
+
+            <li>
+              <strong>DepEd Order No. 013, s. 2022</strong> — Omnibus Guidelines on the Regulation of Operations of Parent-Teacher Associations.<br>
+              <a
+                href="https://www.deped.gov.ph/wp-content/uploads/2022/03/DO_s2022_013.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.deped.gov.ph/wp-content/uploads/2022/03/DO_s2022_013.pdf
+              </a>
+            </li>
+
+            <li>
+              <strong>DepEd</strong> — Reiteration of the No Collection Policy, August 14, 2025.<br>
+              <a
+                href="https://tangub.deped.gov.ph/wp-content/uploads/2025/10/divmemo351_2025.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://tangub.deped.gov.ph/wp-content/uploads/2025/10/divmemo351_2025.pdf
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>OPISYAL NA DATOS AT INSTITUTIONAL REPORTS</strong>
+            </li>
+
+            <li>
+              <strong>PSA</strong> — 2023 Official Poverty Statistics.<br>
+              <a
+                href="https://psa.gov.ph/content/percentage-filipino-families-classified-poor-declined-109-percent-2023"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://psa.gov.ph/content/percentage-filipino-families-classified-poor-declined-109-percent-2023
+              </a>
+            </li>
+
+            <li>
+              <strong>PSA</strong> — 2025 Official Poverty Statistics.<br>
+              <a
+                href="https://psa.gov.ph/content/proportion-poor-families-reduced-64-percent-2025"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://psa.gov.ph/content/proportion-poor-families-reduced-64-percent-2025
+              </a>
+            </li>
+
+            <li>
+              <strong>OECD</strong> — PISA 2022 Philippines Country Note.<br>
+              <a
+                href="https://www.oecd.org/en/publications/2023/11/pisa-2022-results-volume-i-and-ii-country-notes_2fca04b9/philippines_dbf92b65.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.oecd.org/en/publications/2023/11/pisa-2022-results-volume-i-and-ii-country-notes_2fca04b9/philippines_dbf92b65.html
+              </a>
+            </li>
+
+            <li>
+              <strong>OECD</strong> — PISA 2025 Philippines Country Note.<br>
+              <a
+                href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/philippines_3699b9d5-en.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/philippines_3699b9d5-en.html
+              </a>
+            </li>
+
+            <li>
+              <strong>PSA</strong> — 2024 Functional Literacy, Education and Mass Media Survey.<br>
+              <a
+                href="https://psa.gov.ph/content/every-10-filipinos-9-have-basic-literacy-while-7-have-functional-literacy-final-results"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://psa.gov.ph/content/every-10-filipinos-9-have-basic-literacy-while-7-have-functional-literacy-final-results
+              </a>
+            </li>
+
+            <li>
+              <strong>PSA–DICT</strong> — 2024 National Information and Communications Technology Household Survey.<br>
+              <a
+                href="https://psa.gov.ph/content/percentage-households-internet-connection-increased-488-percent-2024-two-every-three"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://psa.gov.ph/content/percentage-households-internet-connection-increased-488-percent-2024-two-every-three
+              </a>
+            </li>
+
+            <li>
+              <strong>EDCOM II</strong> — <em>Turning Point: A Decade of Necessary Reform (2026–2035).</em><br>
+              <a
+                href="https://edcom2.gov.ph/publications/the-edcom-2-final-report/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://edcom2.gov.ph/publications/the-edcom-2-final-report/
+              </a>
+            </li>
+
+            <li>
+              <strong>EDCOM II</strong> — Classroom Shortage and Deteriorating School Infrastructure.<br>
+              <a
+                href="https://edcom2.gov.ph/edcom-ii-51000-classrooms-likely-to-be-condemned-by-2028/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://edcom2.gov.ph/edcom-ii-51000-classrooms-likely-to-be-condemned-by-2028/
+              </a>
+            </li>
+
+            <li class="source-group-title">
+              <strong>ACADEMIC RESEARCH AT STUDIES</strong>
+            </li>
+
+            <li>
+              <strong>Hill &amp; Tyson (2009)</strong> — <em>Parental Involvement in Middle School: A Meta-Analytic Assessment of the Strategies That Promote Achievement.</em><br>
+              <a
+                href="https://doi.org/10.1037/a0015362"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1037/a0015362
+              </a>
+            </li>
+
+            <li>
+              <strong>Kim (2022)</strong> — <em>Fifty Years of Parental Involvement and Achievement Research: A Second-Order Meta-Analysis.</em><br>
+              <a
+                href="https://doi.org/10.1016/j.edurev.2022.100463"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.edurev.2022.100463
+              </a>
+            </li>
+
+            <li>
+              <strong>Parental Educational Involvement Among Filipino Parents</strong> — <em>Exploring Motivators, Facilitators, and Barriers Related to Socioeconomic Status.</em><br>
+              <a
+                href="https://doi.org/10.1002/pits.23446"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1002/pits.23446
+              </a>
+            </li>
+
+            <li>
+              <strong>Kraft &amp; Rogers (2015)</strong> — <em>The Underutilized Potential of Teacher-to-Parent Communication: Evidence from a Field Experiment.</em><br>
+              <a
+                href="https://doi.org/10.1016/j.econedurev.2015.04.001"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.econedurev.2015.04.001
+              </a>
+            </li>
+
+            <li>
+              <strong>Bergman &amp; Chan (2021)</strong> — <em>Leveraging Parents through Low-Cost Technology: The Impact of High-Frequency Information on Student Achievement.</em><br>
+              <a
+                href="https://ideas.repec.org/a/uwp/jhriss/v56y2021i1p125-158.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://ideas.repec.org/a/uwp/jhriss/v56y2021i1p125-158.html
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
