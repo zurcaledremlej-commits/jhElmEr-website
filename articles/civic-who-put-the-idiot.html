@@ -1,1 +1,1757 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="WHO PUT THE IDIOTS IN CHARGE? Isang fact-based na Civic Explainer tungkol sa electoral accountability, political dynasties, celebrity politics, name recall, political disinformation, motivated reasoning, vote buying, clientelism, retrospective voting, limited electoral competition, civic responsibility, at pananagutan sa pagbibigay at pagpapanibago ng kapangyarihan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-who-put-the-idiot.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-who-put-the-idiot.html"
+  >
+
+  <title>WHO PUT THE IDIOTS IN CHARGE? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+      }
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          WHO PUT THE IDIOTS IN CHARGE?
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-who-put-the-idiot.png"
+            alt="Simbolikong visual ng demokratikong kapangyarihan na nagpapakita ng balota, makinarya, mga kamay ng botante at mga taong nasa kapangyarihan, bilang representasyon ng electoral mandate, political dynasties, kasikatan, political machinery, civic responsibility at pananagutan ng mga mamamayang nagbibigay at nagpapanibago ng kapangyarihan."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                  <h2>
+            ANG PANANAGUTAN NG MGA NAGBIBIGAY NG KAPANGYARIHAN
+          </h2>
+
+          <p>
+            Sa kantang <em>Who Put the Idiots in Charge?</em> ng Fuzzy Butt Bassel, ginamit ang satire upang kuwestiyunin ang isang lipunang tila mas nagbibigay ng puwang sa kasikatan kaysa kakayahan, sa kumpiyansa kaysa kaalaman, at sa kahanga-hangang credentials kaysa aktuwal na performance.
+          </p>
+
+          <p>
+            Sa ganitong pagbasa sa kanta, hindi lamang kakayahan ng mga taong nasa kapangyarihan ang usapin, kundi maging ang sistemang nagbibigay ng posisyon, pagkilala at gantimpala sa kabila ng mga pagkukulang.
+          </p>
+
+          <p>
+            Kapag inilapat sa demokratikong politika ng Pilipinas, may mas malalim na kabuluhan ang tanong nito.
+          </p>
+
+          <blockquote>
+            <p>
+              Who put the idiots in charge?
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi ang mga nakaupo ang pangunahing paksa rito, kundi ang mga nagbibigay, nagtatanggol at paulit-ulit na nagpapanibago ng kanilang kapangyarihan.
+          </p>
+
+          <h2>
+            KAPAG ANG KASIKATAN AY NAGIGING SUKATAN NG KAKAYAHAN
+          </h2>
+
+          <p>
+            Kapag nagpapagawa tayo ng sasakyan, hinahanap natin ang mekanikong marunong. Kapag nagpapagawa ng bahay, mahalaga sa atin ang kalidad ng trabaho. Kapag nagpapagamot, nais nating mapagkatiwalaan ang kaalaman at kakayahan ng doktor.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit gaano rin kaya kalaking bigat ang ibinibigay natin sa kakayahan kapag pumipili ng mga taong pagkakatiwalaan ng bilyon-bilyong pisong pampublikong pondo, paggawa ng batas at mahahalagang desisyon para sa bayan?
+            </p>
+          </blockquote>
+
+          <p>
+            Sa pag-aaral nina Clarissa David at Ma. Rosel San Pascual noong 2016, sinuri ang pagpili ng mga botante sa celebrity at political dynasty candidates sa tatlong senatorial election cycles sa Pilipinas.
+          </p>
+
+          <p>
+            Mahalagang konsepto sa kanilang pagsusuri ang name recall — ang kakayahang madaling maalala ang pangalan ng isang kandidato, na maaaring magbigay sa kanya ng electoral advantage.
+          </p>
+
+          <p>
+            Kapansin-pansin ang kanilang natuklasan:
+          </p>
+
+          <ul>
+            <li>
+              Mas maliit ang posibilidad na bumoto sa media celebrities ang mga botanteng mas mataas ang pinag-aralan at mas mayaman.
+            </li>
+
+            <li>
+              Mas mataas naman ang posibilidad na bumoto sa dynastic candidates ang mga botanteng may mas mataas na educational attainment.
+            </li>
+          </ul>
+
+          <p>
+            Sa hiwalay na pag-aaral nina David at Erika Fille Legara tungkol sa 2010 senatorial elections, nakita rin ang kaugnayan ng limitadong impormasyon sa pagpili ng mga celebrity at miyembro ng kilalang political dynasties.
+          </p>
+
+          <p>
+            Ipinakikita ng mga pag-aaral na ito na hindi sapat na ipaliwanag ang electoral behavior sa antas lamang ng edukasyon o katayuan sa buhay ng botante. Hindi rin nangangahulugang pare-pareho ang dahilan ng pagsuporta sa celebrity at dynastic candidates.
+          </p>
+
+          <p>
+            Hindi awtomatikong walang kakayahan ang isang sikat na personalidad. Ngunit hindi rin awtomatikong patunay ng kakayahang mamahala ang kanyang kasikatan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagiging kilala ay sukatan ng pagkakakilala ng publiko, hindi ng kalidad ng pamamahala.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG APELYIDO AY NAGIGING KALAMANGAN SA KAPANGYARIHAN
+          </h2>
+
+          <p>
+            Maiuugnay rin ang satire ng kanta sa pagkakaiba ng pag-aakalang karapat-dapat sa isang posisyon at ng aktuwal na kakayahang mamuno.
+          </p>
+
+          <p>
+            Sa political culture ng Pilipinas, may mahalagang papel ang pangalan, koneksiyon at reputasyon ng pamilya.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Cesi Cruz, Julien Labonne at Pablo Querubín na inilathala sa <em>American Economic Review</em> noong 2017, sinuri ang family networks ng mahigit 20 milyong indibidwal sa humigit-kumulang 15,000 barangay sa Pilipinas.
+          </p>
+
+          <p>
+            Natuklasan nilang mas malamang magmula ang mga kandidato sa mga pamilyang may malawak at sentral na koneksiyon sa komunidad. Nakakatulong din ang posisyon ng pamilya sa social network upang makakuha ng mas mataas na bahagi ng mga boto.
+          </p>
+
+          <p>
+            Makikita ang lawak ng political dynasties sa resulta ng May 2025 elections.
+          </p>
+
+          <p>
+            Ayon sa Philippine Center for Investigative Journalism (PCIJ):
+          </p>
+
+          <ul>
+            <li>
+              71 sa 82 nahalal na gobernador, o halos 87%, ang miyembro ng political families.
+            </li>
+
+            <li>
+              Hindi bababa sa 18 political dynasties ang nakakuha ng lima hanggang 19 na posisyon sa nasabing halalan.
+            </li>
+          </ul>
+
+          <p>
+            Gayunpaman, may 12 political dynasties ding natalo sa governatorial races, na nagpapakitang hindi garantisado ang kanilang electoral advantage.
+          </p>
+
+          <p>
+            Hindi patunay ang mga numerong ito na walang kakayahan ang lahat ng miyembro ng political dynasties. Ipinakikita nito ang lawak ng kanilang representasyon at ang papel ng family networks sa kompetisyong elektoral.
+          </p>
+
+          <p>
+            Maaaring maipasa sa isang kapamilya ang pangalan, reputasyon, koneksiyon at political machinery.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit hindi awtomatikong namamana ang kakayahang mamahala.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI LAHAT NG NASA PAPEL AY MAKIKITA SA GAWA
+          </h2>
+
+          <p>
+            Isa pang mahalagang usaping maiuugnay sa kanta ang agwat sa pagitan ng credentials at aktuwal na kalidad ng trabaho.
+          </p>
+
+          <p>
+            Mahalaga ang edukasyon, karanasan at mga kwalipikasyon. Ngunit hindi sapat ang dami ng diploma, taas ng pinag-aralan, haba ng résumé o dami ng dating posisyong hinawakan upang mapatunayan ang husay ng isang tao sa pamamahala.
+          </p>
+
+          <p>
+            Para sa mga dati nang nanungkulan, may mga aktuwal na batayan ng pagsusuri:
+          </p>
+
+          <ul>
+            <li>
+              Mga batas at patakarang kanilang itinaguyod.
+            </li>
+
+            <li>
+              Kalidad at resulta ng mga programang ipinatupad.
+            </li>
+
+            <li>
+              Paggamit at pangangasiwa ng pampublikong pondo.
+            </li>
+
+            <li>
+              Pagtupad sa mga ipinangako.
+            </li>
+
+            <li>
+              Pagtugon sa mga pagkakamali at lehitimong puna.
+            </li>
+          </ul>
+
+          <p>
+            Maaaring suriin ang legislative records, COA audit reports, budget documents at iba pang opisyal na tala, nang isinasaalang-alang ang saklaw ng tungkulin, available resources, institutional capacity at mga pangyayaring hindi direktang kontrolado ng opisyal.
+          </p>
+
+          <p>
+            Hindi rin sapat ang dami ng mga batas, proyekto o programa. Mahalaga ang kabuluhan, kalidad at aktuwal na resulta ng mga ito. Gayundin, ang audit finding ay hindi awtomatikong katumbas ng napatunayang korapsyon.
+          </p>
+
+          <p>
+            Para naman sa mga unang beses pa lamang papasok sa politika, maaaring suriin ang kanilang mga nagawa sa ibang larangan, integridad, kaugnay na kakayahan at pagiging makatotohanan ng kanilang mga plano.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkaiba ang pagkakaroon ng kwalipikasyon at ang kakayahang gamitin ito nang mahusay sa aktuwal na pagtupad sa tungkulin.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG MAS NAPAKIKINGGAN ANG MAINGAY KAYSA MAY ALAM
+          </h2>
+
+          <p>
+            Mahalaga rin sa pagbasa sa kanta ang pagkakaiba ng pagkakaroon ng malawak na plataporma at pagkakaroon ng sapat na kaalaman.
+          </p>
+
+          <p>
+            Lalong makabuluhan ito sa panahon ng social media.
+          </p>
+
+          <p>
+            Hindi na lamang mga kandidato at political parties ang humuhubog sa pananaw ng publiko. Kasama na rin ang influencers, content creators, vloggers at ordinaryong supporters.
+          </p>
+
+          <p>
+            Sa isang 12-buwang pag-aaral nina Jonathan Corpus Ong at Jason Vincent Cabañes na inilathala noong 2018, naidokumento ang organisado at propesyonalisadong paggawa ng political disinformation sa Pilipinas.
+          </p>
+
+          <p>
+            May mga organisadong network at bayarang manggagawa sa digital media na gumagawa at nagpapalaganap ng mapanlinlang na political narratives.
+          </p>
+
+          <p>
+            Ngunit hindi nagtatapos sa gumawa ng impormasyon ang usapin. May papel din ang mga tumatanggap, nagbabahagi at nagtatanggol nito.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Charles Taber at Milton Lodge noong 2006, ipinakita kung paano maaaring maging mas mapanuri ang isang tao sa impormasyong salungat sa kanyang political beliefs kaysa sa impormasyong pabor dito.
+          </p>
+
+          <p>
+            Bahagi ito ng tinatawag na motivated reasoning.
+          </p>
+
+          <p>
+            Kapag kalaban ang pinupuna, madaling tanggapin ang paratang. Kapag kakampi ang pinupuna, maaaring biglang mag-iba ang hinihinging pamantayan ng ebidensiya.
+          </p>
+
+          <p>
+            Maaari itong mangyari sa sinuman, anuman ang pinag-aralan o political affiliation.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi dami ng followers, lakas ng pananalita o tibay ng paninindigan ang nagpapatunay sa katotohanan ng isang pahayag.
+            </p>
+          </blockquote>
+
+                  <h2>
+            KAPAG ANG POLITIKA AY NAGIGING PERSONAL NA PAGKAKAUTANG
+          </h2>
+
+          <p>
+            Hindi lubusang mauunawaan ang electoral behavior sa Pilipinas kung hindi isasaalang-alang ang socio-cultural at economic realities ng mamamayan.
+          </p>
+
+          <p>
+            Ang pakikisama, utang na loob, ugnayan ng pamilya at pagtutulungan sa komunidad ay mahahalagang pagpapahalaga sa maraming pamayanang Pilipino.
+          </p>
+
+          <p>
+            Hindi masama ang mga pagpapahalagang ito. Ngunit maaaring magkaroon ng ibang epekto kapag nahalo sa political patronage at clientelism — ang pagbibigay ng personal o materyal na pakinabang kapalit ng inaasahang political support.
+          </p>
+
+          <p>
+            Sa pag-aaral ni Cesi Cruz na inilathala noong 2019, natuklasang mas madalas na target ng vote buying ang mga taong may mas maraming koneksiyon sa pamilya at mga kaibigan sa mga komunidad na kanyang sinuri.
+          </p>
+
+          <p>
+            Batay naman sa datos na binanggit ng Abdul Latif Jameel Poverty Action Lab (J-PAL), tinatayang 30% ng mga Pilipino ang inalok ng pera ng politiko o lokal na lider noong 2010 election campaign.
+          </p>
+
+          <p>
+            Hindi nangangahulugang lahat ng inalok ay nagbenta ng kanilang boto.
+          </p>
+
+          <p>
+            Hindi rin lamang usapin ng political culture ang vote buying at vote selling. Pareho itong maaaring maging election offense sa ilalim ng Section 261(a) ng Omnibus Election Code kapag natugunan ang mga elementong itinatakda ng batas.
+          </p>
+
+          <p>
+            Mahalagang makilala ang pagkakaiba ng tulong na personal na ibinigay at serbisyong pinondohan ng taumbayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pampublikong programa, ayuda, imprastraktura at iba pang serbisyong mula sa kaban ng bayan ay hindi personal na regalo ng opisyal.
+            </p>
+          </blockquote>
+
+          <p>
+            Maaaring kilalanin ang mahusay na pagpapatupad ng isang programa nang hindi itinuturing na personal na pagkakautang ang pagtanggap ng serbisyong nararapat sa mamamayan.
+          </p>
+
+          <h2>
+            NAKABATAY BA SA PERFORMANCE ANG PATULOY NA SUPORTA?
+          </h2>
+
+          <p>
+            Ang pagbibigay ng gantimpala sa kabila ng hindi sapat na performance ay isa sa mga usaping maaaring mahango sa satire ng kanta.
+          </p>
+
+          <p>
+            Sa demokratikong politika, mahalaga rito ang electoral accountability at retrospective voting — ang pagsusuri sa naging performance ng mga opisyal bilang bahagi ng pagpapasya kung bibigyan pa sila ng panibagong mandato.
+          </p>
+
+          <p>
+            Hindi lamang ito teorya.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Cesi Cruz, Philip Keefer, Julien Labonne at Francesco Trebbi na inilathala sa <em>The Economic Journal</em> noong 2024, nagsagawa sila ng field experiment na sumaklaw sa 158 barangay sa pitong munisipalidad sa Ilocos Norte at Ilocos Sur, gamit ang mga pangako ng kandidato sa 2013 at 2016 mayoral elections.
+          </p>
+
+          <p>
+            Tatlo sa mahahalagang natuklasan nila ang:
+          </p>
+
+          <ul>
+            <li>
+              Mas malamang piliin ng mga botanteng nabigyan ng impormasyon tungkol sa mga patakaran ang kandidatong may mga planong mas malapit sa kanilang sariling kagustuhan.
+            </li>
+
+            <li>
+              Mas malamang suportahan ng mga botanteng nabigyan ng impormasyon tungkol sa mga nakaraang pangako ang mga incumbent na tumupad sa kanilang mga ipinangako.
+            </li>
+
+            <li>
+              Sa partikular na grupong may mas matibay na clientelist ties, walang natukoy na statistically significant na epekto ng naturang impormasyon sa kanilang electoral decisions.
+            </li>
+          </ul>
+
+          <p>
+            Ipinakikita nitong may kakayahan ang mga botante na gamitin ang impormasyon tungkol sa mga patakaran at performance sa kanilang pagpapasya, ngunit maaari ring makaapekto ang personal na ugnayan at pakinabang sa bigat na ibinibigay nila sa impormasyong iyon.
+          </p>
+
+          <p>
+            Hindi nito pinatutunayang pare-pareho ang lahat ng botante o palaging natatalo ang mga opisyal na hindi tumutupad sa pangako.
+          </p>
+
+          <p>
+            Ngunit mahalaga ang tanong:
+          </p>
+
+          <blockquote>
+            <p>
+              Kung hindi nagbabago ang antas ng suporta sa kabila ng pagbabago sa kalidad ng performance, gaano kalakas ang insentibo ng isang opisyal upang pagbutihin ang kanyang trabaho?
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PAGKAPANALO AY MANDATO, HINDI SERTIPIKO NG KAHUSAYAN
+          </h2>
+
+          <p>
+            Maiuugnay rin ang tanong ng kanta sa isang mahalagang katangian ng demokratikong pagpili.
+          </p>
+
+          <p>
+            Ang halalan ay mekanismo ng pagbibigay ng demokratikong mandato, hindi isang pagsusulit upang awtomatikong matukoy ang taong may pinakamataas na kakayahan.
+          </p>
+
+          <p>
+            Ang pagkapanalo sa isang legal na halalan ay nagbibigay ng karapatang manungkulan alinsunod sa batas. Hindi nito awtomatikong pinatutunayan ang kahusayan ng bawat magiging desisyon ng nanalo.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkaiba ang electoral legitimacy at demonstrated competence.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi rin nawawala ang karapatan ng mamamayan na magtanong, pumuna at humingi ng pananagutan dahil lamang nakapagbigay na sila ng mandato.
+          </p>
+
+          <blockquote>
+            <p>
+              Bahagi ng isang gumaganang demokrasya ang patuloy na pagsusuri sa paggamit ng kapangyarihang ipinagkatiwala.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG LIMITADO ANG PAGPIPILIAN NG MAMAMAYAN
+          </h2>
+
+          <p>
+            Hindi makatarungang suriin ang mga desisyon ng botante nang hindi isinasaalang-alang ang mga pagpipiliang aktuwal na inihaharap sa kanila.
+          </p>
+
+          <p>
+            Magkaiba ang pagpili mula sa maraming kandidato at ang pagboto sa isang lugar kung saan halos walang makalaban ang mga pamilyang matagal nang nasa kapangyarihan.
+          </p>
+
+          <p>
+            Sa pagsusuri ng Friedrich-Ebert-Stiftung Philippines, 781 sa 3,620 posisyong saklaw ng kanilang electoral mapping noong May 2025 elections ang iisa lamang ang kandidato.
+          </p>
+
+          <p>
+            Batay rin sa mga datos na tinalakay sa mga opinyong kasama ng desisyon ng Korte Suprema noong August 26, 2026:
+          </p>
+
+          <ul>
+            <li>
+              9 sa 82 governatorial races ang walang kalaban ang kandidato.
+            </li>
+
+            <li>
+              296 sa 1,641 city at municipal mayoral races ang walang kalaban ang kandidato.
+            </li>
+
+            <li>
+              52 sa 254 district representative races ang iisa lamang ang kandidato.
+            </li>
+          </ul>
+
+          <p>
+            Hindi awtomatikong nangangahulugan ang kawalan ng kalaban na walang kakayahan ang kandidato o may naganap na paglabag sa batas. Gayunpaman, ipinakikita nito ang limitasyon ng electoral competition sa ilang bahagi ng bansa.
+          </p>
+
+          <p>
+            Ang kakulangan sa campaign resources, political connections, suporta ng mga partido at iba pang hadlang sa pagpasok sa politika ay maaaring magpaliit sa bilang ng mga kandidatong may makatotohanang pagkakataong makipagkompetensiya.
+          </p>
+
+          <p>
+            Mahalaga rito ang Article II, Section 26 ng 1987 Philippine Constitution, na nagtatadhana ng pantay na access sa mga oportunidad sa public service at pagbabawal sa political dynasties ayon sa itatakda ng batas.
+          </p>
+
+          <p>
+            Sa desisyon ng Korte Suprema noong August 26, 2026, kinilala ang constitutional duty ng Kongreso na magpatibay ng kaukulang batas. Gayunpaman, nangangailangan pa rin ng implementing legislation ang pagbabawal upang matukoy ang depinisyon at saklaw nito. Hindi sapat ang constitutional provision lamang upang awtomatikong madiskwalipika ang isang kandidato dahil kabilang siya sa isang political family.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkaiba ang pagkakaroon ng karapatang pumili at ang pagkakaroon ng sapat na mapagpipilian.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi nito inaalis ang civic responsibility ng mamamayan. Nililinaw lamang nito na kailangang isaalang-alang ang mga kondisyong nagpapalawak o naglilimita sa kanilang pagpili.
+          </p>
+
+          <h2>
+            WHO PUT THE IDIOTS IN CHARGE?
+          </h2>
+
+          <p>
+            Malinaw ang nakasaad sa Article II, Section 1 ng 1987 Philippine Constitution:
+          </p>
+
+          <blockquote>
+            <p>
+              Sovereignty resides in the people and all government authority emanates from them.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang soberanya ay nasa mamamayan at sa kanila nagmumula ang lahat ng kapangyarihan ng pamahalaan.
+          </p>
+
+          <p>
+            Samantala, itinatadhana ng Article XI, Section 1 ang prinsipyo ng public accountability — ang tungkulin ng mga opisyal na managot sa mamamayan at gampanan nang may integridad, katapatan at kahusayan ang kanilang responsibilidad.
+          </p>
+
+          <blockquote>
+            <p>
+              May pananagutan ang mga tumatanggap ng kapangyarihan sa paraan ng paggamit nito. May civic responsibility din ang mamamayan sa paraan ng pagbibigay at pagpapanibago nito.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi nangangahulugang ang botante ang legal na mananagot sa bawat katiwalian o pagkakamali ng opisyal na kanyang inihalal.
+          </p>
+
+          <p>
+            Hindi rin makatarungang iparatang sa mga botante lamang ang lahat ng problema ng political system. May papel ang kahirapan, disinformation, political machinery, mahihinang institusyon, limitadong pagpipilian at hindi pantay na access sa impormasyon.
+          </p>
+
+          <p>
+            Ngunit hindi rin maihihiwalay ang electoral decisions ng mamamayan sa pagsusuri kung paano nabubuo at nananatili ang kapangyarihan.
+          </p>
+
+          <p>
+            Ang salitang idiots sa kanta ay bahagi ng satire, hindi isang siyentipikong sukatan ng katalinuhan ng opisyal o botante. Ang mas makabuluhang usapin ay ang kalidad ng mga desisyon, mga pamantayan ng pagpili at mga mekanismong nagbibigay ng gantimpala o nagpapatupad ng pananagutan.
+          </p>
+
+          <p>
+            Ang tanong ng kanta ay madaling sagutin sa konteksto ng demokratikong halalan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang mamamayan, sa pamamagitan ng kanilang kolektibong pagpapasya, ang nagbibigay ng electoral mandate sa mga halal na opisyal.
+            </p>
+          </blockquote>
+
+          <p>
+            Ngunit may mas mahirap na tanong na kailangang harapin sa pagsusuri ng ating demokrasya.
+          </p>
+
+          <blockquote>
+            <p>
+              Sa tuwing nagbibigay o nagpapanibago tayo ng kapangyarihan, ano ba talaga ang ating kinikilala at ginagantimpalaan?
+            </p>
+          </blockquote>
+
+          <p>
+            Ang kasikatan ba o kakayahan?<br>
+            Ang pangalan ba o sariling nagawa?<br>
+            Ang personal na pakinabang ba o resulta ng pamamahala?<br>
+            Ang katapatan ba sa isang personalidad o ang pagtupad nito sa tungkuling ipinagkatiwala ng bayan?
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lamang nasusukat ang kalidad ng isang demokrasya sa paraan ng paggamit ng kapangyarihan ng mga namumuno, kundi maging sa paraan ng pagsusuri at pagpapasya ng mga mamamayang nagbibigay nito.
+            </p>
+          </blockquote>
+
+      </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+        <section
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li>
+              Fuzzy Butt Bassel (2026). <em>Who Put the Idiots in Charge?</em> — Official music release.<br>
+              <a
+                href="https://www.youtube.com/watch?v=DL3NhRXGgCM"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.youtube.com/watch?v=DL3NhRXGgCM
+              </a>
+            </li>
+
+            <li>
+              Fuzzy Butt Bassel. <em>Who Put the Idiots in Charge?</em> — Third-party lyrics transcription.<br>
+              <a
+                href="https://lirik.web.id/f/fuzzy-butt-bassel/lirik-lagu-fuzzy-butt-bassel-who-put-the-idiots-in-charge/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lirik.web.id/f/fuzzy-butt-bassel/lirik-lagu-fuzzy-butt-bassel-who-put-the-idiots-in-charge/
+              </a>
+            </li>
+
+            <li>
+              1987 Philippine Constitution. Article II, Sections 1 and 26; Article XI, Section 1.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              Batas Pambansa Blg. 881. Omnibus Election Code, Section 261(a).<br>
+              <a
+                href="https://lawphil.net/statutes/bataspam/bp1985/bp_881_1985.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/bataspam/bp1985/bp_881_1985.html
+              </a>
+            </li>
+
+            <li>
+              David, C. C. &amp; San Pascual, M. R. S. (2016). <em>Predicting Vote Choice for Celebrity and Political Dynasty Candidates in Philippine National Elections.</em> Philippine Political Science Journal.<br>
+              <a
+                href="https://doi.org/10.1080/01154451.2016.1198076"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/01154451.2016.1198076
+              </a>
+            </li>
+
+            <li>
+              David, C. C. &amp; Legara, E. F. (2017). <em>How Voters Combine Candidates on the Ballot: The Case of the Philippine Senatorial Elections.</em> International Journal of Public Opinion Research.<br>
+              <a
+                href="https://academic.oup.com/ijpor/article-abstract/29/1/70/2981864"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://academic.oup.com/ijpor/article-abstract/29/1/70/2981864
+              </a>
+            </li>
+
+            <li>
+              Cruz, C., Labonne, J. &amp; Querubín, P. (2017). <em>Politician Family Networks and Electoral Outcomes: Evidence from the Philippines.</em> American Economic Review.<br>
+              <a
+                href="https://doi.org/10.1257/aer.20150343"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1257/aer.20150343
+              </a>
+            </li>
+
+            <li>
+              Philippine Center for Investigative Journalism (2025). <em>12 Dynasties Lose Gubernatorial Races, but 71 of 82 Provinces Still Led by Political Clans.</em><br>
+              <a
+                href="https://pcij.org/2025/05/22/philippines-governors-political-dynasties-election-result/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pcij.org/2025/05/22/philippines-governors-political-dynasties-election-result/
+              </a>
+            </li>
+
+            <li>
+              Philippine Center for Investigative Journalism (2025). <em>The ‘Obese’ Dynasties of the Philippines Are Crowned Again, but Reform Hopes Rise for 2028.</em><br>
+              <a
+                href="https://pcij.org/2025/05/20/obese-dynasties-of-the-philippines-results-crowned-again-but-reform-hopes-rise-2028-polls/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pcij.org/2025/05/20/obese-dynasties-of-the-philippines-results-crowned-again-but-reform-hopes-rise-2028-polls/
+              </a>
+            </li>
+
+            <li>
+              Ong, J. C. &amp; Cabañes, J. V. A. (2018). <em>Architects of Networked Disinformation: Behind the Scenes of Troll Accounts and Fake News Production in the Philippines.</em><br>
+              <a
+                href="https://eprints.whiterose.ac.uk/id/eprint/127312/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://eprints.whiterose.ac.uk/id/eprint/127312/
+              </a>
+            </li>
+
+            <li>
+              Taber, C. S. &amp; Lodge, M. (2006). <em>Motivated Skepticism in the Evaluation of Political Beliefs.</em> American Journal of Political Science.<br>
+              <a
+                href="https://doi.org/10.1111/j.1540-5907.2006.00214.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1540-5907.2006.00214.x
+              </a>
+            </li>
+
+            <li>
+              Cruz, C. (2019). <em>Social Networks and the Targeting of Vote Buying.</em> Comparative Political Studies.<br>
+              <a
+                href="https://doi.org/10.1177/0010414018784062"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/0010414018784062
+              </a>
+            </li>
+
+            <li>
+              Abdul Latif Jameel Poverty Action Lab (J-PAL). <em>Combating Vote-Selling in the Philippines.</em><br>
+              <a
+                href="https://www.povertyactionlab.org/evaluation/combating-vote-selling-philippines"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.povertyactionlab.org/evaluation/combating-vote-selling-philippines
+              </a>
+            </li>
+
+            <li>
+              Cruz, C., Keefer, P., Labonne, J. &amp; Trebbi, F. (2024). <em>Making Policies Matter: Voter Responses to Campaign Promises.</em> The Economic Journal.<br>
+              <a
+                href="https://academic.oup.com/ej/article/134/661/1875/7595779"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://academic.oup.com/ej/article/134/661/1875/7595779
+              </a>
+            </li>
+
+            <li>
+              Ang-Tan, M. (2026), with data retrieval and geospatial mapping by Senoc, I. <em>The Structural Persistence of Dynastic Rule in the Philippines.</em> Friedrich-Ebert-Stiftung Philippines.<br>
+              <a
+                href="https://philippines.fes.de/e/election-maps-political-dynasties.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://philippines.fes.de/e/election-maps-political-dynasties.html
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines (August 26, 2026). G.R. Nos. 263934, 272370, 277747 &amp; 279201. <em>Decision and accompanying opinions.</em><br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70590"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70590
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
