@@ -1,1 +1,1609 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="LINGKOD NG BAYAN, PERO HINDI PWEDENG TANUNGIN NG BAYAN? Isang fact-based na Civic Explainer tungkol sa karapatan sa impormasyon, responsiveness, public accountability, transparency, duty to respond, public records, RA 6713, RA 11032, jurisprudence, at pananagutan ng mga public servant sa mamamayan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-lingkod-bayan.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-lingkod-bayan.html"
+  >
+
+  <title>LINGKOD NG BAYAN, PERO HINDI PWEDENG TANUNGIN NG BAYAN? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+     .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          LINGKOD NG BAYAN, PERO HINDI PWEDENG TANUNGIN NG BAYAN?
+        </h1>
+
+            </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-lingkod-bayan.webp"
+            alt="Simbolikong visual ng isang mamamayang humihingi ng paliwanag sa harap ng malaking estrukturang kumakatawan sa pamahalaan, napapalibutan ng mga dokumento, public records at mikropono, bilang representasyon ng transparency, responsiveness, public accountability, karapatan sa impormasyon at pananagutan ng mga lingkod ng bayan."
+          >
+
+        </div>
+
+            </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            Kapag may katanungan tungkol sa paggamit ng pondo, pagpapatupad ng polisiya o isang opisyal na desisyon ng pamahalaan, kailangan pa bang magkaroon ng posisyon ang isang mamamayan bago kilalanin ang kanyang karapatang humingi ng paliwanag?
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi ba't bahagi ng tungkulin ng mga public servant ang pagtugon sa mga lehitimong katanungan ng mamamayan, may posisyon man ito sa pamahalaan o wala?
+            </p>
+          </blockquote>
+
+          <p>
+            Sa gitna ng umiinit na palitan ng mga pahayag sa politika, may mas mahalagang usapin na hindi dapat matabunan ng personal na tunggalian — ang demokratikong relasyon ng mamamayan at ng mga taong pinagkatiwalaan nilang humawak ng pampublikong kapangyarihan.
+          </p>
+
+          <blockquote>
+            <p>
+              Sapat na bang hayaang ang public records ang magsalita para sa mga public servant, o may kaukulang tungkulin din silang tumugon, magpaliwanag at magbigay-linaw?
+            </p>
+          </blockquote>
+
+          <p>
+            Upang masagot ito, kailangang maunawaan muna kung kanino nagmumula ang kapangyarihan ng pamahalaan, para kanino ito ginagamit at kanino dapat managot ang mga taong pinagkatiwalaang humawak nito.
+          </p>
+
+          <h2>
+            KARAPATAN NG MAMAMAYAN, TUNGKULIN NG PUBLIC SERVANT
+          </h2>
+
+          <p>
+            Malinaw ang Article XI, Section 1 ng 1987 Philippine Constitution:
+          </p>
+
+          <blockquote>
+            <p>
+              Public office is a public trust.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang mga opisyal at empleyado ng pamahalaan ay may pananagutan sa mamamayan sa lahat ng pagkakataon.
+          </p>
+
+          <p>
+            Sa Article II, Section 1, malinaw din na ang soberanya ay nasa mamamayan at sa kanila nagmumula ang lahat ng kapangyarihan ng pamahalaan.
+          </p>
+
+          <p>
+            Kinikilala naman ng Article III, Section 7 ang karapatan ng mamamayan sa impormasyon tungkol sa mga usaping pampubliko, kabilang ang access sa mga opisyal na dokumento, transaksyon at desisyon ng pamahalaan, alinsunod sa batas.
+          </p>
+
+          <p>
+            Sinusuportahan din ito ng Article II, Section 28, na nagtataguyod ng full public disclosure sa mga transaksyon ng pamahalaan na may kinalaman sa interes ng publiko, alinsunod sa makatwirang kondisyong itinakda ng batas.
+          </p>
+
+          <p>
+            Sa <em>Legaspi v. Civil Service Commission</em> (1987), nilinaw ng Supreme Court na sa pagpapatupad ng karapatan sa impormasyong may pampublikong kabuluhan, hindi kailangang magpakita ang isang mamamayang Pilipino ng espesyal o personal na interes upang kilalanin ang kanyang legal standing.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi kailangang may posisyon o personal na pakinabang sa hinihinging impormasyon ang isang mamamayan bago kilalanin ang kanyang karapatan dito, alinsunod sa mga limitasyon ng batas.
+            </p>
+          </blockquote>
+
+          <p>
+            Ngunit hindi lamang access sa impormasyon ang hinihingi ng ating mga batas.
+          </p>
+
+          <p>
+            Sa Section 4(e) ng Republic Act No. 6713 o <em>Code of Conduct and Ethical Standards for Public Officials and Employees</em>, inaatasan ang mga public servant na magbigay ng maagap, magalang at sapat na serbisyo sa publiko.
+          </p>
+
+          <p>
+            Kabilang dito ang pagbibigay ng impormasyon tungkol sa kanilang mga polisiya at proseso sa malinaw at madaling maunawaang pananalita, maliban sa mga kinikilalang legal at public-interest exceptions.
+          </p>
+
+          <p>
+            Sa Section 5(a) ng parehong batas, inaatasan silang tumugon sa mga liham at iba pang komunikasyong saklaw nito sa loob ng 15 working days mula sa pagtanggap. Kailangang nakasaad sa tugon ang aksyong ginawa sa kahilingan.
+          </p>
+
+          <p>
+            Hindi ito nangangahulugang kailangang ganap nang maresolba ang bawat kahilingan sa loob ng parehong panahon.
+          </p>
+
+          <p>
+            Ayon sa implementing rules, kung mas komplikado ang usapin, kailangang ipaalam ang aksyong gagawin o kung kailan ito maaaring maaksyunan. Kinikilala rin nito ang mga verbal request at ang tungkuling i-refer sa tamang tanggapan ang mga kahilingang hindi saklaw ng kanilang opisina, kasabay ng pagpapaalam nito sa humihiling.
+          </p>
+
+          <p>
+            May sarili ring itinakdang processing periods ang RA 11032 at iba pang batas para sa mga transaksyong saklaw ng mga ito.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lamang kagandahang-asal ang pagiging responsive sa mamamayan. Bahagi ito ng tungkuling itinatakda ng batas.
+            </p>
+          </blockquote>
+
+          <p>
+            Saklaw ng RA 6713 ang mga halal at hinirang na opisyal at empleyado ng pamahalaan. Sa Section 4(d), inaatasan din silang maglingkod nang walang hindi makatarungang diskriminasyon, anuman ang political affiliation o preference ng mamamayan.
+          </p>
+
+          <p>
+            Sa ilalim naman ng Section 11, ang mga napatunayang paglabag sa batas ay maaaring magresulta sa administrative sanctions, kabilang ang multa, suspension o removal, depende sa bigat ng paglabag, naaangkop na hurisdiksyon at matapos ang due process.
+          </p>
+
+          <p>
+            Hindi nangangahulugang bawat hindi nasagot na tanong ay awtomatikong administrative offense. Kailangang matukoy kung may aktwal na paglabag sa isang legal na tungkulin.
+          </p>
+
+          <h2>
+            SAPAT NA BA ANG PUBLIC RECORDS?
+          </h2>
+
+          <p>
+            Mahalagang maunawaan ang pagkakaiba ng tatlong konsepto sa public governance:
+          </p>
+
+          <h3>
+            TRANSPARENCY
+          </h3>
+
+          <p>
+            Pagiging bukas at pagbibigay ng access sa impormasyon.
+          </p>
+
+          <h3>
+            RESPONSIVENESS
+          </h3>
+
+          <p>
+            Pagtugon sa mga lehitimong katanungan, kahilingan at hinaing ng mamamayan.
+          </p>
+
+          <h3>
+            ACCOUNTABILITY
+          </h3>
+
+          <p>
+            Pananagutan sa mga opisyal na kilos, desisyon at paggamit ng kapangyarihan.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkakaugnay ang mga ito, ngunit hindi awtomatikong napapalitan ng isa ang iba.
+            </p>
+          </blockquote>
+
+          <p>
+            Halimbawa, nagtanong ang isang residente kung bakit umabot sa ₱20 milyon ang halaga ng isang proyekto sa kanilang barangay.
+          </p>
+
+          <p>
+            Maaaring nakapaskil ang kontrata, financial reports at iba pang dokumento.
+          </p>
+
+          <p>
+            Ngunit nauunawaan ba ng ordinaryong mamamayan ang mga teknikal na detalye nito? Malinaw ba kung aling dokumento ang nagpapaliwanag sa naging batayan ng halaga ng proyekto? Nasasagot ba nito ang mismong katanungan?
+          </p>
+
+          <p>
+            Kung malinaw, accessible at sapat ang dokumentong tinutukoy, maaaring maging angkop na sagot ang direktang pagtukoy rito. Hindi kinakailangang ulitin ng opisyal ang lahat ng nakasulat.
+          </p>
+
+          <p>
+            Ngunit kung nananatiling hindi nasasagot ang lehitimong katanungan, hindi awtomatikong sapat ang pagsasabing nasa public records naman ang impormasyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagkakaroon ng impormasyon ay iba sa pagkakaroon ng malinaw na sagot.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang public records ay mahalagang instrumento ng transparency at ebidensya ng mga opisyal na kilos. Ngunit hindi ito pangkalahatang kapalit ng tungkuling tumugon at magbigay-linaw.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO ANG IPINAKIKITA NG AKTWAL NA DATOS?
+          </h2>
+
+          <p>
+            Mula Enero hanggang Hunyo 2024, nakapagtala ang Contact Center ng Bayan ng Civil Service Commission (CSC) ng 103,782 customer feedback, kung saan 103,681 ang iniulat na naresolba.
+          </p>
+
+          <p>
+            Kapansin-pansing 98.20% ng mga natanggap na feedback ay mga katanungan.
+          </p>
+
+          <p>
+            Sa 543 reklamong ini-refer sa iba't ibang ahensya ng pamahalaan, 495 ang iniulat na naaksyunan.
+          </p>
+
+          <p>
+            Kabilang sa mga karaniwang inirereklamo ang:
+          </p>
+
+          <ul>
+            <li>
+              Mabagal na proseso.
+            </li>
+
+            <li>
+              Hindi pagtugon sa mga kahilingan.
+            </li>
+
+            <li>
+              Hindi malinaw na mga pamamaraan.
+            </li>
+
+            <li>
+              Hindi magalang na pakikitungo.
+            </li>
+
+            <li>
+              Kawalan ng sapat na atensyon sa mga mamamayang nangangailangan ng serbisyo.
+            </li>
+          </ul>
+
+          <p>
+            Sa parehong ulat, 54.65% ng mga feedback transactions ang natanggap sa pamamagitan ng Facebook page ng CSC.
+          </p>
+
+          <p>
+            Ipinakikita nito na maging ang digital platforms ay ginagamit na ng pamahalaan bilang paraan ng pagtanggap at pagtugon sa mga katanungan at hinaing ng mamamayan.
+          </p>
+
+          <p>
+            Hindi kumakatawan ang mga datos na ito sa karanasan ng lahat ng Pilipino o sa performance ng lahat ng tanggapan ng pamahalaan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit malinaw na ang pagtugon at pagbibigay-linaw ay aktwal na pangangailangan ng publiko, hindi lamang usaping teoretikal. May mga institusyon at mekanismo mismo ang pamahalaan upang tugunan ito.
+            </p>
+          </blockquote>
+
+                            <h2>
+            ANO ANG SINASABI NG MGA PAG-AARAL?
+          </h2>
+
+          <p>
+            Sa pag-aaral ni Jonathan Fox na <em>The Uncertain Relationship between Transparency and Accountability</em> (2007), ipinaliwanag ang pagkakaiba ng transparency na tunay na nagbibigay-linaw at transparency na naglalabas lamang ng impormasyon nang hindi sapat na naipakikita kung paano kumikilos ang isang institusyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi awtomatikong nagbubunga ng accountability ang simpleng pagsisiwalat ng impormasyon.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa kanyang sumunod na pagsusuri sa mga pag-aaral tungkol sa social accountability, na inilathala sa <em>World Development</em> noong 2015, lumitaw na hindi palaging sapat ang pagbibigay lamang ng impormasyon sa mamamayan.
+          </p>
+
+          <p>
+            Mas may potensyal ang mga paraang pinagsasama ang impormasyon, aktibong pakikilahok ng mamamayan at kakayahan ng mga institusyon ng pamahalaan na tumugon at magsagawa ng kaukulang aksyon.
+          </p>
+
+          <p>
+            May kaugnay ding lokal na pag-aaral nina Arneil Gabriel at Laila Castro Castillo (2020), na sumaklaw sa 56 department heads at 662 kawani mula sa dalawang lungsod at limang munisipalidad sa Pilipinas.
+          </p>
+
+          <p>
+            Iniugnay ng kanilang pag-aaral ang mataas na antas ng transparency sa decision-making, procurement at access sa impormasyon sa mataas na antas ng accountability practices sa mga sinuring LGU.
+          </p>
+
+          <p>
+            Hindi ito kumakatawan sa lahat ng tanggapan sa bansa, ngunit pinatitibay nito ang kahalagahan ng transparency at accountability bilang magkakaugnay na bahagi ng maayos na pamamahala.
+          </p>
+
+          <p>
+            Sa accountability framework ni Mark Bovens (2007), mahalagang bahagi ng pananagutan ang obligasyon ng isang opisyal o institusyon na magpaliwanag at magbigay-katwiran sa mga kilos nito sa isang nararapat na accountability forum na maaaring magtanong, magsuri at magbigay ng kaukulang pagpapasya.
+          </p>
+
+          <h3>
+            ANSWERABILITY
+          </h3>
+
+          <p>
+            Ang pagbibigay ng impormasyon, paliwanag at katwiran tungkol sa mga opisyal na kilos at desisyon.
+          </p>
+
+          <p>
+            Hindi ito nangangahulugang bawat indibidwal na nagtatanong ay awtomatikong may kapangyarihang pilitin ang isang opisyal na sumagot sa anumang pagkakataon. Ipinakikita nito kung bakit mahalagang bahagi ng accountability ang pagkakaroon ng mga mekanismo para sa pagpapaliwanag at pagsusuri.
+          </p>
+
+          <blockquote>
+            <p>
+              Sapagkat paano masusuri ng mamamayan ang isang desisyon kung hindi niya sapat na nauunawaan ang naging batayan nito?
+            </p>
+          </blockquote>
+
+          <h2>
+            MAY LIMITASYON DIN ANG OBLIGASYONG SUMAGOT
+          </h2>
+
+          <blockquote>
+            <p>
+              Ang DUTY TO RESPOND ay hindi katumbas ng ABSOLUTE DUTY TO ANSWER.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang legal na obligasyong tumugon ay hindi awtomatikong nangangahulugang obligasyong personal na sagutin at ipaliwanag ang bawat katanungan.
+          </p>
+
+          <p>
+            Ang saklaw at paraan ng pagtugon ay nakadepende sa uri ng kahilingan, opisyal na tungkulin, hurisdiksyon ng tanggapan at naaangkop na batas o proseso.
+          </p>
+
+          <p>
+            Hindi obligadong makipagdebate ang bawat public servant sa lahat ng nagtatanong. Hindi rin nila kailangang sagutin ang bawat social media comment, personal na insulto, walang kaugnayang tanong o kahilingang lumalabag sa privacy, confidentiality at iba pang legal na limitasyon.
+          </p>
+
+          <p>
+            Gayunman, hindi rin dapat awtomatikong isantabi ang isang kahilingan dahil lamang ipinadala ito sa pamamagitan ng digital platform, lalo na kung kinikilala itong opisyal na communication channel ng tanggapan at natutugunan nito ang naaangkop na requirements.
+          </p>
+
+          <p>
+            Sa <em>Valmonte v. Belmonte</em> (1989), nilinaw ng Supreme Court na ang karapatan sa access sa official records ay hindi awtomatikong nagbibigay ng karapatang pilitin ang tagapangasiwa ng mga dokumento na gumawa ng bagong listahan o summary para sa humihiling.
+          </p>
+
+          <p>
+            Maaari ring dumaan ang pagtugon sa authorized representative, nararapat na tanggapan, written statement o pormal na legal na proseso, lalo na kung may nakabinbing reklamo o imbestigasyon.
+          </p>
+
+          <p>
+            Ngunit ang pagkakaroon ng nakabinbing reklamo o imbestigasyon ay hindi rin awtomatikong nag-aalis ng lahat ng obligasyong tumugon o magbigay ng impormasyong maaaring legal na ilabas.
+          </p>
+
+          <blockquote>
+            <p>
+              May pagkakaiba ang pagtangging makipagdebate at ang hindi pagtupad sa lehitimong tungkuling tumugon.<br>
+              May pagkakaiba rin ang pagbibigay ng paliwanag at ang pagbibigay ng sagot na gustong marinig ng nagtatanong.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi kailangang pagbigyan ang bawat kahilingan upang maging accountable. Ngunit kailangang igalang ang karapatan ng mamamayan at sundin ang naaangkop na proseso ng pagtugon.
+          </p>
+
+          <h2>
+            SINO BA ANG NAGLILINGKOD AT SINO ANG PINAGLILINGKURAN?
+          </h2>
+
+          <p>
+            Mula sa pinakamataas na opisyal ng bansa hanggang sa kawani ng barangay, hindi dapat mawala sa ating kamalayan kung kanino nagmumula ang kapangyarihan at para kanino ito dapat gamitin.
+          </p>
+
+          <p>
+            Hindi kailangang maging senador ang isang mamamayan upang magtanong sa senador.<br>
+            Hindi kailangang maging alkalde upang kuwestiyunin ang isang proyekto ng munisipyo.<br>
+            Hindi kailangang maging opisyal ng barangay upang humingi ng paliwanag tungkol sa paggamit ng pondo ng barangay.
+          </p>
+
+          <p>
+            At hindi kailangang maging eksperto sa pagbabasa ng mga dokumento ng pamahalaan ang ordinaryong mamamayan bago kilalanin ang kanyang lehitimong pangangailangang maunawaan ang mga usaping nakaaapekto sa kanya.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang posisyon sa pamahalaan ay hindi nagbibigay ng mas mataas na antas ng pagkamamamayan.
+            </p>
+          </blockquote>
+
+          <p>
+            Nagbibigay ito ng mas malaking responsibilidad at kaukulang pananagutan.
+          </p>
+
+          <p>
+            Hindi obligasyon ng public servant na makipagtalo sa bawat mamamayan. Ngunit hindi rin dapat maging dahilan ang pagiging ordinaryong sibilyan ng isang tao upang isantabi ang kanyang lehitimong katanungan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi kailangang magkaroon ng pampublikong posisyon ang mamamayan upang kilalanin ang kanyang karapatang magtanong.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang public servant ang may espesyal na tungkuling tumugon at managot dahil sa pampublikong posisyong kanyang hinahawakan.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa isang demokratikong lipunan, hindi lamang mahalaga na may impormasyong maaaring makita ang mamamayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalaga ring may pamahalaang handang magbigay-linaw sa mga lehitimong katanungan ng mga taong pinaglilingkuran nito.
+            </p>
+          </blockquote>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            SOURCES AND REFERENCES
+          </h2>
+
+          <ul class="sources-list">
+
+            <li>
+              <strong>Legal Basis and Jurisprudence:</strong><br>
+              1987 Philippine Constitution — Article II, Sections 1 and 28; Article III, Section 7; Article XI, Section 1.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 6713 — <em>Code of Conduct and Ethical Standards for Public Officials and Employees</em>, particularly Sections 3, 4, 5 and 11.<br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html
+              </a>
+            </li>
+
+            <li>
+              Implementing Rules and Regulations of RA 6713 — Rule VI, Duties of Public Officials and Employees.<br>
+              <a
+                href="https://ncda.gov.ph/rules-implementing-the-code-of-conduct-and-ethical-standards-for-public-officials-and-employees-republic-act-no-6713/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://ncda.gov.ph/rules-implementing-the-code-of-conduct-and-ethical-standards-for-public-officials-and-employees-republic-act-no-6713/
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 11032 — <em>Ease of Doing Business and Efficient Government Service Delivery Act of 2018.</em><br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra2018/ra_11032_2018.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra2018/ra_11032_2018.html
+              </a>
+            </li>
+
+            <li>
+              Supreme Court — <em>Legaspi v. Civil Service Commission</em>, G.R. No. L-72119, May 29, 1987.<br>
+              <a
+                href="https://lawphil.net/judjuris/juri1987/may1987/gr_l-72119_1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/judjuris/juri1987/may1987/gr_l-72119_1987.html
+              </a>
+            </li>
+
+            <li>
+              Supreme Court — <em>Valmonte v. Belmonte, Jr.</em>, G.R. No. 74930, February 13, 1989.<br>
+              <a
+                href="https://lawphil.net/judjuris/juri1989/feb1989/gr_74930_1989.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/judjuris/juri1989/feb1989/gr_74930_1989.html
+              </a>
+            </li>
+
+            <li>
+              <strong>Government Data and Public Records:</strong><br>
+              Civil Service Commission (August 12, 2024). <em>CCB, Partner Agencies Achieve 99.90% Resolution Rate in First Half of 2024.</em><br>
+              <a
+                href="https://csc.gov.ph/ccb-partner-agencies-achieve-99-90-resolution-rate-in-first-half-of-2024"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://csc.gov.ph/ccb-partner-agencies-achieve-99-90-resolution-rate-in-first-half-of-2024
+              </a>
+            </li>
+
+            <li>
+              <strong>Research and Academic Studies:</strong><br>
+              Fox, J. (2007). <em>The Uncertain Relationship between Transparency and Accountability.</em> Development in Practice, 17(4–5), 663–671.<br>
+              <a
+                href="https://doi.org/10.1080/09614520701469955"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/09614520701469955
+              </a>
+            </li>
+
+            <li>
+              Fox, J. A. (2015). <em>Social Accountability: What Does the Evidence Really Say?</em> World Development, 72, 346–361.<br>
+              <a
+                href="https://doi.org/10.1016/j.worlddev.2015.03.011"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.worlddev.2015.03.011
+              </a>
+            </li>
+
+            <li>
+              Gabriel, A. G., &amp; Castillo, L. C. (2020). <em>Transparency and Accountability Practices of Local Government Units in the Philippines: A Measurement from the Ground.</em> Public Organization Review, 20, 437–457. Findings cited from the publicly available research abstract.<br>
+              <a
+                href="https://doi.org/10.1007/s11115-019-00450-8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1007/s11115-019-00450-8
+              </a>
+            </li>
+
+            <li>
+              Bovens, M. (2007). <em>Analysing and Assessing Accountability: A Conceptual Framework.</em> European Law Journal, 13(4), 447–468.<br>
+              <a
+                href="https://doi.org/10.1111/j.1468-0386.2007.00378.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1468-0386.2007.00378.x
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+      </html>
