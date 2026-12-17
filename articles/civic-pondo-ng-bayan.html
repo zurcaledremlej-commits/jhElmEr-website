@@ -1,1 +1,2664 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="PONDO NG BAYAN—HINDI MO PERSONAL NA PRIBILEHIYO. Isang fact-based na Civic Explainer tungkol sa ayuda, public funds, entitlement, social protection, accountability, patronage politics, government assistance, legal rights, personal responsibility, at pagpapahalaga sa pondo ng bayan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-pondo-ng-bayan.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-pondo-ng-bayan.html"
+  >
+
+  <title>PONDO NG BAYAN—HINDI MO PERSONAL NA PRIBILEHIYO | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+     .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          PONDO NG BAYAN—HINDI MO PERSONAL NA PRIBILEHIYO
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-pondo-ng-bayan.png"
+            alt="Simbolikong visual ng mga mamamayang pasan ang bigat ng pampublikong tulong habang isang malaking kamay ang kumokontrol sa ayuda at timbangan ng pondo, bilang representasyon ng public funds, entitlement, social protection, accountability, personal responsibility at patas na paggamit ng pondo ng bayan."
+          >
+
+        </div>
+
+            </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <h2>
+            KAILAN NAGIGING KAPAL NG MUKHA ANG PAGHINGI NG TULONG?
+          </h2>
+
+          <p>
+            Walang masama sa paghingi ng tulong kapag nangangailangan. Hindi rin dapat ikahiya ng sinuman ang pagtanggap ng benepisyong lehitimong nakalaan para sa kanya.
+          </p>
+
+          <p>
+            Ngunit ibang usapan na kapag ang pangangailangan ay ginagawang katwiran upang humingi ng espesyal na pagtrato, ang karapatan ay ginagawang dahilan upang mambastos, at ang hindi pagbigyan sa kagustuhan ay ginagawang dahilan upang sayangin maging ang tulong na natanggap na.
+          </p>
+
+          <blockquote>
+            <p>
+              Kailan nagiging labis na entitlement ang pagtatanggol sa sariling karapatan? At kailan nagiging pagkunsinti sa maling pag-uugali ang ating malasakit sa mga nangangailangan?
+            </p>
+          </blockquote>
+
+          <p>
+            Mahalagang maunawaan ang pagkakaibang ito, lalo na kung ang pinag-uusapan ay tulong na pinondohan ng bayan.
+          </p>
+
+          <p>
+            Hindi personal na regalo ng isang politiko ang ayuda, relief goods, Christmas package, scholarship o anumang benepisyong pinondohan ng pamahalaan.
+          </p>
+
+          <blockquote>
+            <p>
+              Pondo ito ng bayan.
+            </p>
+          </blockquote>
+
+          <p>
+            Ngunit kung nauunawaan nating hindi ito personal na pera ng politiko, dapat din nating maunawaan na hindi ito pondong maaari nating angkinin, abusuhin o sayangin ayon lamang sa ating kagustuhan.
+          </p>
+
+          <p>
+            May karapatan ang mamamayan na makatanggap ng serbisyong nararapat sa kanya.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit ang pagkakaroon ng karapatan ay hindi nangangahulugan ng pagkawala ng personal na pananagutan.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi kailangang magpakumbaba sa harap ng politiko upang maging karapat-dapat sa tulong. Ngunit hindi rin kailangang mawala ang respeto, pagpapahalaga at pakikipagkapwa dahil lamang sa pagkilalang tungkulin ng pamahalaan ang maglingkod.
+          </p>
+
+          <p>
+            Dito nagiging mahalaga ang pagkakaiba ng lehitimong karapatan at labis na entitlement.
+          </p>
+
+          <h2>
+            HINDI LAMANG ITO TUNGKOL SA ISANG CHRISTMAS PACKAGE
+          </h2>
+
+          <p>
+            Noong Disyembre 2026, iniulat ng Bicol News Star ang insidenteng kinasangkutan ng isang residente ng Naga City na nagtapon umano ng Christmas package mula sa lokal na pamahalaan matapos humiling ng karagdagang package.
+          </p>
+
+          <p>
+            Ayon sa ulat, dalawang package na ang naibigay batay sa bilang ng mga pamilyang nakatala sa kanilang tahanan. Humingi pa umano ang residente ng karagdagang package para sa isa pang anak.
+          </p>
+
+          <p>
+            Iniulat ding ilang ulit itong humingi ng tawad at inaming nadala siya ng emosyon.
+          </p>
+
+          <p>
+            Sinabi naman ni Mayor Leni Robredo, ayon sa naturang ulat, na hindi basta palalampasin ang insidente. Gayunman, wala pang tinukoy na pinal na sanction sa ulat.
+          </p>
+
+          <p>
+            Batay sa opisyal na publikasyon ng Naga City Government noong Disyembre 14, 2026:
+          </p>
+
+          <ul>
+            <li>
+              Hindi bababa sa 62,000 household ang target na makatanggap.
+            </li>
+
+            <li>
+              Saklaw ng programa ang 27 barangay.
+            </li>
+
+            <li>
+              Nagkakahalaga ng ₱674.41 ang mga pagkain sa bawat package, hindi pa kasama ang gastos sa paghakot at paghahatid.
+            </li>
+
+            <li>
+              Naglaan ng karagdagang ₱11,340,621.28 sa pamamagitan ng Ordinance No. 2026-103 upang madagdagan ang badyet ng programa.
+            </li>
+          </ul>
+
+          <p>
+            Sa halagang ₱674.41 bawat package para sa 62,000 household, katumbas ito ng tinatayang ₱41.81 milyon sa halaga ng mga pagkain pa lamang.
+          </p>
+
+          <p>
+            Hindi ito ang opisyal na kabuuang aktuwal na nagastos, kundi pagtataya batay sa inilathalang target at halaga ng bawat package.
+          </p>
+
+          <p>
+            Mahalaga ring linawin na ang programa ay para sa lahat ng household sa lungsod, hindi lamang sa mahihirap o mga rehistradong botante.
+          </p>
+
+          <p>
+            Sa likod ng bawat package ay may pondong inilaan, mga taong naghanda, mga kawani na naghatid at mga patakarang kailangang sundin upang maging maayos ang pamamahagi.
+          </p>
+
+          <p>
+            Bagaman ang partikular na detalye ng insidente ay nakabatay sa naturang ulat at wala pang sapat na impormasyon upang makapagbigay ng pinal na legal na konklusyon, nagbubukas ito ng mas malawak na usaping hindi limitado sa Naga.
+          </p>
+
+          <blockquote>
+            <p>
+              Ito ay tungkol sa paraan ng pagtingin natin sa pampublikong tulong, sa mga taong naghahatid nito at sa kapwa mamamayang may karapatan ding makinabang sa pondo ng bayan.
+            </p>
+          </blockquote>
+
+          <h2>
+            PONDO NG BAYAN, HINDI PERSONAL NA PAG-AARI NINUMAN
+          </h2>
+
+          <p>
+            Malinaw sa Section 4(2) ng Presidential Decree No. 1445, o Government Auditing Code of the Philippines, na ang pondo at ari-arian ng pamahalaan ay dapat gamitin lamang para sa pampublikong layunin.
+          </p>
+
+          <p>
+            Ganito rin ang prinsipyo sa Section 305(b) ng Republic Act No. 7160, o Local Government Code of 1991.
+          </p>
+
+          <p>
+            Pangunahing itinatakda ng mga probisyong ito ang responsibilidad ng pamahalaan sa pangangasiwa at paggamit ng pampublikong pondo. Hindi sila awtomatikong batayan upang parusahan ang ordinaryong benepisyaryong hindi nagpahalaga sa natanggap na tulong.
+          </p>
+
+          <p>
+            Gayunman, malinaw ang prinsipyong nakapaloob dito.
+          </p>
+
+          <p>
+            Hindi personal na pera ng mayor, gobernador, kongresista o sinumang opisyal ang pondong ginagamit sa mga programa ng pamahalaan.
+          </p>
+
+          <p>
+            Hindi ito dapat gamitin upang bumili ng katapatan, maningil ng suporta o magpalaki ng personal na utang na loob.
+          </p>
+
+          <p>
+            Ngunit hindi rin nangangahulugan na dahil pondo ito ng bayan, maaari nang humingi ang bawat isa ng anumang halaga o dami na kanyang nais.
+          </p>
+
+          <p>
+            May aprubadong badyet. May layunin ang bawat programa. May pamantayan sa pamamahagi. May iba pang mamamayang kailangang paglaanan.
+          </p>
+
+          <p>
+            Ang pondo ay pampubliko dahil nakalaan ito para sa kapakanan ng mamamayan ayon sa batas at layunin ng programa.
+          </p>
+
+          <p>
+            Hindi dahil maaari itong personal na angkinin ng sinumang gustong makinabang.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagiging bahagi ng bayan ay hindi nagbibigay sa sinuman ng walang limitasyong karapatan sa pondo ng buong bayan.
+            </p>
+          </blockquote>
+
+          <h2>
+            WALANG LIBRE SA PAMPUBLIKONG PONDO
+          </h2>
+
+          <p>
+            Maaaring walang direktang binabayaran ang benepisyaryo sa pagtanggap ng ayuda.
+          </p>
+
+          <p>
+            Ngunit hindi ibig sabihin na walang gumastos para rito.
+          </p>
+
+          <p>
+            Ang mga programa ng pamahalaan ay pinopondohan mula sa buwis, iba pang pampublikong kita at, sa ilang pagkakataon, mula rin sa pangungutang ng gobyerno.
+          </p>
+
+          <p>
+            May manggagawang kinakaltasan ng income tax. May negosyanteng nagbabayad ng buwis. May ordinaryong mamimiling nakikibahagi sa pagbubuwis sa pamamagitan ng VAT sa mga produktong at serbisyong saklaw nito.
+          </p>
+
+          <p>
+            Maging ang maraming mamamayang nasa laylayan ay nag-aambag sa pampublikong pondo sa pamamagitan ng kanilang pagkonsumo.
+          </p>
+
+          <p>
+            Kaya maling isipin na ang mahihirap ay puro tumatanggap lamang at walang anumang naiaambag sa bayan.
+          </p>
+
+          <p>
+            Ngunit mali rin ang pagtrato sa pampublikong tulong na para bang wala itong halaga dahil hindi direktang kinuha sa sariling bulsa.
+          </p>
+
+          <p>
+            Sa economics, may konseptong tinatawag na opportunity cost — ang halaga ng pinakamainam na alternatibong paggamit ng yaman na hindi na napili.
+          </p>
+
+          <p>
+            Sa pagpapasya kung saan ilalaan ang limitadong badyet, may ibang pangangailangang maaaring hindi na mapondohan.
+          </p>
+
+          <p>
+            Hindi nangangahulugang maaaring basta ilipat ang anumang aprubadong badyet sa ibang paggagamitan. Ang punto ay may tunay na halaga at kapalit ang bawat desisyon sa paggamit ng pampublikong yaman.
+          </p>
+
+          <p>
+            Kapag nagastos na ang pondo at naipamahagi na ang tulong, ang sadyang pagsasayang nito ay hindi awtomatikong nangangahulugan ng panibagong gastos sa pamahalaan.
+          </p>
+
+          <p>
+            Ang nawawala ay ang inaasahang pakinabang na dahilan kung bakit inilaan at ginastos ang pondong iyon.
+          </p>
+
+          <p>
+            Hindi naibabalik sa kaban ng bayan ang nagastos dahil lamang sa itinapon o sinira ang natanggap.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi maliit ang halaga ng isang bagay dahil libre itong natanggap. Maaaring malaking tulong na sana sa iba ang bagay na hindi pinahalagahan ng isa.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAGKAIBA ANG KARAPATAN, PANGANGAILANGAN AT LABIS NA ENTITLEMENT
+          </h2>
+
+          <p>
+            Hindi lahat ng benepisyo mula sa pamahalaan ay magkakapareho.
+          </p>
+
+          <p>
+            May mga serbisyong ipinagkakaloob bilang karapatan. May mga programang nakabatay sa pangangailangan at partikular na eligibility requirements. Mayroon ding mga benepisyong nakadepende sa aprubadong badyet at saklaw ng programa.
+          </p>
+
+          <p>
+            Kung kwalipikado ang isang mamamayan, nararapat niyang matanggap ang benepisyong itinakda, alinsunod sa umiiral na batas at patakaran.<br>
+            Kung hindi sapat ang tulong, maaari siyang humiling ng karagdagang assistance.<br>
+            Kung mali ang pagkakatala sa kanyang pamilya, maaari siyang humiling ng correction.<br>
+            Kung hindi patas ang pamamahagi, may karapatan siyang magreklamo.
+          </p>
+
+          <p>
+            Walang mali sa mga ito.
+          </p>
+
+          <p>
+            Ang problema ay nagsisimula kapag itinuturing na obligasyon ng ibang tao na pagbigyan ang sariling kagustuhan kahit wala nang sapat na batayan, nilalabag na ang patas na proseso o nasasagasaan na ang kapakanan ng iba.
+          </p>
+
+          <p>
+            Sa psychology, tinatawag na psychological entitlement ang labis at pangkalahatang paniniwala na nararapat makatanggap ang isang tao ng higit o espesyal na pagtrato kumpara sa iba.
+          </p>
+
+          <p>
+            Hindi ito katumbas ng legal entitlement — ang benepisyong tunay na ipinagkakaloob ng batas o patakaran.
+          </p>
+
+          <p>
+            Hindi rin ito nasusukat sa dami o dalas ng ayuda na natatanggap ng isang tao.
+          </p>
+
+          <p>
+            Maaaring paulit-ulit na mangailangan ng tulong ang isang pamilya dahil sa patuloy na pagkakasakit, kawalan ng trabaho, kapansanan o kakulangan ng oportunidad.
+          </p>
+
+          <p>
+            Hindi iyon awtomatikong labis na entitlement.
+          </p>
+
+          <p>
+            Ang dapat suriin ay kung may makatwirang batayan ang hinihingi at kung paano iginagalang ng isang tao ang kapakanan at karapatan ng iba habang ipinaglalaban ang sarili niyang pangangailangan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lahat ng gusto nating matanggap ay awtomatikong karapatan nating matanggap.
+            </p>
+          </blockquote>
+
+                            <h2>
+            ANO ANG NANGYAYARI KAPAG SOBRA ANG PAKIRAMDAM NA MAY KARAPATAN TAYO?
+          </h2>
+
+          <p>
+            Sa siyam na pag-aaral nina W. Keith Campbell at mga kasama na inilathala sa <em>Journal of Personality Assessment</em> noong 2004, nakita ang kaugnayan ng psychological entitlement sa ilang problematikong pag-uugali.
+          </p>
+
+          <p>
+            Kabilang dito ang pagiging mas makasarili sa personal na relasyon, pakikipagkompetensiya sa paggamit ng pinagsasaluhang resources at agresibong pagtugon kapag nakararamdam ng banta sa sariling pagpapahalaga.
+          </p>
+
+          <p>
+            Mahalaga ang mga natuklasang ito dahil ipinakikita nilang ang labis na entitlement ay hindi lamang usapin ng personal na saloobin.
+          </p>
+
+          <p>
+            Maaari itong magkaroon ng epekto sa pakikitungo sa kapwa.
+          </p>
+
+          <p>
+            Sa konteksto ng pampublikong tulong, maaaring makita ang problematikong pag-uugaling kaugnay nito kapag:
+          </p>
+
+          <ul>
+            <li>
+              Ang sariling pangangailangan lamang ang isinasaalang-alang, kahit marami pang ibang nangangailangan.
+            </li>
+
+            <li>
+              Ang hindi pagpayag sa karagdagang hinihingi ay agad itinuturing na pang-aapi, kahit patas naman ang patakarang ipinatutupad.
+            </li>
+
+            <li>
+              Ang mga kawani ay binabastos o tinatakot upang mapilitang magbigay ng espesyal na pagtrato.
+            </li>
+
+            <li>
+              Ang tulong na natanggap ay sadyang sinasayang bilang pagpapakita ng galit dahil hindi napagbigyan ang iba pang kagustuhan.
+            </li>
+          </ul>
+
+          <p>
+            Hindi direktang pag-aaral tungkol sa mga Pilipinong benepisyaryo ang research nina Campbell.
+          </p>
+
+          <p>
+            Hindi rin sapat ang isang insidente upang matukoy ang personalidad, motibo o antas ng psychological entitlement ng isang tao.
+          </p>
+
+          <p>
+            Ngunit nagbibigay ang research ng mahalagang paliwanag kung bakit maaaring maging mapanira sa pakikipagkapwa ang labis na pagpapahalaga sa sariling kagustuhan.
+          </p>
+
+          <blockquote>
+            <p>
+              Kapag ang sukatan ng pagiging patas ay nakadepende na lamang sa kung napagbigyan tayo, nawawala sa konsiderasyon ang karapatan ng ibang tao.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi kawalan ng malasakit ang hindi pagpayag sa isang kahilingang walang sapat na batayan.
+          </p>
+
+          <h2>
+            UTANG NA LOOB, PAGPAPAHALAGA AT PAKIKIPAGKAPWA SA KULTURANG PILIPINO
+          </h2>
+
+          <p>
+            Sa kulturang Pilipino, malalim ang kahulugan ng utang na loob.
+          </p>
+
+          <p>
+            Hindi lamang ito tungkol sa pagbabayad sa isang taong gumawa ng kabutihan para sa atin.
+          </p>
+
+          <p>
+            Sa qualitative study nina Rungduin at mga kasama noong 2016, natukoy ang tatlong konseptong kaugnay ng pag-unawa ng kanilang mga Filipino respondent sa utang na loob:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Pagkilala</strong> — pagkilala sa kabutihang ginawa ng ibang tao.
+            </li>
+
+            <li>
+              <strong>Pagtutumbas</strong> — pagtugon o pagsusukli sa kabutihang natanggap.
+            </li>
+
+            <li>
+              <strong>Panlipunang gampanin</strong> — pagkilala sa responsibilidad na mayroon tayo sa ating kapwa at komunidad.
+            </li>
+          </ul>
+
+          <p>
+            Sa pag-aaral naman nina Rogelia Pe-Pua at Elizabeth Protacio-Marcelino noong 2000 tungkol sa Sikolohiyang Pilipino, mahalagang konsepto ang kapwa o shared identity.
+          </p>
+
+          <p>
+            Hindi lamang nakikita ang ibang tao bilang hiwalay sa ating sarili. Kinikilala rin ang pagkakaugnay natin sa kanila.
+          </p>
+
+          <p>
+            Kung ilalapat ang mga konseptong ito sa pampublikong serbisyo, mahalagang maunawaan na hindi kailangang maging personal na pagkakautang sa opisyal ang ating pagpapahalaga.
+          </p>
+
+          <p>
+            Maaaring kilalanin ang pagsisikap ng mga kawani nang hindi nagiging tagasunod ng mayor.<br>
+            Maaaring magpasalamat sa mga taong naghanda at naghatid ng tulong nang hindi ipinagpapalit ang sariling prinsipyo, boto o kalayaang pumuna.<br>
+            Maaaring pahalagahan ang natanggap sa pamamagitan ng responsableng paggamit nito at paggalang sa karapatan ng iba.
+          </p>
+
+          <p>
+            Gayunman, hindi dapat gawing kondisyon ang pagpapakita ng pasasalamat, papuri o personal na katapatan upang makatanggap ng benepisyong nararapat sa isang mamamayan.
+          </p>
+
+          <p>
+            Ang hindi pagsasabi ng salamat ay hindi awtomatikong kawalan ng respeto o pang-aabuso.
+          </p>
+
+          <p>
+            Ang tunay na usapin ay kung paano natin pinahahalagahan ang natanggap, iginagalang ang kapwa at iniiwasang abusuhin ang sistemang pinakikinabangan din ng iba.
+          </p>
+
+          <p>
+            Hindi maaaring gamitin ang konsepto ng utang na loob upang kontrolin ang mamamayan.<br>
+            Hindi rin dapat gamitin ang kawalan ng personal na utang na loob sa politiko bilang dahilan upang balewalain ang pagsisikap at kapakanan ng ibang tao.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang tunay na pakikipagkapwa ay hindi lamang pagkilala sa sarili nating pangangailangan. Pagkilala rin ito sa pangangailangan, dignidad at karapatan ng iba.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Hindi kailangang magkaroon ng utang na loob sa politiko upang magkaroon ng pagpapahalaga sa pondo ng bayan.
+            </p>
+          </blockquote>
+
+          <h2>
+            PAANO NAHUHUBOG NG SISTEMA ANG INAASAHAN NG MAMAMAYAN?
+          </h2>
+
+          <p>
+            Hindi sapat na tingnan ang labis na entitlement bilang problema lamang ng personal na ugali.
+          </p>
+
+          <p>
+            Mahalaga ring suriin kung anong uri ng pag-uugali ang ginagantimpalaan ng mismong sistema.
+          </p>
+
+          <p>
+            Sa Pilipinas, matagal nang pinag-aaralan ang patronage politics at clientelism — mga ugnayang kung saan ang personal na pabor at koneksiyon sa makapangyarihang tao ay maaaring makaapekto sa pagkakaroon ng access sa resources at serbisyo, kung minsan ay kapalit ng political support.
+          </p>
+
+          <p>
+            Sa research nina Pauline Eadie at Chester Yacub, na inilathala online noong 2023 at kasama sa 2024 volume ng <em>Third World Quarterly</em>, sinuri ang pamamahagi ng ayuda sa Pilipinas noong pandemya sa konteksto ng patron-client relationships.
+          </p>
+
+          <p>
+            Tinalakay nila kung paano nagkaroon ng pagkakataon para sa patronage at personal na impluwensiya dahil sa mga kahinaan sa pangangasiwa at pagkilala sa mga benepisyaryo.
+          </p>
+
+          <p>
+            Mahalaga ito dahil maaaring mahubog ng paraan ng pamamahagi ang inaasahang paraan ng pagkuha ng serbisyo.
+          </p>
+
+          <p>
+            Kung kailangang lumapit sa partikular na politiko bago makatanggap ng tulong, maaaring masanay ang mamamayan na ituring itong personal na pabor sa halip na serbisyong nakabatay sa patas na pamantayan.<br>
+            Kung ang may koneksiyon ang laging nauuna, maaaring matutong humanap ng padrino ang iba sa halip na dumaan sa regular na proseso.<br>
+            Kung ang pinakamapilit ang palaging pinagbibigyan, maaaring matutuhan ng ilan na mas epektibo ang pamimilit kaysa maayos na pagsunod sa patakaran.
+          </p>
+
+          <p>
+            Hindi direktang pinatutunayan ng naturang research na ang patronage politics ang sanhi ng bawat kaso ng labis na entitlement.
+          </p>
+
+          <p>
+            Ngunit ipinakikita nito kung bakit kailangang suriin ang ugnayan ng institutional practices at social behavior.
+          </p>
+
+          <p>
+            Hindi sapat na pagsabihan ang mamamayan na sumunod sa patakaran kung ang mismong sistema ay nagbibigay ng kalamangan sa mga lumalabag o lumalampas dito.<br>
+            Hindi rin sapat na sisihin ang sistema upang alisin ang pananagutan ng indibidwal na sadyang nagsasamantala sa mga kahinaan nito.
+          </p>
+
+          <blockquote>
+            <p>
+              Kapag ginagawang personal na pabor ang pampublikong serbisyo, lumalabo ang pagkakaiba ng karapatan, pribilehiyo at palakasan.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG MALING PAG-UUGALI AY NAGIGING NORMAL
+          </h2>
+
+          <p>
+            May dalawang mahalagang uri ng social norms na pinag-aaralan sa behavioral psychology.
+          </p>
+
+          <p>
+            Ang descriptive norms ay tumutukoy sa nakikita nating karaniwang ginagawa ng ibang tao.<br>
+            Ang injunctive norms naman ay tumutukoy sa mga kilos na itinuturing na katanggap-tanggap o hindi katanggap-tanggap ng lipunan.
+          </p>
+
+          <p>
+            Sa mga field experiment nina Robert Cialdini, Raymond Reno at Carl Kallgren noong 1990 tungkol sa pagtatapon ng basura sa pampublikong lugar, ipinakita kung paano maaaring makaapekto sa kilos ng tao ang mga pamantayang nakikita o nararamdaman niya sa kanyang kapaligiran.
+          </p>
+
+          <p>
+            Sa isang replication study noong 2021, muling nakita ang epekto ng kalinisan ng kapaligiran sa posibilidad ng pagtatapon ng basura, bagaman hindi nakumpirma ang lahat ng orihinal na findings.
+          </p>
+
+          <p>
+            Hindi tungkol sa ayuda ang mga eksperimentong ito.
+          </p>
+
+          <p>
+            Ngunit mahalaga ang behavioral principle na ipinakikita nila: maaaring maimpluwensiyahan ang ating pag-uugali ng nakikita nating ginagawa at tinatanggap ng ibang tao.
+          </p>
+
+          <p>
+            Ganito rin ang isang mahalagang usapin sa pamamahagi ng pampublikong tulong.
+          </p>
+
+          <p>
+            Kapag nakikitang napagbibigyan ang pamimilit, maaaring gayahin ito ng iba.<br>
+            Kapag ang pandaraya ay tinatawag na diskarte, maaaring magmukhang katanggap-tanggap ang paglabag.<br>
+            Kapag ang paniningil ng espesyal na pabor ay itinuturing na normal, maaaring magmukhang dehado ang taong maayos na sumusunod sa proseso.<br>
+            Kapag ipinagtatanggol ang maling kilos dahil lamang sa kalagayan sa buhay ng gumawa nito, maaaring lumabo ang mismong pamantayan ng tama at mali.
+          </p>
+
+          <p>
+            Hindi lahat ng maling kilos ay ginagaya. Hindi rin pare-pareho ang reaksiyon ng bawat tao.
+          </p>
+
+          <p>
+            Ngunit may mahalagang papel ang lipunan sa pagpapanatili ng mga pamantayang nais nitong sundin ng mga mamamayan.
+          </p>
+
+          <p>
+            Hindi sapat na huwag tayong gumawa ng mali.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalaga ring huwag nating gawing katanggap-tanggap ang mali sa pamamagitan ng pagkunsinti, paggantimpala o pagbibigay-katwiran dito.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO ANG NANGYAYARI SA MGA TAONG MATAPAT NA SUMUSUNOD SA PATAKARAN?
+          </h2>
+
+          <p>
+            Sa isang public goods experiment nina Urs Fischbacher, Simon Gächter at Ernst Fehr noong 2001, kalahati ng mga kalahok ang nagpakita ng conditional cooperation.
+          </p>
+
+          <p>
+            Ibig sabihin, mas handa silang mag-ambag sa pinagsasaluhang yaman kapag inaasahan nilang mas malaki rin ang magiging ambag ng ibang kalahok.
+          </p>
+
+          <p>
+            Ipinakikita nito na ang pakikipagtulungan ay maaari ring maimpluwensiyahan ng pananaw natin sa pag-uugali ng ating kapwa.
+          </p>
+
+          <p>
+            Hindi direktang sinusukat ng experiment ang epekto ng pang-aabuso sa ayuda sa Pilipinas.
+          </p>
+
+          <p>
+            Ngunit nagbibigay ito ng mahalagang paliwanag kung bakit may saysay ang pagpapanatili ng patas na mga patakaran upang mapangalagaan ang tiwala at pakikipagtulungan sa isang sistema.
+          </p>
+
+          <p>
+            Isipin ang dalawang pamilyang parehong nangangailangan ng tulong.
+          </p>
+
+          <p>
+            Ang una ay tapat sa impormasyong ibinigay, sumunod sa itinakdang proseso at tinanggap ang benepisyong nararapat sa kanya.<br>
+            Ang ikalawa ay sadyang nagbigay ng maling impormasyon o namilit upang makakuha ng karagdagang benepisyo na hindi naman niya dapat matanggap.
+          </p>
+
+          <p>
+            Kung ang ikalawa ang mas napapaboran, anong mensahe ang naibibigay sa unang pamilya?
+          </p>
+
+          <blockquote>
+            <p>
+              Na hindi mahalaga ang pagiging tapat?<br>
+              Na mas mabuting lumabag kaysa sumunod?<br>
+              Na kailangang matutong mandaya upang hindi mapag-iwanan?
+            </p>
+          </blockquote>
+
+          <p>
+            Ito ang mas malawak na problemang maaaring idulot ng pagkunsinti sa pang-aabuso.
+          </p>
+
+          <p>
+            Hindi lamang halaga ng sobrang benepisyong nakuha ang nakataya.<br>
+            Nakataya rin ang tiwala ng mga taong naniniwalang may saysay ang pagiging tapat at pagsunod sa patas na proseso.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagkunsinti sa pang-aabuso ng isang nangangailangan ay maaari ring maging kawalan ng malasakit sa ibang nangangailangan na maayos na sumusunod sa patakaran.
+            </p>
+          </blockquote>
+
+                            <h2>
+            HINDI HAKA-HAKA LAMANG ANG PANG-AABUSO SA PAMPUBLIKONG TULONG
+          </h2>
+
+          <p>
+            May aktuwal na dokumentasyon ang mga ahensiya ng pamahalaan tungkol sa iba't ibang paglabag at suliranin sa pamamahagi at paggamit ng ayuda.
+          </p>
+
+          <h3>
+            DOBLENG PAGKUHA NG AYUDA
+          </h3>
+
+          <p>
+            Noong Mayo 2020, iniulat ng DSWD Field Office XII na humigit-kumulang 109 benepisyaryo ng 4Ps sa ilang bahagi ng North Cotabato at Sultan Kudarat ang nakakuha rin umano ng ayudang nakalaan para sa non-4Ps beneficiaries, kahit nakatanggap na sila ng emergency subsidy.
+          </p>
+
+          <p>
+            Noong Hunyo 10, 2020, iniulat din ng naturang tanggapan na hindi bababa sa 20 residente sa Central Mindanao ang pormal na sinampahan ng kasong estafa through misrepresentation kaugnay ng umano'y pagkuha ng multiple emergency subsidies.
+          </p>
+
+          <p>
+            Ang validation at pagsasampa ng kaso ay hindi katumbas ng pinal na hatol na nagkasala ang bawat isa. Hindi rin sapat ang naturang ulat upang matukoy ang naging pinal na resulta ng mga kaso.
+          </p>
+
+          <p>
+            Gayunman, ipinakikita nito na may mga insidenteng umabot sa pormal na legal na proseso.
+          </p>
+
+          <p>
+            Sa mas malawak na cross-matching ng mga database ng pamahalaan, iniulat din ng DSWD na hanggang Agosto 1, 2020, may 842,014 pamilyang natukoy na nakatanggap ng duplicate assistance mula sa iba't ibang programang sinuri.
+          </p>
+
+          <p>
+            Hindi lahat ng duplicate assistance ay resulta ng sinadyang pandaraya. Maaaring may pagkukulang sa koordinasyon ng mga ahensiya, maling datos o hindi malinaw na guidelines.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong ipinagbabawal ang pagtanggap ng tulong mula sa higit sa isang programa.
+          </p>
+
+          <p>
+            May mga programang sadyang magkatuwang o nagpapahintulot ng complementary at top-up assistance.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang dapat suriin ay kung ipinagbabawal ng partikular na patakaran ang naturang dobleng pagtanggap at kung may sadyang pagtatago o pagsisinungaling upang makakuha nito.
+            </p>
+          </blockquote>
+
+          <h3>
+            PAGSASANGLA NG CASH CARD AT MALING PAGGAMIT NG CASH GRANTS
+          </h3>
+
+          <p>
+            Noong Hunyo 2022, iniulat ng Philippine Information Agency na 16 na benepisyaryo ng 4Ps sa Davao Region ang naalis sa programa dahil sa pagsasangla ng kanilang cash cards.
+          </p>
+
+          <p>
+            Sa ganitong sitwasyon, nanganganib na hindi mapakinabangan ng pamilya ang tulong para sa kalusugan, nutrisyon at edukasyon na siyang pangunahing layunin ng programa.
+          </p>
+
+          <p>
+            Mahalaga ring kilalanin na maaaring may kagipitan, emergency o mapagsamantalang pagpapautang sa likod ng pagsasangla.
+          </p>
+
+          <p>
+            Hindi pare-pareho ang motibo ng bawat benepisyaryo.
+          </p>
+
+          <p>
+            Noong Agosto 18, 2025, nagbabala rin ang DSWD laban sa paggamit ng financial assistance para sa pagsusugal sa halip na sa itinakdang layunin nito.
+          </p>
+
+          <h3>
+            MAS MALAWAK NA OPISYAL NA DATOS
+          </h3>
+
+          <p>
+            Sa First Quarter 2025 Program Implementation Report ng 4Ps, iniulat ng DSWD na hanggang Marso 31, 2025, may kabuuang 2,253,975 household na nakalabas o naalis na sa programa sa iba't ibang dahilan.
+          </p>
+
+          <p>
+            Sa bilang na ito:
+          </p>
+
+          <ul>
+            <li>
+              59,513 household ang nakatala sa kategoryang misbehavior, kabilang ang pagsasangla, pagsusugal at iba pang kaugnay na paglabag.
+            </li>
+
+            <li>
+              Katumbas ito ng 2.64% ng kabuuang household na nakalabas o naalis sa programa.
+            </li>
+          </ul>
+
+          <p>
+            Hindi ito 2.64% ng lahat ng 4Ps beneficiaries. Hindi rin ito bilang ng mga bagong kaso sa unang tatlong buwan lamang ng 2025.
+          </p>
+
+          <p>
+            Ang administrative records na ito ay dokumentasyon ng mga naitalang dahilan ng pagkaalis sa programa, hindi psychological assessment ng personalidad o motibo ng mga benepisyaryo.
+          </p>
+
+          <p>
+            Magkaiba ang ebidensiyang may naitalang paglabag at ang ebidensiya kung bakit ito ginawa.
+          </p>
+
+          <p>
+            Gayunman, malinaw na may dokumentadong problema sa maling paggamit ng pampublikong tulong na kailangang tugunan at hindi limitado sa isang viral na insidente.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang datos ay sapat upang kilalaning may tunay na problemang dapat solusyunan, ngunit hindi sapat upang sabihing karamihan sa mga benepisyaryo ay abusado o na ang lahat ng naitalang paglabag ay bunga ng labis na entitlement.
+            </p>
+          </blockquote>
+
+          <h2>
+            SINO ANG NAAAPEKTUHAN KAPAG INAABUSO ANG SISTEMA?
+          </h2>
+
+          <p>
+            Sa parehong ulat ng DSWD, may 3,905,641 active household beneficiaries ang 4Ps hanggang Marso 31, 2025.
+          </p>
+
+          <p>
+            Samantala, may 1,607,396 household na kabilang sa registration pool para sa posibleng pagsali sa programa.
+          </p>
+
+          <p>
+            Sa bilang na ito:
+          </p>
+
+          <ul>
+            <li>
+              433,803 household ang aprubado na para sa registration.
+            </li>
+
+            <li>
+              46,964 household ang nakatala na at naghihintay ng approval.
+            </li>
+
+            <li>
+              1,126,629 household ang kailangan pang sumailalim sa validation at pagkumpirma ng eligibility.
+            </li>
+          </ul>
+
+          <p>
+            Hindi pa ganap na validated ang lahat ng nasa naturang registration pool.<br>
+            Hindi rin nangangahulugan na ang pang-aabuso ng mga benepisyaryo ang dahilan kung bakit naghihintay ang mga pamilyang ito.
+          </p>
+
+          <p>
+            May iba pang salik tulad ng limitasyon sa coverage, badyet, registration at administrative processes.
+          </p>
+
+          <p>
+            Gayunman, ipinakikita ng mga bilang na marami pang household ang nangangailangan ng pagsusuri o naghihintay na makapasok sa programa.
+          </p>
+
+          <p>
+            Kaya mahalaga ang pagprotekta sa bawat resource na nakalaan para rito.
+          </p>
+
+          <p>
+            Kapag may sadyang nakakuha ng benepisyong hindi naman nararapat sa kanya, may pondong maaaring nailihis mula sa lehitimong layunin nito.<br>
+            Kapag may maling impormasyong kailangang beripikahin, may oras at resources ng mga kawani na kailangang gamitin upang itama ito.<br>
+            Kapag sinadyang sayangin ang lehitimong natanggap, maaaring hindi makamit ang inaasahang pakinabang ng tulong.
+          </p>
+
+          <p>
+            Hindi sa bawat pagkakataon ay may partikular na pamilyang direktang naagawan ng ayuda. Ngunit maaaring maapektuhan ang patas na allocation, kahusayan at layunin ng programa.
+          </p>
+
+          <p>
+            At kapag ang ilang maling gawain ay ginawang dahilan upang hamakin ang lahat ng benepisyaryo, maging ang mga tapat na sumusunod sa patakaran ay nadadamay.
+          </p>
+
+          <p>
+            Hindi lamang gobyerno ang posibleng mapinsala ng pang-aabuso.
+          </p>
+
+          <p>
+            May mga batang nangangailangan ng suporta sa pag-aaral, mga pamilyang naghihintay ng tulong at mga mamamayang tapat na sumusunod sa patakaran.
+          </p>
+
+          <blockquote>
+            <p>
+              Sila rin ang dapat nating ipagtanggol.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAY MGA NANGANGAILANGAN NA PINIPILI PA RING MAGING TAPAT
+          </h2>
+
+          <p>
+            Hindi gaanong napag-uusapan ang mga benepisyaryong maayos na sumusunod sa patakaran dahil hindi naman kontrobersiyal ang kanilang ginagawa.
+          </p>
+
+          <p>
+            Ngunit may dokumentasyon din tungkol sa kanila.
+          </p>
+
+          <p>
+            Noong Hulyo 14, 2020, iniulat ng DSWD Cordillera Administrative Region ang mga kaso ng ilang benepisyaryo sa Baguio City na kusang nagsauli ng dobleng emergency cash assistance.
+          </p>
+
+          <p>
+            Tatlo sa kanila ang nagsauli ng tig-₱5,000 na natanggap mula sa programa ng Department of Labor and Employment.
+          </p>
+
+          <p>
+            Isa naman ang nagsauli ng ₱4,150 na emergency subsidy mula sa 4Ps-SAP dahil nakatanggap na ng ibang assistance ang kanyang household.
+          </p>
+
+          <p>
+            Kabilang sa kanila ang mga nawalan o nabawasan ng pinagkakakitaan noong pandemya.
+          </p>
+
+          <p>
+            Kailangan din nila ang pera para sa kanilang mga pamilya.<br>
+            Gayunman, pinili nilang kilalanin ang umiiral na patakaran.
+          </p>
+
+          <p>
+            Hindi rin ito limitado sa ilang indibidwal.
+          </p>
+
+          <p>
+            Sa ulat ng DSWD noong Hunyo 8, 2020, nakapagtala ang ahensiya ng humigit-kumulang 3,723 benepisyaryong nagsauli ng mahigit ₱20.3 milyon dahil sa duplication ng natanggap na assistance o kawalan ng eligibility, batay sa datos hanggang Hunyo 5.
+          </p>
+
+          <p>
+            Hindi ipinakikita ng bilang kung ilan ang kusang nagsauli nang walang paalala o intervention ng mga kawani. Ngunit ipinakikita nito na may mga benepisyaryong tumugon sa proseso ng pagwawasto at pagsasauli ng pondo.
+          </p>
+
+          <p>
+            Mahalaga ang mga kasong ito hindi dahil dapat talikuran ng mahihirap ang benepisyong tunay namang nararapat sa kanila.<br>
+            Mahalaga ang mga ito dahil ipinakikitang posible ang pagiging tapat at pagsunod sa patakaran kahit may matinding pangangailangan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nakadepende sa laki ng kinikita ng isang tao ang kakayahan niyang maging tapat at responsable sa kanyang kapwa.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG KAHIRAPAN AY HINDI KATUMBAS NG KAWALAN NG DISIPLINA
+          </h2>
+
+          <p>
+            May mga abusadong benepisyaryo.
+          </p>
+
+          <p>
+            Ngunit hindi sapat ang kanilang mga kaso upang sabihing ang labis na entitlement, kawalan ng respeto at kawalan ng pagpapahalaga ay likas o pangunahing katangian ng mahihirap.
+          </p>
+
+          <p>
+            Sa limang pag-aaral ni Paul K. Piff na inilathala noong 2014 sa <em>Personality and Social Psychology Bulletin</em>, nakita ang kaugnayan ng mas mataas na social class sa mas mataas na psychological entitlement at narcissism sa mga populasyong pinag-aralan niya.
+          </p>
+
+          <p>
+            Samantala, sa dalawang pag-aaral nina Bu-Xiao Xu at mga kasama sa China na inilathala noong 2020, nakitang mas komplikado ang ugnayan ng social class at entitlement.
+          </p>
+
+          <p>
+            Maaari rin itong maimpluwensiyahan ng paniniwala ng isang tao tungkol sa pagiging makatarungan ng umiiral na sistema.
+          </p>
+
+          <p>
+            Hindi direktang representasyon ng populasyong Pilipino ang mga pag-aaral na ito.
+          </p>
+
+          <p>
+            Hindi rin sapat ang mga ito upang matukoy kung saang sektor ng lipunang Pilipino mas laganap ang labis na entitlement.
+          </p>
+
+          <p>
+            Ngunit mahalaga ang ipinakikita nila: hindi sapat ang antas ng kabuhayan upang ipaliwanag o hulaan ang labis na entitlement ng isang tao.
+          </p>
+
+          <p>
+            Maaaring makita ang paghingi ng espesyal na pagtrato sa pila ng ayuda.<br>
+            Maaari rin itong makita sa mayamang gumagamit ng koneksiyon upang makaiwas sa patakaran, negosyanteng humihingi ng hindi nararapat na pabor o makapangyarihang taong naniniwalang hindi siya saklaw ng mga limitasyong ipinapataw sa ordinaryong mamamayan.
+          </p>
+
+          <p>
+            Iba-iba ang kanilang katayuan sa buhay.
+          </p>
+
+          <p>
+            Ngunit magkakatulad ang problemang dapat suriin: ang pag-aakalang mas dapat silang pagbigyan kaysa sa ibang tao kahit walang sapat na batayan.
+          </p>
+
+          <p>
+            Hindi kahirapan ang dapat punahin.<br>
+            Hindi rin kayamanan.
+          </p>
+
+          <p>
+            Ang dapat punahin ay ang mismong pang-aabuso at kawalan ng pagpapahalaga, saanmang sektor ito nagmumula.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang kahirapan ay hindi garantiya ng mabuting asal. Ang kayamanan ay hindi rin garantiya ng disiplina at integridad.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG MALASAKIT AY HINDI PAGKUNSINTI
+          </h2>
+
+          <p>
+            Maraming dahilan kung bakit nahihirapan ang isang pamilya.
+          </p>
+
+          <p>
+            Kabilang dito ang mababang sahod, kawalan ng trabaho, pagkakasakit, kapansanan, kalamidad, mataas na presyo ng bilihin at kakulangan ng oportunidad.
+          </p>
+
+          <p>
+            Hindi lahat ng mahirap ay mahirap dahil sa sariling pagkukulang.
+          </p>
+
+          <p>
+            Kaya mahalaga ang social protection programs.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Abhijit Banerjee, Rema Hanna, Gabriel Kreindler at Benjamin Olken noong 2017, muling sinuri ang datos mula sa pitong randomized controlled trials ng cash transfer programs sa anim na developing countries, kabilang ang Pilipinas.
+          </p>
+
+          <p>
+            Wala silang nakitang sistematikong ebidensiya na ang mga programang sinuri ay nagpapahina sa aktibidad ng mga benepisyaryo sa pagtatrabaho.
+          </p>
+
+          <p>
+            Sa third-wave impact evaluation ng 4Ps na inilathala ng Philippine Institute for Development Studies noong 2023, nakita rin ang positibong epekto ng programa sa maraming target na resulta sa edukasyon, kalusugan, household welfare at pakikilahok sa komunidad.
+          </p>
+
+          <p>
+            Mayroon ding mga resulta sa nutrisyon at iba pang aspeto ng kalusugan na nangangailangan ng karagdagang pagsusuri at pagpapabuti.
+          </p>
+
+          <p>
+            Hindi pinatutunayan ng mga pag-aaral na ito na walang abusadong benepisyaryo.
+          </p>
+
+          <p>
+            Ngunit ipinakikita nilang hindi makatuwirang ituring na walang saysay ang social protection dahil lamang sa maling gawain ng ilan.
+          </p>
+
+          <p>
+            Kasabay nito, ang pagkilala sa mga suliraning kinakaharap ng mahihirap ay hindi nangangahulugang dapat nang bigyang-katwiran ang lahat ng kanilang ginagawa.
+          </p>
+
+          <p>
+            Maaaring maunawaan ang pagkadismaya nang hindi kinukunsinti ang pambabastos.<br>
+            Maaaring kilalanin ang matinding pangangailangan nang hindi pinapayagan ang pandaraya.<br>
+            Maaaring igalang ang dignidad ng isang tao nang hindi inaalis ang kanyang pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang tunay na paggalang sa dignidad ng mahihirap ay pagkilala sa kanila bilang mga taong may karapatan, kakayahan at responsibilidad.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi bilang mga taong wala nang kakayahang managot dahil lamang sa kanilang kalagayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang malasakit sa mahihirap ay hindi nasusukat sa dami ng maling pag-uugaling handa nating kunsintihin.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PANANAGUTAN AY HINDI EKSKLUSIBO SA MGA OPISYAL
+          </h2>
+
+          <p>
+            Malinaw sa Article XI, Section 1 ng 1987 Constitution:
+          </p>
+
+          <blockquote>
+            <p>
+              “Public office is a public trust.”
+            </p>
+          </blockquote>
+
+          <p>
+            Mas mabigat ang legal at institusyonal na pananagutan ng mga opisyal dahil sila ang pinagkatiwalaan ng kapangyarihang mamahala, magpasya at gumastos ng pampublikong pondo.
+          </p>
+
+          <p>
+            Obligasyon ng pamahalaan na tiyakin ang:
+          </p>
+
+          <ul>
+            <li>
+              Wasto at transparent na procurement.
+            </li>
+
+            <li>
+              Malinaw at makatarungang pamantayan sa pamamahagi.
+            </li>
+
+            <li>
+              Tamang pagkilala sa mga kwalipikadong benepisyaryo.
+            </li>
+
+            <li>
+              Sapat na kalidad ng tulong.
+            </li>
+
+            <li>
+              Maayos na mekanismo para sa reklamo at pagwawasto.
+            </li>
+
+            <li>
+              Patas na pagpapatupad ng mga patakaran, anuman ang personal o political connections ng mamamayan.
+            </li>
+          </ul>
+
+          <p>
+            Hindi maaaring gamitin ang maling asal ng isang benepisyaryo upang takasan ng pamahalaan ang sarili nitong obligasyon.
+          </p>
+
+          <p>
+            Ngunit ang mas mabigat na pananagutan ng opisyal ay hindi nangangahulugang wala nang responsibilidad ang mamamayan.
+          </p>
+
+          <p>
+            May tungkulin din ang benepisyaryo na maging tapat sa impormasyong ibinibigay, sumunod sa lehitimong patakaran at igalang ang karapatan ng iba.
+          </p>
+
+          <p>
+            Kung may legal na kondisyon ang programa sa paggamit ng tulong, kailangang sundin ang mga kondisyong iyon. Kung wala naman, nananatiling mahalaga ang moral at panlipunang pagpapahalaga sa natanggap.
+          </p>
+
+          <p>
+            Hindi magkapareho ang legal na obligasyon ng opisyal at ng ordinaryong mamamayan.<br>
+            Hindi rin magkapareho ang bigat ng kanilang posibleng paglabag.
+          </p>
+
+          <p>
+            Ngunit pareho silang may papel sa pagpapanatili ng isang sistemang maayos at patas.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi maaaring sa opisyal lamang natin hanapin ang integridad, habang itinuturing nating normal ang pandaraya o pang-aabuso kapag ordinaryong mamamayan ang gumagawa.
+            </p>
+          </blockquote>
+
+                            <h2>
+            HINDI LAHAT NG MALING PAG-UUGALI AY AWTOMATIKONG KRIMEN
+          </h2>
+
+          <p>
+            Mahalagang paghiwalayin ang moral na pananagutan at legal na pananagutan.
+          </p>
+
+          <p>
+            Ang isang kilos ay maaaring hindi katanggap-tanggap sa moral na pananaw nang hindi awtomatikong maituturing na kriminal na paglabag.
+          </p>
+
+          <p>
+            Magkaibang legal na usapin ang pinagmulan ng pondong ginamit sa pagbili ng isang bagay at ang pagmamay-ari nito pagkatapos ng lehitimong pamamahagi.
+          </p>
+
+          <p>
+            Sa ilalim ng Article 428 ng Civil Code of the Philippines, may karapatan ang may-ari na gamitin at ipamahagi ang kanyang ari-arian, alinsunod sa mga limitasyong itinakda ng batas.
+          </p>
+
+          <p>
+            Samakatuwid, ang isang Christmas package na ganap at lehitimo nang nailipat sa pagmamay-ari ng benepisyaryo ay hindi awtomatikong nananatiling government property dahil lamang sa binili ito gamit ang pampublikong pondo.
+          </p>
+
+          <p>
+            Kailangang suriin ang aktuwal na katayuan ng pagmamay-ari, umiiral na batas at mga kondisyon ng programa.
+          </p>
+
+          <p>
+            Maaaring wala nang paglabag na may kinalaman sa government property sa isang partikular na paggamit ng sariling ari-arian.
+          </p>
+
+          <p>
+            Ngunit maaari pa ring magkaroon ng makatuwirang usapin tungkol sa pagpapahalaga at panlipunang responsibilidad.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong maaaring ipataw sa isang Christmas package recipient ang mga sanction na partikular na itinakda para sa 4Ps o ibang conditional assistance program.
+          </p>
+
+          <p>
+            Magkakaiba ang legal na batayan at patakaran ng bawat programa.
+          </p>
+
+          <p>
+            Kung may ipatutupad na sanction, kailangan itong magkaroon ng legal na batayan, awtoridad, wastong proseso at makatwirang bigat na naaayon sa napatunayang paglabag.
+          </p>
+
+          <p>
+            Hindi sapat ang personal na pagkadismaya ng opisyal, galit ng publiko o pagiging viral ng insidente upang bigyang-katwiran ang arbitraryong pagpaparusa.
+          </p>
+
+          <p>
+            May karapatan pa rin ang mamamayan sa due process at equal protection sa ilalim ng Article III, Section 1 ng Konstitusyon.
+          </p>
+
+          <p>
+            Dapat ding isaalang-alang ang kapakanan ng ibang miyembro ng pamilya, lalo na ng mga batang maaaring maapektuhan ng pagkakait ng tulong dahil sa pagkakamali ng isang nakatatanda.
+          </p>
+
+          <p>
+            Ang paghingi ng tawad ay maaaring maging mahalagang bahagi ng pagkilala sa pagkakamali at pagwawasto nito.
+          </p>
+
+          <p>
+            Ngunit hindi rin nito awtomatikong binubura ang anumang legal na pananagutang napatunayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang accountability ay hindi paghihiganti. Ang disiplina ay hindi lisensiya sa arbitraryong pagpaparusa.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI KAWALAN NG UTANG NA LOOB ANG MAKATWIRANG PAGREREKLAMO
+          </h2>
+
+          <p>
+            Ang pagpapahalaga sa ayuda ay hindi nangangahulugan na dapat tanggapin na lamang ng benepisyaryo ang anumang ibigay sa kanya.
+          </p>
+
+          <p>
+            Kung panis ang pagkain, may karapatan siyang magreklamo o tumangging tanggapin ito.<br>
+            Kung kulang ang natanggap kumpara sa itinakda ng programa, may karapatan siyang magtanong.<br>
+            Kung hindi tama ang pagkakatala sa kanyang household, may karapatan siyang humiling ng correction.<br>
+            Kung may diskriminasyon, palakasan o panggigipit sa pamamahagi, may karapatan siyang humingi ng paliwanag at pananagutan.
+          </p>
+
+          <p>
+            Mismong Republic Act No. 11310, o 4Ps Act, ang kumikilala sa grievance redress system bilang mekanismo para tugunan ang mga suliranin sa pagpapatupad ng programa.
+          </p>
+
+          <p>
+            Ipinakikita nito na hindi magkasalungat ang pagtanggap ng tulong at ang karapatang magreklamo.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong pambabastos ang matapang na pagpuna, pagpapahayag ng pagkadismaya o hindi pagsang-ayon sa desisyon ng pamahalaan.
+          </p>
+
+          <p>
+            Hindi dapat gamitin ang utang na loob upang patahimikin ang benepisyaryong may lehitimong hinaing.
+          </p>
+
+          <p>
+            Ngunit hindi rin dapat gamitin ang karapatang magreklamo upang bigyang-katwiran ang pananakot, pandaraya o pamimilit na magkaroon ng espesyal na pagtrato.
+          </p>
+
+          <p>
+            May malaking pagkakaiba ang pagiging matatag sa pagtatanggol ng sariling karapatan at ang kawalan ng respeto sa karapatan ng iba.
+          </p>
+
+          <blockquote>
+            <p>
+              May karapatan tayong magreklamo tungkol sa mali. Wala tayong karapatang mang-abuso para lamang makuha ang gusto natin.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANONG URI NG PAG-UUGALI ANG ATING KINUKUNSINTI?
+          </h2>
+
+          <blockquote>
+            <p>
+              Kung galit tayo sa mga opisyal na gumagamit ng pampublikong pondo para sa kanilang pansariling interes, bakit natin kukunsintihin ang mamamayang sadyang nagsasamantala sa sistemang gumagamit ng pondong iyon?<br>
+              Kung tutol tayo sa palakasan sa pamahalaan, bakit magiging katanggap-tanggap ang paghingi ng espesyal na pabor kapag tayo naman ang makikinabang?<br>
+              Kung hinihingi natin ang katapatan ng mga opisyal, bakit hindi rin natin pahahalagahan ang katapatan sa sariling pagkuha ng benepisyo?
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi magkapareho ang kapangyarihan, legal na obligasyon at bigat ng pananagutan ng mga taong ito.
+          </p>
+
+          <p>
+            Ngunit hindi dapat magbago ang pangunahing pagpapahalaga natin sa integridad, katarungan at respeto depende sa kung sino ang gumagawa at kung sino ang nakikinabang.
+          </p>
+
+          <p>
+            May tungkulin ang pamahalaan na huwag gawing personal na pabor ang pampublikong serbisyo.<br>
+            May responsibilidad ang mamamayan na huwag gawing walang limitasyong personal na pribilehiyo ang pampublikong tulong.
+          </p>
+
+          <p>
+            At may kolektibong responsibilidad ang lipunan na huwag gantimpalaan ang pang-aabuso, habang pinoprotektahan ang mga taong nangangailangan at tapat na sumusunod sa patakaran.
+          </p>
+
+          <h2>
+            ANG TUNAY NA PAGPAPAHALAGA SA PONDO NG BAYAN
+          </h2>
+
+          <p>
+            Hindi natin kailangang suportahan ang isang politiko upang kilalanin ang halaga ng pampublikong serbisyo.<br>
+            Hindi rin natin kailangang hamakin ang isang mahirap upang punahin ang kanyang maling pag-uugali.
+          </p>
+
+          <p>
+            Maaaring ipagtanggol ang lehitimong ayuda habang tinututulan ang pang-aabuso rito.<br>
+            Maaaring ipaglaban ang dignidad ng benepisyaryo habang iginigiit ang kanyang personal na pananagutan.<br>
+            Maaaring humingi ng accountability sa pamahalaan habang hinihingi rin ang katapatan, pagpapahalaga at respeto mula sa kapwa mamamayan.
+          </p>
+
+          <p>
+            Sapagkat ang pondo ng bayan ay hindi gantimpala sa pinakamalakas magreklamo, pinakamalapit sa politiko o pinakamagaling humingi ng espesyal na pabor.
+          </p>
+
+          <p>
+            Ito ay limitadong yamang kailangang pamahalaan at pakinabangan nang may katarungan, integridad at pagpapahalaga sa kapakanan ng nakararami.
+          </p>
+
+          <blockquote>
+            <p>
+              HINDI KAPAL NG MUKHA ANG PAGHINGI NG TULONG NA TUNAY NA KAILANGAN AT NARARAPAT SA IYO.<br>
+              ANG KAPAL NG MUKHA AY ANG PAGGAMIT SA SARILING PANGANGAILANGAN BILANG KATWIRAN UPANG MANG-ABUSO, MANDAYA AT BALEWALAIN ANG KARAPATAN NG IBA.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi personal na utang na loob sa politiko ang pagtanggap ng ayuda.<br>
+            Ngunit ang hindi pagkakautang ng loob sa politiko ay hindi lisensiya upang balewalain ang halaga ng pondo ng bayan at ang sarili nating pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pangangailangan ay dapat tugunan.<br>
+              Ang dignidad ay dapat igalang.<br>
+              Ang pang-aabuso ay hindi dapat kunsintihin.
+            </p>
+          </blockquote>
+
+          <p>
+            Anuman ang katayuan sa buhay ng taong gumagawa nito.
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYAN AT SANGGUNIAN
+          </h2>
+
+          <p>
+            <strong>Opisyal na datos, dokumentasyon at mga ulat</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Bicol News Star (December 2026) — <em>Iyo Na Ini! Robredo Rules Out Special Treatment for Redublo Over Christmas Pack Incident.</em>
+            </li>
+
+            <li>
+              Naga City Government (December 14, 2026) — <em>LGU Naga Brings Christmas Cheer to 62,000 Naga Households.</em><br>
+              <a
+                href="https://www2.naga.gov.ph/lgu-naga-brings-christmas-cheer-to-62000-naga-households/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www2.naga.gov.ph/lgu-naga-brings-christmas-cheer-to-62000-naga-households/
+              </a>
+            </li>
+
+            <li>
+              Naga City Government — <em>Ordinance No. 2026-103: Paskuhan sa Barangay.</em><br>
+              <a
+                href="https://www2.naga.gov.ph/sp_ordinances/ordinance-no-2026-103-paskuhan-sa-barangay/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www2.naga.gov.ph/sp_ordinances/ordinance-no-2026-103-paskuhan-sa-barangay/
+              </a>
+            </li>
+
+            <li>
+              DSWD Field Office XII (May 2020) — <em>DSWD Discovers a Hundred More People Who Claim Multiple SAP Assistance.</em><br>
+              <a
+                href="https://fo12.dswd.gov.ph/2020/05/dswd-discovers-a-hundred-more-people-who-claim-multiple-sap-assistance/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://fo12.dswd.gov.ph/2020/05/dswd-discovers-a-hundred-more-people-who-claim-multiple-sap-assistance/
+              </a>
+            </li>
+
+            <li>
+              DSWD Field Office XII (June 10, 2020) — <em>DSWD: 20 SAP Beneficiaries in Region 12 Who Claim Multiple Assistance Formally Charged in Court.</em><br>
+              <a
+                href="https://fo12.dswd.gov.ph/2020/06/dswd-20-sap-beneficiaries-in-region-12-who-claim-multiple-assistance-formally-charged-in-court/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://fo12.dswd.gov.ph/2020/06/dswd-20-sap-beneficiaries-in-region-12-who-claim-multiple-assistance-formally-charged-in-court/
+              </a>
+            </li>
+
+            <li>
+              DSWD (June 8, 2020) — <em>DSWD Explains SAP Refund Process.</em><br>
+              <a
+                href="https://old.dswd.gov.ph/dswd-explains-sap-refund-process/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://old.dswd.gov.ph/dswd-explains-sap-refund-process/
+              </a>
+            </li>
+
+            <li>
+              DSWD (August 2020) — <em>DSWD Explains Reduction of Eligible Beneficiaries for SAP Second Tranche.</em><br>
+              <a
+                href="https://old.dswd.gov.ph/dswd-explains-reduction-of-eligible-beneficiaries-for-sap-second-tranche/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://old.dswd.gov.ph/dswd-explains-reduction-of-eligible-beneficiaries-for-sap-second-tranche/
+              </a>
+            </li>
+
+            <li>
+              DSWD Cordillera (July 14, 2020) — <em>4Ps Beneficiaries Channel Honesty and Empathy Amidst COVID-19.</em><br>
+              <a
+                href="https://car.dswd.gov.ph/2020/07/4ps-beneficiaries-channel-honesty-and-empathy-amidst-covid-19/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://car.dswd.gov.ph/2020/07/4ps-beneficiaries-channel-honesty-and-empathy-amidst-covid-19/
+              </a>
+            </li>
+
+            <li>
+              Philippine Information Agency (June 2022) — <em>16 4Ps Beneficiaries Delisted Due to Cash Card Pawning.</em><br>
+              <a
+                href="https://mirror.pia.gov.ph/news/2022/06/15/16-4ps-beneficiaries-delisted-due-to-cash-card-pawning"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://mirror.pia.gov.ph/news/2022/06/15/16-4ps-beneficiaries-delisted-due-to-cash-card-pawning
+              </a>
+            </li>
+
+            <li>
+              DSWD (April 2025) — <em>4Ps First Quarter 2025 Program Implementation Report</em>, particularly Table 4, p. 12, and Table 21, p. 38.<br>
+              <a
+                href="https://pantawid.dswd.gov.ph/wp-content/uploads/2025/06/First-Quarter-PIR_2025.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pantawid.dswd.gov.ph/wp-content/uploads/2025/06/First-Quarter-PIR_2025.pdf
+              </a>
+            </li>
+
+            <li>
+              DSWD (August 18, 2025) — <em>DSWD Warns Beneficiaries Not to Use Cash Aid on Gambling.</em><br>
+              <a
+                href="https://www.dswd.gov.ph/dswd-warns-beneficiaries-not-to-use-cash-aid-on-gambling/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.dswd.gov.ph/dswd-warns-beneficiaries-not-to-use-cash-aid-on-gambling/
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>Legal at institutional foundations</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              1987 Philippine Constitution — Article III, Sections 1 and 4; Article XI, Section 1.<br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              Presidential Decree No. 1445 — <em>Government Auditing Code of the Philippines</em>, Section 4(2).<br>
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/26/59533"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/26/59533
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 7160 — <em>Local Government Code of 1991</em>, Section 305(b).<br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 11310 — <em>Pantawid Pamilyang Pilipino Program Act.</em><br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra2019/ra_11310_2019.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra2019/ra_11310_2019.html
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 386 — <em>Civil Code of the Philippines</em>, particularly Article 428 and relevant provisions on transfer of ownership.<br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>Socio-cultural, psychological at behavioral research</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Rungduin et al. (2016). <em>The Filipino Character Strength of Utang na Loob: Exploring Contextual Associations with Gratitude.</em> International Journal of Research Studies in Psychology, 5(1), 13–23.<br>
+              <a
+                href="https://doi.org/10.5861/ijrsp.2015.1322"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.5861/ijrsp.2015.1322
+              </a>
+            </li>
+
+            <li>
+              Pe-Pua, R., &amp; Protacio-Marcelino, E. A. (2000). <em>Sikolohiyang Pilipino (Filipino Psychology): A Legacy of Virgilio G. Enriquez.</em> Asian Journal of Social Psychology, 3(1), 49–71.<br>
+              <a
+                href="https://doi.org/10.1111/1467-839X.00054"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/1467-839X.00054
+              </a>
+            </li>
+
+            <li>
+              Campbell, W. K., Bonacci, A. M., Shelton, J., Exline, J. J., &amp; Bushman, B. J. (2004). <em>Psychological Entitlement: Interpersonal Consequences and Validation of a Self-Report Measure.</em> Journal of Personality Assessment, 83(1), 29–45.<br>
+              <a
+                href="https://doi.org/10.1207/s15327752jpa8301_04"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1207/s15327752jpa8301_04
+              </a>
+            </li>
+
+            <li>
+              Cialdini, R. B., Reno, R. R., &amp; Kallgren, C. A. (1990). <em>A Focus Theory of Normative Conduct: Recycling the Concept of Norms to Reduce Littering in Public Places.</em> Journal of Personality and Social Psychology, 58(6), 1015–1026.<br>
+              <a
+                href="https://doi.org/10.1037/0022-3514.58.6.1015"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1037/0022-3514.58.6.1015
+              </a>
+            </li>
+
+            <li>
+              <em>Replicating the Focus Theory of Normative Conduct as Tested by Cialdini et al. (1990).</em> Journal of Environmental Psychology, 74 (2021).<br>
+              <a
+                href="https://doi.org/10.1016/j.jenvp.2021.101573"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.jenvp.2021.101573
+              </a>
+            </li>
+
+            <li>
+              Fischbacher, U., Gächter, S., &amp; Fehr, E. (2001). <em>Are People Conditionally Cooperative? Evidence from a Public Goods Experiment.</em> Economics Letters, 71(3), 397–404.<br>
+              <a
+                href="https://doi.org/10.1016/S0165-1765(01)00394-9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/S0165-1765(01)00394-9
+              </a>
+            </li>
+
+            <li>
+              Piff, P. K. (2014). <em>Wealth and the Inflated Self: Class, Entitlement, and Narcissism.</em> Personality and Social Psychology Bulletin, 40(1), 34–43.<br>
+              <a
+                href="https://doi.org/10.1177/0146167213501699"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/0146167213501699
+              </a>
+            </li>
+
+            <li>
+              Xu, B. X., Yang, S. L., Li, J., Li, Y., &amp; Guo, Y. Y. (2020). <em>Do Higher-Class Individuals Feel More Entitled? The Role of System-Justifying Belief.</em> The Journal of Social Psychology, 160(4), 445–458.<br>
+              <a
+                href="https://doi.org/10.1080/00224545.2019.1671783"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/00224545.2019.1671783
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>Political institutions at social protection research</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Eadie, P., &amp; Yacub, C. (2024; online publication 2023). <em>COVID-19 and Aid Distribution in the Philippines: A Patron-Clientelist Explanation.</em> Third World Quarterly, 45(1), 229–246.<br>
+              <a
+                href="https://doi.org/10.1080/01436597.2023.2218807"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/01436597.2023.2218807
+              </a>
+            </li>
+
+            <li>
+              Banerjee, A. V., Hanna, R., Kreindler, G. E., &amp; Olken, B. A. (2017). <em>Debunking the Stereotype of the Lazy Welfare Recipient: Evidence from Cash Transfer Programs.</em> The World Bank Research Observer, 32(2), 155–184.<br>
+              <a
+                href="https://doi.org/10.1093/wbro/lkx002"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1093/wbro/lkx002
+              </a>
+            </li>
+
+            <li>
+              Orbeta, A. C. Jr., Melad, K. A. M., &amp; Araos, N. V. V. (2023). <em>Reassessing the Impact of the Pantawid Pamilyang Pilipino Program: Results of the Third Wave Impact Evaluation.</em> Philippine Institute for Development Studies.<br>
+              <a
+                href="https://doi.org/10.62986/rps2023.06"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.62986/rps2023.06
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
