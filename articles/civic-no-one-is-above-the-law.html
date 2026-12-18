@@ -1,1 +1,1678 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="HINDI LANG KUNG SINO ANG NAPANAGOT—KUNDI KUNG ANO ANG HINDI DAPAT MAGING NORMAL. Isang fact-based na Civic Explainer tungkol sa impeachment, SALN accountability, public trust, ethical leadership, normalization of misconduct, institutional moral hazard, political culture, role modeling, at pananagutan ng mga lingkod ng bayan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-no-one-is-above-the-law.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-no-one-is-above-the-law.html"
+  >
+
+  <title>HINDI LANG KUNG SINO ANG NAPANAGOT—KUNDI KUNG ANO ANG HINDI DAPAT MAGING NORMAL | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          HINDI LANG KUNG SINO ANG NAPANAGOT—KUNDI KUNG ANO ANG HINDI DAPAT MAGING NORMAL
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+           <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-no-one-is-above-the-law.png"
+            alt="Simbolikong visual ng mga estatwa ng mga opisyal na nahahati at nabibiyak sa harap ng isang malaking timbangan ng accountability, bilang representasyon ng public trust, SALN accountability, ethical leadership, institutional responsibility, normalization of misconduct at prinsipyo na no one is above the law."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <blockquote>
+            <p>
+              NO ONE IS ABOVE THE LAW.
+            </p>
+          </blockquote>
+
+          <p>
+            Ngunit may mas malalim na kabuluhan ang pagpapanagot sa isang makapangyarihang opisyal. Hindi lamang ito tungkol sa pagpapatupad ng batas, kundi sa pagpapanatili ng pamantayan ng pampublikong paglilingkod na susundin ng iba.
+          </p>
+
+          <p>
+            Noong Disyembre 17, 2026, hinatulan ng Senate Impeachment Court si Sara Duterte na guilty sa Article II ng Articles of Impeachment, na may kaugnayan sa kanyang financial disclosures at unexplained wealth.
+          </p>
+
+          <p>
+            Sa botong 15 guilty, apat na not guilty at isang abstention, tinanggal siya sa posisyon at permanenteng pinagbawalang humawak ng pampublikong tungkulin.
+          </p>
+
+          <p>
+            Sa ilalim ng Article XI, Section 3(6) ng 1987 Constitution, kinakailangan ang two-thirds vote ng lahat ng miyembro ng Senado para sa conviction. Bagaman katumbas ito ng 16 sa 24 na senador, itinakda ng Impeachment Court sa 14 ang kinakailangang boto, batay sa 20 senator-judges na itinuring nitong legal at aktuwal na makalalahok sa botohan.
+          </p>
+
+          <p>
+            Ang naturang pamamaraan ng pagbibilang ay itinakdang pro hac vice, o para lamang sa partikular na impeachment proceedings na ito, at hindi bilang binding precedent para sa mga susunod na impeachment trial.
+          </p>
+
+          <p>
+            Noong Disyembre 9, 2026, sa botong 9–5, ibinasura ng Supreme Court ang mga petisyong kumukuwestiyon sa naturang interpretasyon. Itinuring ng mayorya ng Korte na isang political question ang pagtukoy kung sinu-sinong senador ang dapat isama sa pagbibilang, nang hindi inaalis ang constitutional requirement na two-thirds.
+          </p>
+
+          <p>
+            Gayunman, may mga mahistradong tumutol sa interpretasyong ito, sa paniniwalang usaping konstitusyonal ito na maaaring suriin ng Korte. Naghain din ng motion for reconsideration sina Duterte at Senators Robinhood Padilla at Christopher Lawrence Go na may petsang Disyembre 14, 2026.
+          </p>
+
+          <p>
+            Higit sa personal at political consequences ng hatol, may mahalagang usaping dapat pagtuunan ng pansin:
+          </p>
+
+          <blockquote>
+            <p>
+              Ano ang maaaring maging normal na pag-uugali ng mga lingkod ng bayan kapag ang mga seryoso at napatunayang pagkukulang ay hindi nagkakaroon ng kaukulang pananagutan?
+            </p>
+          </blockquote>
+
+          <h2>
+            MULA SA KANDIDATURA HANGGANG SA PAGKATAPOS NG PANUNUNGKULAN
+          </h2>
+
+          <p>
+            Noong 2022, hindi lumahok si Sara Duterte sa vice presidential debates ng CNN Philippines at COMELEC.
+          </p>
+
+          <p>
+            Hindi labag sa batas ang hindi pagsali sa debate. Ngunit mahalagang pagkakataon ito upang masuri ng mamamayan ang kakayahan, paninindigan at kahandaan ng mga kandidatong humihingi ng kanilang tiwala.
+          </p>
+
+          <p>
+            Noong Agosto 27, 2024, tumanggi siyang sagutin ang ilang katanungan sa budget hearing tungkol sa confidential funds ng Office of the Vice President, kabilang ang humigit-kumulang ₱73 milyong saklaw ng Notice of Disallowance ng Commission on Audit.
+          </p>
+
+          <p>
+            Iginiit niyang ang pagdinig ay tungkol sa panukalang budget para sa 2025 at hindi sa confidential funds ng mga nakaraang taon.
+          </p>
+
+          <p>
+            Noong Setyembre 18, 2024, tumanggi rin siyang manumpa bilang resource person at sagutin ang ilang katanungan sa House inquiry tungkol sa paggamit ng pondo ng kanyang tanggapan. Kinuwestiyon niya ang layunin at proseso ng pagdinig, ngunit nagpahayag ng kahandaang tumugon sa COA at harapin ang anumang kasong isasampa sa korte.
+          </p>
+
+          <p>
+            Gayunman, noong Disyembre 4, 2026, personal na humarap si Duterte sa Senate Impeachment Court at nagbigay ng testimonya sa loob ng maraming oras, kung saan sinagot niya ang mga katanungan at inilahad ang kanyang depensa.
+          </p>
+
+          <p>
+            Disyembre 18, 2026 — Isang araw matapos ang kanyang pagkakatanggal sa posisyon, nagpakita ng middle finger o dirty finger si Sara Duterte nang tanungin ng media kung ano ang kanyang mensahe para kay Pangulong Ferdinand Marcos Jr. Naganap ito matapos siyang dumalo sa isang thanksgiving Mass sa Davao City.
+          </p>
+
+          <p>
+            Sa parehong pagkakataon, sinabi rin niyang tinanggap niya ang hatol at hindi niya hinikayat ang kanyang mga tagasuporta na tutulan ito sa pamamagitan ng protesta, bagaman nanatili ang kanyang pagtutol sa naging proseso.
+          </p>
+
+          <p>
+            Mahalagang suriin ang public gesture na ito hindi lamang bilang pagpapahayag ng political disagreement, kundi sa konteksto ng halimbawang naipakikita ng isang dating mataas na opisyal ng bansa at abogado sa publikong kinabibilangan ng mga bata at kabataan.
+          </p>
+
+          <p>
+            Sa Canon II, Sections 1 at 2 ng Code of Professional Responsibility and Accountability, itinatakda ang mga pamantayan ng proper conduct, dignidad, courtesy at civility na inaasahan sa mga abogado, maging sa kanilang pampubliko at pribadong buhay.
+          </p>
+
+          <p>
+            Hindi ito deklarasyon na napatunayan nang lumabag siya sa professional ethics. Ngunit nagbibigay ito ng batayan upang talakayin ang pamantayan ng pag-uugaling inaasahan sa isang miyembro ng legal profession.
+          </p>
+
+          <p>
+            May karapatan ang sinuman na tumutol, magpahayag ng pagkadismaya at punahin maging ang pinakamataas na opisyal ng bansa. Gayunman, hiwalay na usapin ang paraan ng pagpapahayag nito at ang halimbawang naipakikita sa publiko.
+          </p>
+
+          <p>
+            Magkakaiba ang legal, political at ethical na katangian ng mga pangyayaring ito. Hindi kailangang maging ilegal ang bawat kilos bago masuri ang epekto nito sa pamantayan ng pampublikong pag-uugali.
+          </p>
+
+          <p>
+            Kung maaaring manalo ang isang kandidato nang hindi humaharap sa mga debate, maaaring mabawasan ang insentibo ng ibang kandidato na sumailalim sa ganitong pagsusuri.<br>
+            Kung magiging karaniwang praktis ang hindi pagpapaliwanag sa mga lehitimong katanungan tungkol sa pondo ng bayan, maaaring humina ang bisa ng legislative oversight.<br>
+            Kung magiging katanggap-tanggap ang mga mapanlait na kilos sa pampublikong pakikipagtalastasan, maaari rin itong makaapekto sa pamantayan ng pagharap ng ibang tao sa hindi pagkakasundo.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi lamang ang legalidad ng isang gawain ang dapat suriin, kundi pati ang halimbawang naipakikita nito sa ibang tao.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG SALN AY HINDI SIMPLENG FORM NA KAILANGANG PUNAN
+          </h2>
+
+          <p>
+            Sa kanyang testimonya noong Disyembre 4, 2026, inilahad mismo ni Sara Duterte na ang isang condominium unit at parking slot sa Quezon City ay regalo ng kanyang ama matapos siyang makapasa sa Bar examinations, ngunit idineklara sa kanyang SALN bilang acquisition through sale.
+          </p>
+
+          <p>
+            Ipinaliwanag niyang Deed of Absolute Sale ang ginamit na dokumento sa paglilipat ng mga ari-arian. Iginiit din niyang ang paglalagay ng acquisition cost sa ilang ari-ariang natanggap niya nang hindi ginagamit ang sariling pera ay nagresulta pa umano sa overdeclaration ng kanyang net worth.
+          </p>
+
+          <p>
+            Binanggit mismo ni Senator Panfilo Lacson ang pagkakaibang ito sa aktuwal na paraan ng pagkakatanggap ng ari-arian at sa impormasyong idineklara sa SALN sa pagpapaliwanag ng kanyang guilty vote.
+          </p>
+
+          <p>
+            Samantala, itinuring ni Senate Impeachment Court Presiding Officer Francis Escudero na sapat ang paliwanag ng depensa tungkol sa acquisition ng real properties. Gayunman, kinuwestiyon niya ang hindi pare-parehong pagtrato ni Duterte sa mga dokumentong pinagbabatayan ng kanyang deklarasyon.
+          </p>
+
+          <p>
+            Sa mga real properties, iginiit ni Duterte na sundin ang nakasaad sa mga dokumento kahit iba ang aktuwal na kalagayan ng pagkakatanggap niya sa mga ito. Ngunit sa ilang bank deposits na nakapangalan sa kanya o sa kanyang asawa, iginiit naman niyang hindi sa kanilang mag-asawa ang ilang pondong nakadeposito.
+          </p>
+
+          <p>
+            Ipinaliwanag din mismo ni Duterte na pinagsama-sama nila sa kategoryang Others ang cash on hand at bank deposits dahil sa umano'y pagkalito.
+          </p>
+
+          <p>
+            May mga financial transactions din siyang sinabing wala siyang personal na kaalaman at mga impormasyong pinagbatayan niya mula sa kanyang asawa at accountant.
+          </p>
+
+          <p>
+            Sa kabila nito, itinanggi niyang may maling deklarasyon sa kanyang SALN.
+          </p>
+
+          <p>
+            Gayunman, sa sariling pagsusuri ni Escudero, lumitaw ang mga sumusunod na discrepancy sa deklaradong net worth:
+          </p>
+
+          <ul>
+            <li>2022 — ₱82.013 milyon</li>
+            <li>2023 — ₱97.319 milyon</li>
+            <li>2024 — ₱66.257 milyon</li>
+            <li>2025 — ₱62.209 milyon</li>
+          </ul>
+
+          <p>
+            Mga discrepancy ito sa magkakahiwalay na taon batay sa pagsusuri ni Escudero sa ebidensya. Hindi dapat basta pagsama-samahin ang mga ito dahil maaaring mabilang nang higit sa isang beses ang parehong ari-arian.
+          </p>
+
+          <p>
+            Hindi rin niya tinanggap ang lahat ng alegasyon at computation ng prosecution.
+          </p>
+
+          <p>
+            Nilinaw niyang hindi awtomatikong mali ang pagsasama-sama ng assets sa isang lump-sum declaration. Ang problema, ayon sa kanyang pagsusuri, ay ang kakulangan ng sapat na breakdown, dokumentasyon at paliwanag upang mapatunayan ang kawastuhan at pagkakumpleto ng mga deklarasyon.
+          </p>
+
+          <p>
+            Ang kanyang guilty vote ay partikular na nakabatay sa kabiguang ganap at tapat na ideklara ang personal properties at net worth ni Duterte at ng kanyang asawa.
+          </p>
+
+          <blockquote>
+            <p>
+              Mahalagang maunawaan na ang Statement of Assets, Liabilities and Net Worth o SALN ay isang SINUMPAANG DEKLARASYON.
+            </p>
+          </blockquote>
+
+          <p>
+            Itinatakda ng Article XI, Section 17 ng 1987 Constitution at Section 8 ng RA 6713 ang obligasyon ng mga public officials na ideklara ang kanilang mga ari-arian, pananagutan at kaukulang financial interests.
+          </p>
+
+          <p>
+            Kinikilala rin ng Section 10 ng RA 6713 ang pagkakataong maitama ang mga pagkakamali at kakulangan sa SALN sa ilalim ng review and compliance procedure.
+          </p>
+
+          <p>
+            Hindi lahat ng maling entry ay awtomatikong katumbas ng dishonesty o seryosong paglabag. Ngunit hindi rin awtomatikong nag-aalis ng pananagutan ang pagwawasto ng isang deklarasyon. Kailangang isaalang-alang ang katangian, bigat at mga pangyayari sa likod ng pagkukulang.
+          </p>
+
+          <blockquote>
+            <p>
+              Maaaring ipagawa sa ibang tao ang paghahanda ng dokumento, ngunit hindi basta naipapasa sa kanila ang personal na pananagutan sa kawastuhan ng dokumentong pinirmahan at sinumpaan.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAY MGA NAUNA NANG PINANAGOT
+          </h2>
+
+          <p>
+            Noong 1997, sa kasong Rabe v. Flores, tinanggal sa serbisyo ng Supreme Court ang isang Court Interpreter III sa Panabo, Davao dahil sa dishonesty at mga paglabag na kinabibilangan ng hindi pagdedeklara ng business interest sa kanyang SALN at pagtanggap ng suweldong hindi na nararapat sa kanya.
+          </p>
+
+          <p>
+            Binawi rin ang kanyang retirement benefits at accrued leave credits at pinagbawalan siyang muling magtrabaho sa pamahalaan.
+          </p>
+
+          <p>
+            Noong 2007, sa kasong Pleyto v. PNP-CIDG, bagaman hindi napatunayan ang dishonesty ni Salvador Pleyto, pinanagot pa rin siya sa simple negligence dahil sa kabiguang tiyakin ang kawastuhan at pagkakumpleto ng kanyang SALN, kabilang ang pag-asa sa kanilang family accountant.
+          </p>
+
+          <p>
+            Katumbas ng anim na buwang suweldo ang ibinawas sa kanyang retirement benefits.
+          </p>
+
+          <p>
+            Noong Mayo 29, 2012, sa botong 20–3, hinatulan din ng Senate Impeachment Court si dating Chief Justice Renato Corona na guilty sa Article II ng Articles of Impeachment dahil sa mga pagkukulang sa pagdedeklara ng kanyang mga ari-arian at bank deposits sa SALN.
+          </p>
+
+          <p>
+            Mismong si Escudero, na bumoto para sa conviction ni Corona noong 2012, ang nagsabing inilapat niya ang parehong constitutional standard sa pagsusuri ng kaso ni Sara Duterte.
+          </p>
+
+          <p>
+            Magkakaiba ang mga pangyayari, antas ng pananagutan, legal na proseso at kaukulang parusa sa mga kasong ito.
+          </p>
+
+          <p>
+            Ngunit may mahalagang prinsipyong makikita sa Pleyto jurisprudence:
+          </p>
+
+          <blockquote>
+            <p>
+              Ang kawalan ng intensyong manlinlang ay hindi awtomatikong nag-aalis ng pananagutan sa kapabayaan.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang good faith at due diligence ay magkaibang usapin. Maaaring walang masamang intensyon ang isang tao, ngunit maaari pa rin siyang managot kung hindi niya isinagawa ang pag-iingat na hinihingi ng kanyang tungkulin.
+          </p>
+
+          <p>
+            Gayunman, magkaiba ang simple negligence at gross negligence o malubhang kapabayaan. Hindi lahat ng pagkukulang na maaaring magkaroon ng administrative sanction ay sapat nang batayan para sa impeachment.
+          </p>
+
+          <p>
+            Sa pagsusuri ni Escudero, ang hindi mapangangatwirang kapabayaan sa pagtupad ng tungkulin ay maaaring umabot sa antas ng betrayal of public trust na kinikilalang batayan ng impeachment.
+          </p>
+
+                            <h2>
+            ANG PANGANIB NG PAGLIKHA NG MASAMANG PRECEDENT
+          </h2>
+
+          <p>
+            Sa kanyang explanation of vote noong Disyembre 17, 2026, nagbabala si Escudero tungkol sa mas malawak na epekto ng pagtanggap sa ganitong depensa:
+          </p>
+
+          <blockquote>
+            <p>
+              “...a wide gaping hole in our constitutional framework of accountability...”
+            </p>
+          </blockquote>
+
+          <p>
+            Ang tinutukoy niya ay ang posibilidad na iatas ng sinumang opisyal sa ibang tao ang paghahanda ng kanyang SALN, sabihing wala siyang kaalaman sa nilalaman nito at itanggi ang sariling pananagutan kapag may natuklasang pagkukulang.
+          </p>
+
+          <p>
+            Hindi ito simpleng usapin ng pagkakamali sa isang entry.
+          </p>
+
+          <p>
+            Ang pinag-uusapan ay ang pamantayan ng pag-iingat at pananagutan sa pagtupad ng isang constitutional obligation.
+          </p>
+
+          <blockquote>
+            <p>
+              Kung ang isang ordinaryong empleyado ng pamahalaan ay maaaring mawalan ng trabaho o bahagi ng kanyang retirement benefits dahil sa mga napatunayang paglabag sa SALN, makatuwiran bang asahan ang mas mababang pamantayan ng pag-iingat mula sa mga nasa pinakamataas na posisyon?
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi awtomatikong nagiging binding judicial precedent ang isang impeachment verdict. Ngunit maaari itong magkaroon ng impluwensiya sa political culture, sa inaasahang pamantayan ng pananagutan at sa mga paliwanag na maaaring gamitin ng ibang opisyal sa hinaharap.
+          </p>
+
+          <blockquote>
+            <p>
+              Ito ang tinatawag na INSTITUTIONAL MORAL HAZARD — ang panganib na mabawasan ang insentibo ng isang tao na maging responsable kapag naniniwala siyang maaari niyang maiwasan ang kahihinatnan ng kanyang kapabayaan.
+            </p>
+          </blockquote>
+
+          <h2>
+            PAANO NAGIGING NORMAL ANG MALING GAWAIN?
+          </h2>
+
+          <p>
+            May empirical research na nagpapaliwanag kung paano nakaaapekto sa sariling pag-uugali ng isang tao ang mga gawaing nakikita niyang laganap o katanggap-tanggap sa kanyang paligid.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Simon Gächter at Jonathan Schulz, na inilathala sa <em>Nature</em> noong 2016, isinagawa ang behavioral experiments sa 2,568 kalahok mula sa 23 bansa.
+          </p>
+
+          <p>
+            Natuklasan ang malinaw na ugnayan sa pagitan ng paglaganap ng paglabag sa mga alituntunin sa isang lipunan at ng mas mababang antas ng personal na katapatan ng mga kalahok.
+          </p>
+
+          <p>
+            Sa pag-aaral naman nina Corbacho at mga kasama, na inilathala sa <em>American Journal of Political Science</em> noong 2016, isinagawa ang survey experiment sa 4,200 katao sa metropolitan region ng Costa Rica.
+          </p>
+
+          <p>
+            Natuklasan na ang pagpapataas ng pananaw ng mga kalahok tungkol sa paglaganap ng korupsiyon ay maaari ring magpataas ng kanilang kahandaang makilahok sa bribery.
+          </p>
+
+          <p>
+            Samantala, sa pitong magkakaugnay na pag-aaral nina Brown, Treviño at Harrison noong 2005, sinuri ang kahalagahan ng ethical leadership at social learning sa paghubog ng pag-uugali ng mga kasapi ng isang organisasyon.
+          </p>
+
+          <p>
+            Mahalaga rito ang konsepto ng role modeling — ang impluwensiya ng halimbawang ipinakikita ng isang taong may awtoridad o mataas na posisyon sa pag-uugali ng ibang tao.
+          </p>
+
+          <p>
+            Hindi direktang pag-aaral sa impeachment ng Pilipinas o sa pag-uugali ni Duterte ang mga research na ito. Hindi rin nila pinatutunayang may mga batang gumaya na sa kanyang pinakahuling gesture.
+          </p>
+
+          <p>
+            Ngunit nagbibigay ang mga ito ng empirical basis upang maunawaan kung bakit mahalaga ang mga halimbawang nakikita ng tao at ang mga pamantayang umiiral sa kanyang kapaligiran.
+          </p>
+
+          <blockquote>
+            <p>
+              Ito ang panganib ng NORMALIZATION OF MISCONDUCT.
+            </p>
+          </blockquote>
+
+          <p>
+            Kapag nakikitang laganap o katanggap-tanggap ang isang maling gawain, maaari itong maging mas madaling bigyang-katwiran, tularan at kalaunan ay ituring na normal.
+          </p>
+
+          <h2>
+            MAY PAPEL DIN ANG MAMAMAYAN
+          </h2>
+
+          <p>
+            Hindi lamang mga politiko at institusyon ang humuhubog sa political culture. May bahagi rin dito ang mga pamantayang hinihingi at tinatanggap ng mamamayan.
+          </p>
+
+          <p>
+            Ang pakikilahok sa debate, pagpapaliwanag sa paggamit ng pondo ng bayan, pagiging maingat sa mga sinumpaang deklarasyon at maayos na pampublikong pakikipagtalastasan ay magkakaibang usapin, ngunit mahalaga ang bawat isa sa pagpapanatili ng isang responsable at accountable na political culture.
+          </p>
+
+          <p>
+            May karapatan tayong suportahan ang sinumang politiko. May karapatan din tayong kuwestiyunin ang mga imbestigasyon at hatol na pinaniniwalaan nating hindi makatarungan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit kailangang pareho ang pamantayang ginagamit natin sa pagsusuri ng mga politikong sinusuportahan natin at ng mga politikong tinututulan natin.
+            </p>
+          </blockquote>
+
+          <p>
+            Isipin din ang mga bata at kabataang unti-unting bumubuo ng kanilang sariling pananaw tungkol sa pamumuno, respeto at responsibilidad.
+          </p>
+
+          <p>
+            Hindi lamang sa tahanan at paaralan sila nakakakita ng mga halimbawa ng pag-uugali. Nakikita rin nila ang paraan ng pagkilos ng mga prominenteng personalidad at kung paano ito tinatanggap o tinututulan ng mga nakatatanda.
+          </p>
+
+          <p>
+            Mahalagang maging consistent ang pamantayang itinuturo natin sa mga kabataan at ang pamantayang ginagamit natin sa pagsusuri ng mga taong may kapangyarihan at impluwensiya.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi dapat nakadepende sa political affiliation ang ating pagpapahalaga sa transparency, integridad, respeto at pananagutan.
+            </p>
+          </blockquote>
+
+          <h2>
+            HIGIT PA SA NO ONE IS ABOVE THE LAW
+          </h2>
+
+          <p>
+            Ang impeachment conviction ni Sara Duterte ay hindi katumbas ng criminal conviction. Hindi rin nito ginagawang ilegal ang lahat ng kanyang nauna at sumunod na kontrobersyal na ginawa.
+          </p>
+
+          <p>
+            May mga senator-judges ding bumoto para sa acquittal. Binigyang-diin ni Bong Go ang mga pagwawasto sa SALN at ang pinaniniwalaan niyang good faith ni Duterte, samantalang itinuring nina Imee Marcos at Camille Villar na hindi sapat ang ebidensya upang magpataw ng conviction.
+          </p>
+
+          <p>
+            Mahalagang kilalanin na ang acquittal dahil sa kakulangan ng ebidensya ay hindi awtomatikong pagkunsinti sa maling gawain. Ang pananagutan ay dapat nakabatay sa sapat na ebidensya, wastong proseso at naaangkop na antas ng parusa.
+          </p>
+
+          <p>
+            Ngunit sa usapin ng institutional accountability, ang kabuluhan ng pagpapanagot ay higit pa sa pagpapakitang maging ang isang makapangyarihang opisyal ay maaaring mapanagot.
+          </p>
+
+          <blockquote>
+            <p>
+              NO ONE IS ABOVE THE LAW. NO ONE IS UNTOUCHABLE.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa ganitong pananaw, ang pagpapatupad ng nararapat na pananagutan ay tagumpay rin para sa pagpapanatili ng pamantayan ng integridad, transparency at pananagutan na inaasahan sa lahat ng politiko at lingkod ng bayan.
+          </p>
+
+          <p>
+            Hindi lamang dahil may napapanagot sa kasalukuyan, kundi dahil nagbibigay rin ito ng babala sa mga maaaring tumulad sa mga gawaing napatunayang may kaukulang pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang hindi pagpapanagot sa napatunayang paglabag at ang pagkunsinti sa hindi nararapat na pag-uugali ay maaaring magsilbing GREEN SIGNAL sa ibang tao na katanggap-tanggap ang mga ito.
+            </p>
+          </blockquote>
+
+          <p>
+            Magkaiba ang legal na pananagutan at moral o ethical na pagsusuri, ngunit parehong mahalaga sa pagpapanatili ng mga pamantayang umiiral sa lipunan.
+          </p>
+
+          <p>
+            Hindi garantiya ang isang hatol na wala nang gagawa ng katulad na pagkukulang. Ngunit ang pare-parehong pagpapatupad ng pananagutan ay mahalagang paraan upang mabawasan ang insentibong tularan at gawing normal ang mga napatunayang paglabag.
+          </p>
+
+          <p>
+            Ayon sa Article XI, Section 1 ng ating Konstitusyon:
+          </p>
+
+          <blockquote>
+            <p>
+              PUBLIC OFFICE IS A PUBLIC TRUST.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang taas ng posisyon ay hindi dapat maging dahilan upang bumaba ang pamantayan ng pananagutan.
+          </p>
+
+          <p>
+            Hindi dapat nakasalalay sa pangalan, kapangyarihan, kasikatan o political affiliation ng isang opisyal ang pagpapatupad ng pamantayang ito.
+          </p>
+
+          <p>
+            Sapagkat ang panganib ng hindi pagpapanagot sa isang napatunayang maling gawain ay hindi lamang ang posibilidad na ulitin ito ng mismong gumawa.
+          </p>
+
+          <p>
+            Mas malawak ang pinsala kapag ang maling gawaing nakalusot sa isang makapangyarihang opisyal ay naging halimbawa at katwiran ng marami pang lingkod ng bayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang tagumpay na dapat hangarin ay hindi ang pagkatalo ng isang politiko, kundi ang pagpapanatili ng isang pamahalaan at lipunan kung saan ang mga napatunayang paglabag ay may kaukulang pananagutan at ang maling halimbawa ay hindi tinutularan o hinahayaang maging normal.
+            </p>
+          </blockquote>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li>
+              1987 Philippine Constitution, Article XI, Sections 1, 2, 3 at 17.
+            </li>
+
+            <li>
+              Republic Act No. 6713, Sections 4, 8 at 10.
+            </li>
+
+            <li>
+              Code of Professional Responsibility and Accountability, A.M. No. 22-09-01-SC, Canon II, Sections 1–2.
+            </li>
+
+            <li>
+              <em>Rabe v. Flores</em>, A.M. No. P-97-1247, May 14, 1997.
+            </li>
+
+            <li>
+              <em>Pleyto v. PNP-CIDG</em>, G.R. No. 169982, November 23, 2007.
+            </li>
+
+            <li>
+              Supreme Court, G.R. No. 215877, June 2021 — SALN review and compliance procedure.
+            </li>
+
+            <li>
+              Senate Impeachment Court, Renato Corona Impeachment Judgment, May 29, 2012.
+            </li>
+
+            <li>
+              Supreme Court of the Philippines, G.R. Nos. E-08751 and E-09322, December 9, 2026.
+            </li>
+
+            <li>
+              Supreme Court of the Philippines, Press Briefer, December 11, 2026 — Consolidated petitions challenging the impeachment voting threshold.
+            </li>
+
+            <li>
+              GMA News, March 20, 2022 — <em>Walden, Kiko, David call out Sara Duterte for missing VP debates.</em>
+            </li>
+
+            <li>
+              GMA News, August 27, 2024 — <em>VP Sara told of P73-M confi fund disallowance, won't answer House members.</em>
+            </li>
+
+            <li>
+              Philstar, September 18, 2024 — <em>VP Sara Duterte refuses to take oath, skips questions at House inquiry on fund use.</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 4, 2026 — <em>Live updates: Vice President Sara Duterte's Impeachment Trial (Day 49).</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 4, 2026 — <em>Sara Duterte claims 'overdeclared' net worth in SALNs.</em>
+            </li>
+
+            <li>
+              GMA News, December 4, 2026 — <em>Sara Duterte says some of her properties acquired after parents' separation.</em>
+            </li>
+
+            <li>
+              MindaNews, December 4, 2026 — <em>VP Sara on why she put cash on hand and bank deposits under Others in SALNs.</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 4, 2026 — <em>Senate impeachment court eyes Dec. 17 vote on Sara Duterte's case.</em>
+            </li>
+
+            <li>
+              Philippine Daily Inquirer, December 15, 2026 — <em>VP Duterte asks SC to reverse threshold ruling days before judgment day.</em>
+            </li>
+
+            <li>
+              Philippine News Agency, December 17, 2026 — <em>Senate court sets 14-vote threshold to convict VP Sara.</em>
+            </li>
+
+            <li>
+              Associated Press, December 17, 2026 — <em>Philippine senators remove Vice President Sara Duterte from office over unexplained wealth.</em>
+            </li>
+
+            <li>
+              Philippine News Agency, December 17, 2026 — <em>Senate court convicts VP Sara, bars her from public office.</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 17, 2026 — <em>Full text: Lacson explains 'guilty' vote in Duterte impeachment case.</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 17, 2026 — <em>Full text: Escudero explains 'guilty' vote in Duterte impeachment case.</em>
+            </li>
+
+            <li>
+              GMA News, December 17, 2026 — <em>Bong Go's vote: Acquit Sara Duterte.</em>
+            </li>
+
+            <li>
+              GMA News, December 17, 2026 — <em>Imee Marcos' vote: Acquit Sara Duterte.</em>
+            </li>
+
+            <li>
+              ABS-CBN News, December 17, 2026 — <em>Full text: Camille Villar explains 'not guilty' vote in Duterte impeachment case.</em>
+            </li>
+
+            <li>
+              Reuters, December 18, 2026 — <em>Ousted Philippine VP Duterte says she accepts her conviction, did not lobby for votes.</em>
+            </li>
+
+            <li>
+              Gächter &amp; Schulz (2016). <em>Intrinsic Honesty and the Prevalence of Rule Violations Across Societies.</em> Nature. DOI:
+              <a
+                href="https://doi.org/10.1038/nature17160"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                10.1038/nature17160
+              </a>.
+            </li>
+
+            <li>
+              Corbacho et al. (2016). <em>Corruption as a Self-Fulfilling Prophecy: Evidence from a Survey Experiment in Costa Rica.</em> American Journal of Political Science. DOI:
+              <a
+                href="https://doi.org/10.1111/ajps.12244"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                10.1111/ajps.12244
+              </a>.
+            </li>
+
+            <li>
+              Brown, Treviño &amp; Harrison (2005). <em>Ethical Leadership: A Social Learning Perspective for Construct Development and Testing.</em> DOI:
+              <a
+                href="https://doi.org/10.1016/j.obhdp.2005.03.002"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                10.1016/j.obhdp.2005.03.002
+              </a>.
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
