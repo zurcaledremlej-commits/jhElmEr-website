@@ -1,1 +1,1788 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="ANG MILYONG BOTO NOON, MILYONG SUPORTA PA RIN BA NGAYON? Isang fact-based na Civic Explainer tungkol sa pagkakaiba ng nakaraang election result, kasalukuyang public support, voting behavior, surveys, voter composition, electoral mandate at public accountability."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-milyong-boto.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-milyong-boto.html"
+  >
+
+  <title>ANG MILYONG BOTO NOON, MILYONG SUPORTA PA RIN BA NGAYON? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          ANG MILYONG BOTO NOON, MILYONG SUPORTA PA RIN BA NGAYON?
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-milyong-boto.png"
+            alt="Simbolikong visual ng monumental na ballot box na may milyong boto at mga mamamayang nagbabago ng direksiyon, bilang representasyon ng pagkakaiba ng nakaraang election result, kasalukuyang public support, pagbabago ng voter preference at electoral accountability."
+          >
+
+        </div>
+
+            </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            Madalas nating marinig sa mga usaping pampolitika ang argumentong milyong Pilipino ang bumoto sa isang kandidato kaya hindi dapat balewalain ang bilang na ito.
+          </p>
+
+          <p>
+            Tama naman.
+          </p>
+
+          <p>
+            Hindi dapat balewalain ang lehitimong resulta ng isang demokratikong halalan. Ang bawat botong natanggap ng isang kandidato ay bahagi ng pagpapahayag ng pasya ng mamamayan.
+          </p>
+
+          <p>
+            Ngunit magkaiba ang pagkilala sa resulta ng nakaraang halalan at ang pag-aakalang hindi na nagbabago ang pasya ng mga bumoto.
+          </p>
+
+          <p>
+            Hindi awtomatikong nangangahulugan na kung milyon-milyong Pilipino ang bumoto sa isang kandidato noon, ganoon pa rin karami ang sumusuporta sa kanya ngayon at handang muli siyang iboto sakaling magkaroon ng panibagong halalan kung saan kwalipikado siyang tumakbo.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang bilang ng boto ay tala ng isang naganap na halalan, hindi permanenteng talaan ng mga tagasuporta.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO BA TALAGA ANG PINATUTUNAYAN NG MILYONG BOTO?
+          </h2>
+
+          <p>
+            Batay sa opisyal na congressional canvass ng May 9, 2022 national elections, nakakuha si Ferdinand Marcos Jr. ng 31,629,783 boto para sa pagkapangulo, habang nakakuha naman si Sara Duterte ng 32,208,417 boto para sa pagkabise presidente.
+          </p>
+
+          <p>
+            Mga aktwal at opisyal na bilang ang mga ito na nagpapatunay sa kanilang natanggap na mandatong elektoral noong halalang iyon.
+          </p>
+
+          <p>
+            Ngunit ang opisyal na bilangan ng boto ay sumasagot lamang sa isang partikular na tanong: ilang botante ang pumili sa kandidato para sa isang posisyon noong halalang iyon?
+          </p>
+
+          <p>
+            Hindi nito direktang sinasagot kung bakit siya pinili ng bawat botante, kung gaano katibay ang kanilang suporta, kung sang-ayon sila sa lahat ng kanyang magiging desisyon, o kung siya pa rin ang kanilang pipiliin sa susunod na pagkakataon.
+          </p>
+
+          <p>
+            Hindi rin nito ipinakikita kung ilan sa mga dating bumoto ang patuloy na sumusuporta, nagbago na ng pananaw o hindi na handang bumoto muli sa kanya.
+          </p>
+
+          <p>
+            Mahalaga ang pagkakaibang ito.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang mandatong elektoral ay nakabatay sa aktwal na pasya ng mga botante sa isang partikular na halalan. Ang kasalukuyang suporta naman ay kailangang masukat batay sa kasalukuyang pananaw ng mamamayan.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI PARE-PAREHO ANG DAHILAN NG PAGBOTO
+          </h2>
+
+          <p>
+            Hindi natin maaaring ipagpalagay na magkakapareho ang dahilan ng milyong Pilipinong bumoto sa isang kandidato.
+          </p>
+
+          <p>
+            May bumoto dahil naniniwala sa kanyang kakayahan at integridad.<br>
+            May bumoto dahil sa kanyang plataporma, karanasan o mga pangako.<br>
+            May bumoto dahil sa kanyang partido, kaalyado o katambal sa halalan.<br>
+            May bumoto dahil nais nilang maipagpatuloy ang mga programa ng nakaraang administrasyon.
+          </p>
+
+          <p>
+            Mayroon ding bumoto hindi dahil lubos silang naniniwala sa kandidato, kundi dahil siya ang nakikita nilang pinakamainam sa mga pagpipiliang mayroon sila noong panahong iyon.
+          </p>
+
+          <p>
+            Sa political science, pinag-aaralan ang mga ganitong salik sa ilalim ng voting behavior — ang pagsusuri kung paano at bakit nagpapasya ang mga botante.
+          </p>
+
+          <p>
+            Hindi lamang ito haka-haka.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Dean Dulay, Allen Hicken, Anil Menon at Ronald Holmes na inilathala sa academic journal na <em>Pacific Affairs</em> noong 2023, sinuri nila ang mga salik na may kaugnayan sa intensiyong bumoto kay Ferdinand Marcos Jr. sa 2022 presidential election gamit ang nationally representative survey data.
+          </p>
+
+          <p>
+            Natuklasan ng mga mananaliksik na kabilang sa malalakas na statistical predictors ng intensiyong bumoto kay Marcos Jr. ang suporta kay Rodrigo Duterte, positibong pananaw sa dating Pangulong Ferdinand Marcos at Martial Law, at pagkakakilanlang etnolingguwistiko.
+          </p>
+
+          <p>
+            Mahalagang linawin na ang mga statistical association na ito ay hindi awtomatikong nagpapatunay ng direktang sanhi ng naging pasya ng bawat botante.
+          </p>
+
+          <p>
+            Ipinakikita ng pag-aaral na ang pagpili sa isang kandidato ay maaaring maiugnay hindi lamang sa kanyang sariling personalidad, kundi maging sa political alliances, kasaysayan at pagkakakilanlan ng mga botante.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi nito sinasabing iisa ang dahilan ng lahat ng bumoto kay Marcos. Sa halip, ipinakikita nitong maraming salik ang maaaring nakapaloob sa isang electoral decision.
+            </p>
+          </blockquote>
+
+          <p>
+            Sa isa pang pag-aaral nina Clarissa David at Erika Fille Legara tungkol sa 2010 Philippine senatorial elections, ginamit ang exit poll data upang suriin kung paano pinagsasama-sama ng mga botante ang kanilang mga pinipiling kandidato.
+          </p>
+
+          <p>
+            Natuklasan nilang may mga pattern sa magkakasamang pagpili sa mga personalidad na kilala sa media at mga miyembro ng national political dynasties.
+          </p>
+
+          <p>
+            Bagama't magkaiba ang sistema ng pagpili ng senador at pangulo, kapwa ipinakikita ng mga pag-aaral na hindi maipapaliwanag ang electoral behavior sa iisang dahilan lamang.
+          </p>
+
+          <p>
+            Kaya kapag nagbago ang political alliance, mga pagpipilian, mga isyu o kalagayang nakaimpluwensiya sa dating pasya ng botante, maaari ring magbago ang kanyang susunod na pasya.
+          </p>
+
+          <p>
+            Ang bawat balidong boto ay may parehong halaga sa bilangan, anuman ang dahilan ng botante.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit ang pagkakapareho ng halaga ng mga boto ay hindi nangangahulugan ng pagkakapareho ng dahilan at antas ng katapatan ng mga bumoto.
+            </p>
+          </blockquote>
+
+          <h2>
+            NAGBABAGO ANG PASYA NG MAMAMAYAN HABANG NANUNUNGKULAN ANG ISANG OPISYAL
+          </h2>
+
+          <p>
+            May mahalagang konsepto sa political science na tinatawag na retrospective voting.
+          </p>
+
+          <p>
+            Tumutukoy ito sa paggamit ng mga botante sa kanilang pagsusuri sa naging performance ng mga nanunungkulan bilang isa sa mga batayan ng kanilang susunod na electoral decision.
+          </p>
+
+          <p>
+            Sa madaling salita, hindi lamang mga pangako at inaasahan bago ang halalan ang maaaring maging batayan ng pagboto. Maaari ring maging batayan ang aktwal na ipinakita at nagawa ng opisyal matapos siyang mahalal.
+          </p>
+
+          <p>
+            Sa kanilang 2013 research review na <em>Retrospective Voting Reconsidered</em>, ipinaliwanag nina Andrew Healy at Neil Malhotra kung paano nakaaapekto ang pananaw ng mga mamamayan sa performance ng pamahalaan sa kanilang electoral decisions.
+          </p>
+
+          <p>
+            Ipinakikita ng kanilang pagsusuri na maaari itong magsilbing mekanismo ng democratic accountability, bagama't hindi palaging tama o ganap na nakabatay sa makatwirang pagsusuri ang pasya ng mga botante. Maaari rin itong maimpluwensiyahan ng maling impormasyon, psychological biases at iba pang salik.
+          </p>
+
+          <p>
+            Maaaring dumami ang mga sumusuporta sa isang opisyal dahil nakita ng mga dating hindi bumoto sa kanya ang kanyang kakayahan, integridad at mahusay na pagtupad sa tungkulin.
+          </p>
+
+          <p>
+            Maaari rin itong mabawasan dahil sa hindi pagtupad sa mga pangako, pagbabago ng political alliance, hindi maayos na pamamahala, napatunayang katiwalian, pang-aabuso sa kapangyarihan o paglabag sa mga pamantayang etikal.
+          </p>
+
+          <p>
+            Mayroon ding mga mananatili sa kanilang dating pasya sa kabila ng mga pagbabago sa political landscape.
+          </p>
+
+          <p>
+            Hindi natin maaaring malaman ang lawak ng mga pagbabagong ito sa pamamagitan lamang ng pagbabalik-tanaw sa resulta ng nakaraang halalan.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang tiwalang ipinagkaloob bago manungkulan ay maaari pang mapagtibay o mabawi dahil sa ipinakitang pagkilos habang nanunungkulan.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAY AKTWAL NA DATOS NA NAGPAPAKITANG NAGBABAGO ANG PANANAW NG PUBLIKO
+          </h2>
+
+          <p>
+            Makikita ito sa historical survey data ng Social Weather Stations o SWS.
+          </p>
+
+          <p>
+            Noong nanunungkulan si dating Pangulong Rodrigo Duterte, naitala ang mga sumusunod niyang net satisfaction ratings:
+          </p>
+
+          <ul>
+            <li>Disyembre 2019: +72</li>
+            <li>Hunyo 2021: +62</li>
+            <li>Setyembre 2021: +52</li>
+            <li>Disyembre 2021: +60</li>
+          </ul>
+
+          <p>
+            Makikita rito na may mga panahong bumaba ang kanyang net satisfaction rating at mayroon ding panahong muli itong tumaas.
+          </p>
+
+          <p>
+            Sa Disyembre 2021 survey, halimbawa, 75% ng mga adult Filipino ang nasiyahan sa kanyang performance, habang 15% ang hindi nasiyahan.
+          </p>
+
+          <p>
+            Kapag ibinawas ang porsiyento ng mga hindi nasiyahan sa porsiyento ng mga nasiyahan, makukuha ang net satisfaction rating na +60.
+          </p>
+
+          <p>
+            Mahalagang linawin na ang net satisfaction rating na +60 ay hindi nangangahulugang 60% ang handang bumoto sa kanya.
+          </p>
+
+          <p>
+            Hindi rin direktang pinatutunayan ng pagbaba ng satisfaction rating na ganoon din karami ang nawala niyang botante, o ng pagtaas nito na ganoon din karami ang nadagdag na handang bumoto sa kanya.
+          </p>
+
+          <p>
+            Ang sinusukat dito ay kasiyahan ng publiko sa kanyang performance, hindi intensiyong bumoto.
+          </p>
+
+          <p>
+            Hindi rin sapat ang magkakasunod na survey ratings upang matukoy kung sino mismo sa mga dating sumusuporta ang nagbago ng pananaw.
+          </p>
+
+          <p>
+            Gayunman, malinaw na ipinakikita ng mga datos na maaaring magbago ang pagsusuri ng publiko sa iisang opisyal habang nanunungkulan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi permanente ang antas ng public sentiment.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI RIN PAREHO ANG MGA BOTANTE SA BAWAT HALALAN
+          </h2>
+
+          <p>
+            Bukod sa posibilidad na magbago ang pasya ng isang botante, nagbabago rin ang mismong bilang at komposisyon ng mga mamamayang maaaring lumahok sa halalan.
+          </p>
+
+          <p>
+            Batay sa opisyal na datos ng Commission on Elections, ganito ang bilang ng mga rehistradong botante sa loob ng Pilipinas sa mga sumusunod na national and local elections:
+          </p>
+
+          <ul>
+            <li>2016 — 54,363,844</li>
+            <li>2019 — 61,843,771</li>
+            <li>2022 — 65,831,806</li>
+            <li>2025 — 68,431,965</li>
+          </ul>
+
+          <p>
+            Mula 2022 hanggang 2025 lamang, mahigit 2.6 milyon na ang netong nadagdag sa bilang ng mga rehistradong botante sa loob ng bansa.
+          </p>
+
+          <p>
+            Hindi pa kasama rito ang hiwalay na bilang ng mga rehistradong overseas voters.
+          </p>
+
+          <p>
+            Ang pagdami ng mga rehistradong botante ay hindi nangangahulugang awtomatikong may 2.6 milyong nadagdag na tagasuporta ang sinumang kandidato.
+          </p>
+
+          <p>
+            Nagbabago ang electorate o kabuuang pangkat ng mga botante dahil may mga bagong nasa legal na edad para bumoto, may mga bagong nagpaparehistro, may mga namamatay, may mga nade-deactivate ang registration at may mga muling nagiging aktibong botante.
+          </p>
+
+          <p>
+            Mayroon ding mga rehistradong botante na hindi lumahok sa nakaraang halalan ngunit maaaring lumahok sa susunod.
+          </p>
+
+          <p>
+            Makikita rin ang ganitong pagbabago sa ibang demokratikong bansa.
+          </p>
+
+          <p>
+            Sa isang pag-aaral ng Pew Research Center na inilathala noong 2021, natuklasang humigit-kumulang 25% ng mga bumoto sa 2020 United States presidential election ay hindi bumoto noong 2016.
+          </p>
+
+          <p>
+            Gumamit ang mga mananaliksik ng survey panel at mga opisyal na turnout records upang masuri ang pagbabago at pagpapatuloy ng electoral participation.
+          </p>
+
+          <p>
+            Hindi nangangahulugang pareho ang proporsiyong ito sa Pilipinas. Ngunit isa itong aktwal na halimbawa kung paano maaaring magbago ang mga mamamayang lumalahok sa magkasunod na halalan.
+          </p>
+
+          <blockquote>
+            <p>
+              Samakatuwid, hindi lamang ang pasya ng mga botante ang maaaring magbago. Nagbabago rin kung sino-sino ang aktwal na bumoboto.
+            </p>
+          </blockquote>
+
+                            <h2>
+            KAHIT PAREHO ANG BILANG NG BOTO, HINDI NANGANGAHULUGANG PAREHO ANG MGA BUMOTO
+          </h2>
+
+          <p>
+            Ipagpalagay nating nakakuha ang isang kandidato ng 30 milyong boto sa isang halalan.
+          </p>
+
+          <p>
+            Sa sumunod na halalan, nakakuha siyang muli ng 30 milyong boto.
+          </p>
+
+          <p>
+            Maaari nating sabihing pareho ang kabuuang bilang ng botong natanggap niya. Ngunit maaari ba nating sabihing sila pa rin ang parehong 30 milyong mamamayan?
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi agad.
+            </p>
+          </blockquote>
+
+          <p>
+            Halimbawa, maaaring 20 milyon sa mga dating bumoto ang muling pumili sa kanya, habang 10 milyon ang hindi na bumoto sa kanya.
+          </p>
+
+          <p>
+            Ngunit maaaring mayroon din siyang 10 milyong bagong botante na pumili sa kanya.
+          </p>
+
+          <p>
+            Sa ganitong hypothetical na sitwasyon, pareho pa rin ang kabuuang 30 milyong boto, ngunit nagbago na ang komposisyon ng kanyang electoral support.
+          </p>
+
+          <p>
+            Posible ring tumaas ang kabuuang boto ng isang kandidato kahit may mga dating tagasuportang nawala, kung mas marami ang bagong pumili sa kanya.<br>
+            Posible ring bumaba ang kabuuang boto kahit may mga bagong sumusuporta, kung mas marami ang dating bumoto na hindi na muling pumili sa kanya.
+          </p>
+
+          <p>
+            Mahalaga ring tingnan ang kabuuang bilang ng mga balidong boto.
+          </p>
+
+          <p>
+            Halimbawa, ang 30 milyong boto mula sa 50 milyong balidong boto ay katumbas ng 60%.
+          </p>
+
+          <p>
+            Ngunit ang parehong 30 milyong boto mula sa 60 milyong balidong boto ay katumbas na lamang ng 50%.
+          </p>
+
+          <p>
+            Pareho ang bilang ng botong natanggap, ngunit magkaiba na ang bahagi nito sa kabuuang boto o vote share.
+          </p>
+
+          <blockquote>
+            <p>
+              Kaya hindi sapat na tingnan lamang ang kabuuang bilang.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi nito awtomatikong ipinakikita ang pagpapatuloy ng katapatan ng mga dating botante, pagbabago sa komposisyon ng mga sumusuporta o relatibong lakas ng electoral support.
+          </p>
+
+          <h2>
+            HINDI MAGKAKATUMBAS ANG BOTO, APPROVAL, TRUST AT VOTING INTENTION
+          </h2>
+
+          <p>
+            Madalas ding nagkakaroon ng maling interpretasyon dahil ginagamit ang salitang suporta para sa magkakaibang uri ng datos.
+          </p>
+
+          <p>
+            Ang election result ay aktwal na bilang ng mga botong natanggap ng isang kandidato sa isang naganap na halalan.<br>
+            Ang approval rating ay sumusukat sa antas ng pagsang-ayon ng publiko sa performance ng isang opisyal.<br>
+            Ang satisfaction rating ay sumusukat kung gaano karami ang nasisiyahan o hindi nasisiyahan sa kanyang pagganap sa tungkulin.<br>
+            Ang trust rating ay sumusukat sa antas ng pagtitiwala ng mga respondent sa isang personalidad o institusyon.<br>
+            Ang voting intention naman ay sumusukat sa ipinahahayag na intensiyon ng mga botante kung sino ang kanilang pipiliin batay sa mga pagpipilian at kalagayang umiiral noong isinagawa ang survey.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkakaugnay ang mga ito, ngunit hindi sila magkakatumbas.
+            </p>
+          </blockquote>
+
+          <p>
+            Maaaring nasisiyahan ang isang mamamayan sa performance ng isang opisyal ngunit may ibang kandidatong nais niyang iboto sa susunod na halalan.<br>
+            Maaari ring hindi siya nasisiyahan sa ilang desisyon ng opisyal ngunit siya pa rin ang kanyang piliin dahil sa paghahambing sa ibang kandidato.<br>
+            Maaari ding mataas ang tiwala niya sa isang personalidad ngunit hindi ito ang nais niyang mahalal sa isang partikular na posisyon.
+          </p>
+
+          <p>
+            Kaya kapag may nagsasabing milyong Pilipino pa rin ang sumusuporta sa isang politiko, mahalagang malinaw kung ano ang ibig niyang sabihin.
+          </p>
+
+          <blockquote>
+            <p>
+              Dating bumoto ba?<br>
+              Kasalukuyang nagtitiwala?<br>
+              Nasiyahan sa performance?<br>
+              O handang bumoto muli?
+            </p>
+          </blockquote>
+
+          <p>
+            Magkakaibang tanong ang mga ito na nangangailangan ng angkop at magkakaibang ebidensya.
+          </p>
+
+          <h2>
+            ANONG EBIDENSYA ANG KAILANGAN UPANG MALAMAN ANG KASALUKUYANG SUPORTA?
+          </h2>
+
+          <p>
+            Kung ang nais nating malaman ay ang opisyal na resulta ng nakaraang halalan, sapat ang opisyal na election returns at canvass.
+          </p>
+
+          <p>
+            Ngunit kung nais nating malaman ang kasalukuyang pananaw ng publiko, kailangan natin ng kasalukuyan at maayos na isinagawang public opinion surveys.
+          </p>
+
+          <p>
+            Kung ang nais malaman ay kung sino ang posibleng piliin ng mga botante sa isang susunod na halalan, mas angkop ang voting preference surveys.
+          </p>
+
+          <p>
+            Mahalagang suriin ang petsa ng survey, mga respondent na kinakatawan nito, paraan ng pagpili sa kanila, eksaktong tanong na ginamit, mga kandidatong kasama sa pagpipilian at margin of error.
+          </p>
+
+          <p>
+            Halimbawa, sa nationwide pre-election survey ng Pulse Asia noong Abril 16–21, 2022, gumamit ito ng 2,400 respondent na rehistradong botante at malamang na lumahok sa naturang halalan.
+          </p>
+
+          <p>
+            May iniulat itong national sampling margin of error na ±2 percentage points sa 95% confidence level.
+          </p>
+
+          <p>
+            Nangangahulugan itong statistical estimate ang ibinibigay ng survey, hindi eksaktong bilang ng lahat ng botanteng tiyak na pipili sa isang kandidato.
+          </p>
+
+          <p>
+            Hindi rin lahat ng maliit na pagtaas o pagbaba ng survey rating ay sapat nang ebidensya ng makabuluhang pagbabago.
+          </p>
+
+          <p>
+            Kung ang nais naman nating malaman ay kung ilan sa mga dating bumoto ang nanatili, lumipat o nagbago ng pasya, mas angkop ang longitudinal o panel studies na sumusubaybay sa mga parehong respondent sa magkakaibang panahon.
+          </p>
+
+          <p>
+            Hindi ito direktang matutukoy sa simpleng paghahambing ng dalawang kabuuang election result o dalawang survey rating.
+          </p>
+
+          <p>
+            Hindi rin sapat na ebidensya ng pambansang suporta ang dami ng likes, shares, comments, dumalo sa isang pagtitipon o mga taong aktibong nagpapahayag ng suporta sa social media.
+          </p>
+
+          <p>
+            Hindi awtomatikong kinakatawan ng mga ito ang buong electorate.
+          </p>
+
+          <p>
+            Gayunman, maging ang maayos na voting preference survey ay hindi garantiya ng aktwal na magiging resulta ng halalan. Maaari pang magbago ang mga pagpipilian, isyu, political alliances, pananaw at aktwal na paglahok ng mga botante.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang survey ay pagtataya ng pananaw sa isang partikular na panahon. Ang halalan ang nagtatala ng aktwal na pasya ng mga lumahok dito.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG MANDATONG ELEKTORAL AY HINDI EKSEMPSIYON SA PANANAGUTAN
+          </h2>
+
+          <p>
+            May isa pang mahalagang usapin na hindi dapat mawala sa ganitong diskusyon.
+          </p>
+
+          <p>
+            Ang pagkakaroon ng milyong boto ay hindi nagbibigay sa isang halal na opisyal ng karapatang umiwas sa public scrutiny o sa mga legal na mekanismo ng pananagutan.
+          </p>
+
+          <p>
+            Sa Article II, Section 1 ng 1987 Philippine Constitution, malinaw na ang soberanya ay nasa mamamayan at sa kanila nagmumula ang kapangyarihan ng pamahalaan.
+          </p>
+
+          <p>
+            Pinoprotektahan naman ng Article III, Section 4 ang kalayaan sa pagpapahayag, habang kinikilala ng Article V, Section 1 ang karapatang bumoto ng mga mamamayang nakatutugon sa mga itinakdang kwalipikasyon.
+          </p>
+
+          <p>
+            Higit sa lahat, nakasaad sa Article XI, Section 1:
+          </p>
+
+          <blockquote>
+            <p>
+              Public office is a public trust.
+            </p>
+          </blockquote>
+
+          <p>
+            May tungkulin ang mga pampublikong opisyal na managot sa mamamayan at gampanan ang kanilang responsibilidad nang may integridad, katapatan at kahusayan.
+          </p>
+
+          <p>
+            Walang itinatakdang mas maluwag na pamantayan ng pananagutan batay sa dami ng botong natanggap ng isang opisyal.
+          </p>
+
+          <p>
+            Ang pagkakaroon ng popular na suporta ay hindi kapalit ng ebidensya sa isang legal na usapin. Hindi rin ito awtomatikong depensa laban sa pananagutang itinatakda ng batas.
+          </p>
+
+          <p>
+            Kasabay nito, ang pagkawala o pagbaba ng popular na suporta ay hindi rin awtomatikong legal na batayan upang alisin sa posisyon ang isang opisyal.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang legal na pagpapanagot ay kailangang nakabatay sa naaangkop na batas, sapat na ebidensya at wastong proseso.
+            </p>
+          </blockquote>
+
+          <p>
+            Magkaiba ang usapin ng popularidad at legal na pananagutan.
+          </p>
+
+          <p>
+            Ang paggalang sa lehitimong resulta ng halalan ay hindi nangangahulugang kailangang sumang-ayon ang mamamayan sa lahat ng desisyon ng kanilang inihalal.
+          </p>
+
+          <p>
+            Hindi rin awtomatikong pagbalewala sa milyong bumoto ang lehitimong pagpuna, pagsisiyasat at legal na pagpapanagot sa isang halal na opisyal.
+          </p>
+
+          <h2>
+            ANG BOTO AY HINDI PANGAKO NG PERMANENTENG KATAPATAN
+          </h2>
+
+          <p>
+            Hindi natin dapat maliitin ang milyong mamamayang bumoto sa isang kandidato.
+          </p>
+
+          <p>
+            Ngunit hindi rin natin dapat ipagpalagay na ang milyong mamamayang iyon ay wala nang sariling kakayahang muling magsuri, magbago ng pananaw o gumawa ng panibagong pasya.
+          </p>
+
+          <p>
+            Ang isang dating tagasuporta ay maaaring manatiling tagasuporta, maaaring magbago ng pananaw, o maaaring pumuna sa ilang pagkilos ng opisyal nang hindi kinakailangang talikuran ang lahat ng dati niyang pinaniniwalaan.
+          </p>
+
+          <p>
+            Ganoon din ang isang dating kritiko. Maaari siyang magkaroon ng mas positibong pananaw batay sa mga bagong impormasyon at aktwal na performance ng opisyal.
+          </p>
+
+          <p>
+            Hindi makatuwirang ipagpalagay na nabawasan na ang suporta sa isang politiko dahil lamang sa ating personal na pananaw sa kanya.
+          </p>
+
+          <p>
+            Ngunit hindi rin makatuwirang ipagpalagay na nananatili itong pareho dahil lamang sa dami ng botong natanggap niya sa nakaraang halalan.
+          </p>
+
+          <blockquote>
+            <p>
+              Parehong nangangailangan ng ebidensya ang dalawang pahayag.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang nakaraang resulta ng halalan ay isang historical fact.<br>
+            Ang kasalukuyang suporta ng mamamayan ay isang usaping kailangang masukat at mapatunayan.<br>
+            Ang magiging resulta ng susunod na halalan ay hindi pa tiyak.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi maaaring gamitin ang katotohanan ng una bilang awtomatikong patunay ng ikalawa at kasiguruhan ng ikatlo.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang resulta ng nakaraan ay batayan ng pagsusuri, hindi kasiguruhan ng magiging resulta sa hinaharap.
+          </p>
+
+          <p>
+            Ang demokrasya ay hindi lamang pagkilala sa karapatan ng mamamayang pumili ng kanilang pinuno. Pagkilala rin ito sa kanilang karapatang muling suriin ang kanilang naging pagpili, nang hindi ipinagpapalagay na permanente na ang kanilang dating pasya.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang boto ay pagkakaloob ng mandato — hindi pangako ng habambuhay na katapatan.
+            </p>
+          </blockquote>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA SANGGUNIAN
+          </h2>
+
+          <ul class="sources-list">
+
+            <li>
+              Congress of the Philippines (2022). <em>Official Congressional Canvass of Votes for Presidential and Vice-Presidential Candidates.</em>
+              <a
+                href="https://www.congress.gov.ph/index.php/media/photojournal/3001"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.congress.gov.ph/index.php/media/photojournal/3001
+              </a>
+            </li>
+
+            <li>
+              Commission on Elections. <em>Comparative Statistics on Registered Voters, Voters Who Actually Voted, and Voters' Turnout, 1992–2022 National and Local Elections.</em>
+              <a
+                href="https://www.comelec.gov.ph/php-tpls-attachments/2022NLE/Statistics/Comperative_Stats_1992_2002_NLE.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.comelec.gov.ph/php-tpls-attachments/2022NLE/Statistics/Comperative_Stats_1992_2002_NLE.pdf
+              </a>
+            </li>
+
+            <li>
+              Commission on Elections (2025). <em>Number of Registered Voters, Voters Who Actually Voted and Voters' Turnout by Sex and Age Bracket.</em>
+              <a
+                href="https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/Statistics/2025_NLE_RVVAV_BY_SEX_AGE_112525.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/Statistics/2025_NLE_RVVAV_BY_SEX_AGE_112525.pdf
+              </a>
+            </li>
+
+            <li>
+              Dulay, D. C., Hicken, A., Menon, A., &amp; Holmes, R. D. (2023). <em>Continuity, History, and Identity: Why Bongbong Marcos Won the 2022 Philippine Presidential Election.</em> Pacific Affairs, 96(1), 85–104.
+              <a
+                href="https://doi.org/10.5509/202396185"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.5509/202396185
+              </a>
+            </li>
+
+            <li>
+              David, C. C., &amp; Legara, E. F. (2017). <em>How Voters Combine Candidates on the Ballot: The Case of the Philippine Senatorial Elections.</em> International Journal of Public Opinion Research.
+              <a
+                href="https://doi.org/10.1093/ijpor/edv041"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1093/ijpor/edv041
+              </a>
+            </li>
+
+            <li>
+              Healy, A., &amp; Malhotra, N. (2013). <em>Retrospective Voting Reconsidered.</em> Annual Review of Political Science, 16, 285–306.
+              <a
+                href="https://doi.org/10.1146/annurev-polisci-032211-212920"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1146/annurev-polisci-032211-212920
+              </a>
+            </li>
+
+            <li>
+              Social Weather Stations (2020). <em>Fourth Quarter 2019 Social Weather Survey: President Duterte's Net Satisfaction Rating.</em>
+              <a
+                href="https://sws.org.ph/social-weather-report-fourth-quarter-2019-social-weather-survey-pres-dutertes-net-satisfaction-at-new-record-excellent-72/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sws.org.ph/social-weather-report-fourth-quarter-2019-social-weather-survey-pres-dutertes-net-satisfaction-at-new-record-excellent-72/
+              </a>
+            </li>
+
+            <li>
+              Social Weather Stations (2022). <em>Fourth Quarter 2021 Social Weather Survey: President Duterte's Net Satisfaction Rating.</em> February 8, 2022.
+              <a
+                href="https://www.sws.org.ph/downloads/media_release/pr20220208%20-%20SWR2021-IV%20Satisfaction%20with%20the%20President%20%28media%20release%29.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.sws.org.ph/downloads/media_release/pr20220208%20-%20SWR2021-IV%20Satisfaction%20with%20the%20President%20%28media%20release%29.pdf
+              </a>
+            </li>
+
+            <li>
+              Pew Research Center (2021). <em>Behind Biden's 2020 Victory: An Examination of the 2020 Electorate.</em>
+              <a
+                href="https://www.pewresearch.org/politics/2021/06/30/behind-bidens-2020-victory/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.pewresearch.org/politics/2021/06/30/behind-bidens-2020-victory/
+              </a>
+            </li>
+
+            <li>
+              Pulse Asia Research (2022). <em>April 2022 Nationwide Survey on the May 2022 Elections.</em>
+              <a
+                href="https://pulseasia.ph/updates/april-2022-nationwide-survey-on-the-may-2022-elections/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pulseasia.ph/updates/april-2022-nationwide-survey-on-the-may-2022-elections/
+              </a>
+            </li>
+
+            <li>
+              1987 Philippine Constitution. Article II, Section 1; Article III, Section 4; Article V, Section 1; Article XI, Section 1.
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
