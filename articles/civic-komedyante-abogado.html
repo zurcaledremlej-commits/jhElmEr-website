@@ -1,1 +1,2620 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="KOMEDYANTE ANG IPINALIT SA ABOGADO—GANYAN LANG BA KAKITID ANG SUKATAN MO? Isang fact-based na Civic Explainer tungkol sa public service records nina Tito Sotto at Sara Duterte, occupational bias, legislative at executive experience, constitutional succession, political loyalty, performance, integridad at public accountability."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-komedyante-abogado.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-komedyante-abogado.html"
+  >
+
+  <title>KOMEDYANTE ANG IPINALIT SA ABOGADO—GANYAN LANG BA KAKITID ANG SUKATAN MO? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          KOMEDYANTE ANG IPINALIT SA ABOGADO—GANYAN LANG BA KAKITID ANG SUKATAN MO?
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-komedyante-abogado.png"
+            alt="Simbolikong visual ng comedy mask at Bachelor of Laws diploma sa ibabaw ng mga legislative journals, government reports, policy documents, voting records, administrative files at accountability records, na may magnifying glass bilang representasyon ng mapanuring pagsusuri sa public service track record, performance, integridad at pananagutan sa halip na paghuhusga batay lamang sa dating propesyon."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            Madaling husgahan ang isang tao batay sa kanyang dating propesyon. Mas matrabaho ang balikan ang kanyang mga nagawa, suriin ang kanyang mga desisyon, kilalanin ang kanyang mga kontribusyon at timbangin ang kanyang mga pagkakamali.
+          </p>
+
+          <p>
+            Ngunit hindi ba't iyon mismo ang responsibilidad ng isang mapanuring mamamayan?
+          </p>
+
+          <p>
+            Makatuwirang kuwestiyunin ang kakayahan ng isang komedyanteng bagong pasok sa politika. Ngunit kung makalipas ang ilang dekada ay ang pagiging komedyante pa rin niya ang pangunahing batayan ng iyong paghuhusga, isinasaalang-alang mo ba ang kanyang naging performance o nananatili lamang ang iyong unang impresyon tungkol sa kanya?
+          </p>
+
+          <p>
+            Kung ang isang komedyante ay pumasok sa politika halos apat na dekada na ang nakalilipas, naglingkod sa iba't ibang kapasidad sa gobyerno, limang beses nahalal na senador, nakapag-akda at kapwa nakapag-akda ng daan-daang panukalang batas at ilang ulit na pinagkatiwalaang mamuno sa Senado, sapat pa rin bang argumento laban sa kanyang kakayahan ang pagiging komedyante niya?
+          </p>
+
+          <p>
+            Sa kabilang banda, kung ang isang abogado ay pumasok sa politika, sapat na ba ang kanyang propesyon upang masabing mahusay siyang lingkod-bayan, anuman ang kanyang naging performance sa gobyerno?
+          </p>
+
+          <p>
+            Kasunod ng pagkakatanggal ni Sara Duterte sa pagka-Bise Presidente noong Disyembre 17, 2026, nominasyon ni Pangulong Ferdinand Marcos Jr. kay Vicente “Tito” Sotto III noong Disyembre 21, pagkakumpirma ng dalawang kapulungan ng Kongreso noong Disyembre 23, at panunumpa ni Sotto bilang ika-16 na Bise Presidente ng Pilipinas noong Disyembre 24, isa sa mga argumentong ginagamit sa pampublikong diskurso ay:
+          </p>
+
+          <blockquote>
+            <p>
+              KOMEDYANTE ANG IPINALIT SA ABOGADO.
+            </p>
+          </blockquote>
+
+          <p>
+            Madaling sabihin. Madaling tandaan. Ngunit sapat ba itong batayan ng isang makabuluhang pagsusuri?
+          </p>
+
+          <p>
+            Ang usaping ito ay higit pa sa paghahambing ng dalawang personalidad. Nagbubukas ito ng mas malalim na tanong tungkol sa ating kultura ng paghuhusga sa mga lingkod-bayan.
+          </p>
+
+          <blockquote>
+            <p>
+              Kung ang dating propesyon ang sapat nang sukatan ng kakayahan ng isang lingkod-bayan, para saan pa ang lahat ng taon ng kanyang paglilingkod, mga natutuhan, nagawa, desisyon at pagkakamali habang nasa gobyerno?
+            </p>
+          </blockquote>
+
+          <h2>
+            MAKATUWIRANG KUWESTIYUNIN ANG KAKAYAHAN NG MGA BAGUHAN SA POLITIKA
+          </h2>
+
+          <p>
+            Hindi naman likas na mali ang pagkuwestiyon sa kakayahan ng isang artista, komedyante, atleta, social media personality o sinumang sikat na personalidad na gustong pumasok sa politika.
+          </p>
+
+          <p>
+            Ang kasikatan ay hindi katumbas ng kaalaman sa pamamahala.<br>
+            Ang husay sa pagpapatawa ay hindi awtomatikong katumbas ng husay sa paggawa ng batas.<br>
+            Ang dami ng tagahanga ay hindi patunay ng kakayahang pangasiwaan ang pondo ng bayan, bumuo ng mga pampublikong polisiya o harapin ang komplikadong mga suliranin ng bansa.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Clarissa C. David at Jenna Mae L. Atun na <em>Celebrity Politics: Correlates of Voting for Celebrities in Philippine Presidential Elections</em> noong 2015, sinuri nila ang mga salik na may kaugnayan sa pagpili ng mga Pilipinong botante sa mga kandidatong mula sa entertainment at media.
+          </p>
+
+          <p>
+            Sa kanilang kasunod na pananaliksik noong 2016, sinuri naman ang tatlong siklo ng halalan sa Senado at ang papel ng name recall, edukasyon, socioeconomic status, media exposure at iba pang salik sa pagpili ng mga celebrity at political dynasty candidates.
+          </p>
+
+          <p>
+            Mahalagang salik ang <strong>name recall</strong> o pagiging pamilyar ng pangalan sa isang halalan kung saan maraming kandidato ang kailangang kilalanin at pagpilian ng mga botante.
+          </p>
+
+          <p>
+            May kalamangan ang mga personalidad na matagal nang napapanood, naririnig at nakikilala ng publiko, lalo na kung limitado ang impormasyong mayroon ang mga botante tungkol sa ibang kandidato.
+          </p>
+
+          <blockquote>
+            <p>
+              Ngunit ang pagiging pamilyar ng pangalan ay hindi katumbas ng pagiging kwalipikado o mahusay sa pamamahala.
+            </p>
+          </blockquote>
+
+          <p>
+            Kaya noong unang pumasok si Tito Sotto sa serbisyo publiko noong 1988 bilang Vice Mayor ng Quezon City, makatuwirang itanong kung mayroon siyang sapat na paghahanda para sa kanyang bagong tungkulin.
+          </p>
+
+          <p>
+            Ang ganitong pagkuwestiyon ay bahagi ng responsableng pagsusuri sa sinumang baguhan sa politika.
+          </p>
+
+          <p>
+            Ngunit may malaking pagkakaiba ang pagsusuri sa isang baguhan at ang pagsusuri sa isang opisyal na mayroon nang ilang dekada ng aktuwal na karanasan sa gobyerno.
+          </p>
+
+          <p>
+            Sa baguhan, malaking bahagi ng sinusuri natin ay ang kanyang potensiyal, paghahanda at dating karanasan.<br>
+            Sa matagal nang lingkod-bayan, mayroon na tayong konkretong rekord ng kanyang pagganap sa mismong trabahong pinag-uusapan.
+          </p>
+
+          <blockquote>
+            <p>
+              Habang nadaragdagan ang aktuwal na ebidensiya tungkol sa performance ng isang tao, dapat ding umusad ang paraan ng ating pagsusuri sa kanya.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANO BA ANG AKTUWAL NA TRACK RECORD NI TITO SOTTO?
+          </h2>
+
+          <p>
+            Hindi haka-haka ang kanyang karanasan sa serbisyo publiko. May mga posisyon, termino, legislative records at mga batas na maaaring suriin ng mamamayan.
+          </p>
+
+          <ul>
+            <li>Vice Mayor ng Quezon City mula 1988 hanggang 1992.</li>
+            <li>Unang nahalal bilang senador noong 1992 at muling nahalal noong 1998, 2010, 2016 at 2025.</li>
+            <li>Apat na nakumpletong termino sa Senado at isang ikalimang termino na sinimulan noong 2025, ngunit hindi na nakumpleto dahil sa kanyang paglipat sa pagka-Bise Presidente.</li>
+            <li>Mahigit 25 taong pinagsama-samang karanasan bilang senador.</li>
+            <li>Chairman ng Dangerous Drugs Board mula Hulyo 2008 hanggang Nobyembre 2009.</li>
+            <li>Nagsilbi bilang Senate Majority Leader sa iba't ibang Kongreso.</li>
+            <li>Nagsilbi bilang Senate Minority Leader.</li>
+            <li>Tatlong beses nahalal bilang Senate President—noong 2018, 2019 at 2025.</li>
+            <li>Dalawang magkahiwalay na panahon ng pamumuno bilang Senate President: mula 2018 hanggang 2022 at mula Setyembre 8, 2025 hanggang Mayo 11, 2026.</li>
+            <li>Nagsilbi bilang Senate President Pro Tempore mula Hunyo 17, 2026 bago ang kanyang paglipat sa pagka-Bise Presidente.</li>
+          </ul>
+
+          <p>
+            Ang kanyang political career ay nagsimula halos apat na dekada na ang nakalilipas, ngunit hindi nangangahulugang tuloy-tuloy siyang humawak ng pampublikong posisyon sa buong panahong iyon.
+          </p>
+
+          <p>
+            <strong>Hindi rin lamang mga titulo ang mga posisyong kanyang hinawakan.</strong>
+          </p>
+
+          <p>
+            Ang <strong>Senate President</strong> ang namumuno sa mga sesyon ng Senado, nangangasiwa sa pagpapatakbo ng institusyon at gumaganap ng mahahalagang tungkuling itinakda ng Konstitusyon at Senate Rules.<br>
+            Ang <strong>Majority Leader</strong> ay may malaking papel sa pag-oorganisa ng legislative agenda, pagkakasunod-sunod ng mga usaping tinatalakay sa plenaryo at koordinasyon ng majority bloc.<br>
+            Ang <strong>Minority Leader</strong> naman ang pangunahing kinatawan ng minority bloc sa mga deliberasyon, debate at iba pang usaping may kaugnayan sa legislative agenda at pamamahala ng Senado.<br>
+            Ang <strong>Senate President Pro Tempore</strong> ay maaaring gumanap bilang presiding officer kapag wala ang Senate President.
+          </p>
+
+          <p>
+            Magkakaiba ang mga responsibilidad na ito. Hindi lamang paggawa ng batas ang kinakailangan kundi pag-unawa sa legislative procedures, parliamentary rules, institutional leadership, negosasyon at pakikipag-ugnayan sa mga mambabatas na may magkakaibang interes at paninindigan.
+          </p>
+
+          <p>
+            Ang pagkakahalal sa mga posisyong ito ay nagpapakita ng lawak ng kanyang naging institutional experience, bagaman hindi ito awtomatikong patunay ng kahusayan, integridad o suporta ng buong mamamayan.
+          </p>
+
+          <h2>
+            ANO ANG KANYANG NAGING KONTRIBUSYON SA PAGGAWA NG BATAS?
+          </h2>
+
+          <p>
+            Batay sa ulat ng Philippine Daily Inquirer noong Setyembre 8, 2025, nakapag-akda at kapwa nakapag-akda si Sotto ng kabuuang <strong>873 panukalang batas</strong> sa kanyang mga naunang panahon ng paglilingkod sa Senado, kung saan <strong>259 ang naiulat na naging batas.</strong>
+          </p>
+
+          <p>
+            Ito ay legislative tally na iniulat ng nasabing sanggunian, hindi pa kumpletong bilang hanggang sa kanyang paglipat sa pagka-Bise Presidente noong Disyembre 2026.
+          </p>
+
+          <p>
+            Kabilang sa mga batas na iniulat sa kanyang legislative record ang mga sumusunod:
+          </p>
+
+          <h3>
+            COMPREHENSIVE DANGEROUS DRUGS ACT OF 2002 (RA 9165)
+          </h3>
+
+          <p>
+            Nagtatag ng mas malawak na legal na balangkas para sa drug prevention, enforcement, treatment at rehabilitation, kabilang ang pagtatatag ng Philippine Drug Enforcement Agency o PDEA.
+          </p>
+
+          <h3>
+            ANTI-HAZING ACT OF 2018 (RA 11053)
+          </h3>
+
+          <p>
+            Nagpalakas sa mga pagbabawal at parusa laban sa hazing at nagtakda ng mas mahigpit na regulasyon at pananagutan sa initiation activities ng mga fraternity, sorority at iba pang organisasyon.
+          </p>
+
+          <h3>
+            DOKTOR PARA SA BAYAN ACT (RA 11509)
+          </h3>
+
+          <p>
+            Nagtatag ng medical scholarship at return service program upang makatulong sa pagpaparami ng mga doktor, lalo na sa mga lugar na limitado ang access sa serbisyong medikal.
+          </p>
+
+          <p>
+            Mayroon ding mga batas kung saan dokumentado ang iba pang uri ng kanyang legislative participation.
+          </p>
+
+          <h3>
+            MENTAL HEALTH ACT (RA 11036)
+          </h3>
+
+          <p>
+            Nagtatag ng pambansang polisiya para sa mental health, pagpapalawak ng access sa mental health services at proteksiyon sa mga karapatan ng mga taong nangangailangan ng naturang serbisyo.
+          </p>
+
+          <p>
+            Makikita sa legislative history ng Senate Bill No. 1354 ang co-sponsorship speech ni Sotto noong Marso 1, 2017.
+          </p>
+
+          <h3>
+            UNIVERSAL HEALTH CARE ACT (RA 11223)
+          </h3>
+
+          <p>
+            Naglalayong mapalawak ang access ng mga Pilipino sa serbisyong pangkalusugan at magbigay ng mas malaking proteksiyong pinansiyal laban sa gastusing medikal.
+          </p>
+
+          <p>
+            Kabilang dito ang awtomatikong pagsasama ng mga mamamayang Pilipino sa National Health Insurance Program.
+          </p>
+
+          <p>
+            Makikita rin sa legislative history ng Senate Bill No. 1896 ang kanyang participation sa deliberations, kabilang ang mga usaping isinaalang-alang sa pagbuo ng mga susog sa panukala.
+          </p>
+
+          <p>
+            Mahalaga ring isaalang-alang ang mga batas na naipasa sa panahon ng kanyang pamumuno bilang Senate President, kabilang ang institutionalization ng Pantawid Pamilyang Pilipino Program o 4Ps sa ilalim ng RA 11310 at mga emergency measures noong COVID-19 pandemic, tulad ng Bayanihan to Heal as One Act o RA 11469.
+          </p>
+
+          <p>
+            <strong>Magkakaiba ang pagiging author, co-author, sponsor, participant sa deliberations at presiding officer noong naipasa ang isang batas.</strong>
+          </p>
+
+          <p>
+            Hindi dapat ipaghalo ang mga ito o ipagkaloob sa isang personalidad lamang ang buong kredito para sa isang batas na dumaan sa kolektibong proseso ng Kongreso.<br>
+            Hindi rin nangangahulugang dahil maganda ang layunin ng isang batas ay awtomatikong matagumpay na ang implementasyon nito.
+          </p>
+
+          <p>
+            Kailangan pa ring suriin kung epektibo ang pagpapatupad, sapat ang pondo, naaabot ang mga benepisyaryo, napoprotektahan ang mga karapatan at natutugunan ang problemang layunin nitong solusyunan.
+          </p>
+
+          <p>
+            Ngunit ang mga ito ay konkretong dokumento at rekord na maaaring pagbatayan ng pagsusuri.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi na kailangang manghula kung mayroon siyang naging karanasan sa paggawa ng batas. Ang mas mahalagang tanong ay kung ano ang kalidad, kabuluhan at naging epekto ng kanyang mga kontribusyon.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG KARANASAN AY ISANG URI NG EDUKASYON
+          </h2>
+
+          <p>
+            May mga kaalamang nakukuha sa paaralan.<br>
+            May mga kasanayang natututuhan sa isang propesyon.
+          </p>
+
+          <p>
+            Mayroon ding mga aral na nakukuha sa aktuwal na pagganap sa isang tungkulin.
+          </p>
+
+          <p>
+            Sa loob ng mahabang panahon sa Senado, nakasama ni Sotto sa institusyon ang mga mambabatas tulad nina Miriam Defensor Santiago, Aquilino “Nene” Pimentel Jr. at Joker Arroyo, na nagkaroon ng kani-kanilang mahahalagang kontribusyon sa legislative debates, constitutional discourse, public accountability at iba pang pambansang usapin.
+          </p>
+
+          <p>
+            Naranasan din niyang maging bahagi ng iba't ibang Kongreso, administrasyon, budget deliberations, legislative inquiries, impeachment proceedings at mga pagbabago sa pamunuan at political dynamics ng Senado.
+          </p>
+
+          <p>
+            Hindi lahat ng ganitong institutional knowledge ay nakukuha sa loob ng isang silid-aralan.
+          </p>
+
+          <p>
+            Sa isang meta-analysis nina Miguel A. Quiñones, J. Kevin Ford at Mark S. Teachout noong 1995, sinuri ang <strong>44 na pag-aaral</strong> na sumasaklaw sa kabuuang <strong>25,911 kalahok</strong> upang malaman ang kaugnayan ng work experience at job performance.
+          </p>
+
+          <p>
+            Natuklasan ang positibo ngunit hindi ganap na ugnayan ng karanasan at performance, na may tinatayang correlation na 0.27 matapos ang mga statistical adjustment.
+          </p>
+
+          <p>
+            Ibig sabihin, may kaugnayan ang karanasan sa performance, ngunit hindi ito sapat na garantiya ng kahusayan.
+          </p>
+
+          <p>
+            Mahalaga rin kung gaano kalapit ang uri ng karanasang nakuha sa mismong trabahong kailangang gampanan.
+          </p>
+
+          <p>
+            Hindi direktang pag-aaral tungkol sa mga Pilipinong politiko ang pananaliksik na ito. Gayunman, nagbibigay ito ng batayan upang maunawaan kung bakit hindi dapat basta ipagwalang-bahala ang relevant work experience, ngunit hindi rin ito dapat gawing awtomatikong sertipiko ng competence.
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang dahil nakasama ni Sotto sina Miriam Defensor Santiago, Nene Pimentel at Joker Arroyo ay awtomatikong taglay na niya ang kanilang kaalaman, kakayahan o mga prinsipyo.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagkakataong matuto ay hindi kapareho ng aktuwal na pagkatuto, at ang pagkatuto ay hindi kapareho ng mahusay na paggamit sa natutuhan.
+            </p>
+          </blockquote>
+
+          <p>
+            <em>Experience is the best teacher</em>, sabi nga. Ngunit nasusukat din ang halaga ng karanasan sa kung ano ang natutuhan at kung paano ito ginamit.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi garantiya ng kahusayan ang mahabang karanasan, ngunit hindi rin makatwirang ipagwalang-bahala ito na parang wala nang ibang pinagdaanan ang isang tao matapos ang kanyang unang propesyon.
+            </p>
+          </blockquote>
+
+                            <h2>
+            BAKIT MALAKAS ANG IMPLUWENSIYA NG PROPESYON SA ATING PAGHUHUSGA?
+          </h2>
+
+          <p>
+            Sa lipunan, madalas nating iniuugnay ang propesyon at akademikong titulo sa talino, kakayahan, awtoridad at katayuan ng isang tao.
+          </p>
+
+          <p>
+            Kapag abogado, doktor o engineer, may mga pagkakataong ipinapalagay agad na mataas ang kanyang kakayahan maging sa ibang larangan.<br>
+            Kapag artista, komedyante o manggagawang walang prestihiyosong akademikong titulo, may mga pagkakataong minamaliit naman agad ang kanyang potensiyal.
+          </p>
+
+          <p>
+            Sa political science, may tinatawag na <strong>occupational cues</strong>—ang paggamit sa propesyon ng isang kandidato bilang mabilisang palatandaan ng kanyang posibleng kakayahan o kwalipikasyon.
+          </p>
+
+          <p>
+            Sa pag-aaral ni Monika L. McDermott na <em>Candidate Occupations and Voter Information Shortcuts</em>, na inilathala sa <em>The Journal of Politics</em> noong 2005, ipinakita kung paano nakaaapekto ang occupational labels sa pagtingin at pagpili ng mga botante.
+          </p>
+
+          <p>
+            Batay sa experimental survey data mula sa halalan sa California noong 1994, nakatutulong ang occupational information sa ilang botante na makagawa ng desisyon kapag limitado ang kanilang nalalaman tungkol sa mga kandidato.
+          </p>
+
+          <p>
+            Ngunit maaari rin itong magbigay ng kalamangan sa kandidatong ipinapalagay na mas kwalipikado dahil sa kanyang propesyon.
+          </p>
+
+          <p>
+            Hindi naman laging mali ang paggamit sa ganitong mental shortcut.
+          </p>
+
+          <p>
+            Kung limitado ang impormasyon tungkol sa isang bagong aplikante, halimbawa, makatuwirang isaalang-alang ang kanyang pinag-aralan, dating trabaho at relevant qualifications.
+          </p>
+
+          <p>
+            Ngunit kung mayroon nang aktuwal na rekord ng kanyang performance sa trabaho sa loob ng maraming taon, hindi na sapat na iyon lamang ang ating pagbatayan.
+          </p>
+
+          <p>
+            May kaugnayan din dito ang dalawang konsepto sa psychology.
+          </p>
+
+          <h3>
+            HALO EFFECT
+          </h3>
+
+          <p>
+            Kapag ang isang positibong katangian o magandang impresyon tungkol sa isang tao ay nakaaapekto sa ating paghuhusga sa iba pa niyang mga katangian.
+          </p>
+
+          <p>
+            Halimbawa, maaaring ipalagay na dahil abogado ang isang opisyal ay mahusay na rin siyang administrador, responsable sa paggamit ng pampublikong pondo at mahusay sa paggawa ng mga polisiya.
+          </p>
+
+          <p>
+            Posibleng taglay niya ang mga kakayahang iyon, ngunit kailangan pa rin itong patunayan.
+          </p>
+
+          <h3>
+            HORNS EFFECT
+          </h3>
+
+          <p>
+            Ito ang kabaligtarang anyo ng ganitong bias, kung saan ang isang negatibong impresyon ay maaaring makaapekto sa pangkalahatang pagsusuri natin sa isang tao.
+          </p>
+
+          <p>
+            Halimbawa, maaaring ipalagay na dahil komedyante ang dating propesyon ng isang opisyal ay hindi na siya maaaring magkaroon ng sapat na kakayahan sa paggawa ng batas o pamamahala, kahit mayroon nang maraming taong relevant experience na maaaring suriin.
+          </p>
+
+          <p>
+            Sa isang eksperimento nina Richard E. Nisbett at Timothy D. Wilson noong 1977 na kinasangkutan ng 118 university students, ipinakita kung paano maaaring maimpluwensiyahan ng pangkalahatang impresyon tungkol sa isang tao ang pagsusuri sa iba pa niyang mga katangian, kahit may sapat na impormasyong maaaring gamitin upang magkahiwalay na suriin ang mga ito.
+          </p>
+
+          <p>
+            Maaari pa ngang hindi namamalayan ng isang tao na nangyayari sa kanya ang ganitong pagkiling.
+          </p>
+
+          <p>
+            Hindi pinatutunayan ng mga pag-aaral na ito na lahat ng pumupuna sa mga artista sa politika ay may occupational bias, o lahat ng nagtitiwala sa mga abogado ay naiimpluwensiyahan ng halo effect.
+          </p>
+
+          <p>
+            Ipinakikita lamang nila kung bakit kailangang maging maingat sa paggamit ng propesyon bilang kapalit ng mas kumpletong pagsusuri.
+          </p>
+
+          <p>
+            Ang pagiging abogado ay may kaakibat na legal training at mga kasanayang maaaring maging malaking pakinabang sa serbisyo publiko.<br>
+            Ang pagiging artista o komedyante ay maaari ring makahubog ng communication skills, public engagement at iba pang kasanayang maaaring magamit sa serbisyo publiko.
+          </p>
+
+          <p>
+            Ngunit magkaiba ang mga kasanayang ito at ang aktuwal na competence sa pamamahala.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang propesyon ay bahagi ng kwalipikasyon ng isang tao. Hindi ito ang kabuuan ng kanyang kakayahan, pagkatao, integridad at performance.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAPAG ANG POLITICAL LOYALTY ANG NAGDIDIKTA NG ATING PAMANTAYAN
+          </h2>
+
+          <p>
+            Sa political psychology, may tinatawag na <strong>motivated reasoning</strong>—ang pagkiling sa paraan ng pagtanggap, pagtanggi at pagbibigay-kahulugan sa impormasyon batay sa dati nang pinaniniwalaan o gustong paniwalaan.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Charles S. Taber at Milton Lodge na <em>Motivated Skepticism in the Evaluation of Political Beliefs</em>, na inilathala sa <em>American Journal of Political Science</em> noong 2006, ipinakita kung paano maaaring ituring ng mga tao na mas matibay ang mga argumentong pabor sa kanilang kasalukuyang paniniwala at mas mahigpit na kuwestiyunin ang mga argumentong salungat dito.
+          </p>
+
+          <p>
+            Nakita rin sa kanilang mga eksperimento ang <strong>confirmation bias</strong>—ang pagkiling sa paghahanap ng impormasyong nagpapatibay sa dati nang paniniwala.
+          </p>
+
+          <p>
+            Sa politika, maaaring humantong ito sa paggamit ng magkaibang pamantayan sa mga personalidad na sinusuportahan at tinututulan natin.
+          </p>
+
+          <p>
+            Kapag kakampi natin ang isang artistang pumasok sa politika, maaari nating bigyang-diin ang kanyang mga nagawa, karanasan at kakayahang makipag-ugnayan sa mamamayan.<br>
+            Kapag kalaban naman natin ang isang artistang pumasok sa politika, maaari nating balewalain ang parehong uri ng ebidensiya at ituon lamang ang pansin sa kanyang pagiging artista.
+          </p>
+
+          <p>
+            Kapag kakampi natin ang isang abogado, maaari nating gawing patunay ng kahusayan ang kanyang propesyon.<br>
+            Kapag kalaban natin ang isang abogado, maaari naman nating sabihing hindi sapat ang diploma at propesyon upang patunayan ang kakayahan niyang mamahala.
+          </p>
+
+          <p>
+            Hindi lamang ito posibleng mangyari sa mga tagasuporta ng isang partikular na politiko. Maaari itong mangyari sa sinuman, anuman ang kanyang political affiliation.
+          </p>
+
+          <p>
+            Hindi rin sapat ang pagkakaroon ng magkaibang opinyon upang masabing may motivated reasoning na ang isang tao.
+          </p>
+
+          <p>
+            Ang mahalagang suriin ay kung pareho ba ang pamantayang ginagamit natin sa magkatulad na sitwasyon at kung handa ba tayong baguhin ang ating pananaw kapag may bagong ebidensiya.
+          </p>
+
+          <p>
+            Kaya magandang itanong sa ating sarili:
+          </p>
+
+          <blockquote>
+            <p>
+              Kung pagpapalitin ang political affiliation ng dalawang opisyal, pareho pa rin ba ang pamantayang gagamitin natin sa pagsusuri sa kanila?
+            </p>
+
+            <p>
+              Kung kinikilala natin ang relevant experience ng isang kakampi, kinikilala rin ba natin ang relevant experience ng isang kalaban?
+            </p>
+
+            <p>
+              Kung hinihingan natin ng ebidensiya at pananagutan ang isang kalaban, ganoon din ba ang ginagawa natin sa isang kakampi?
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Kung nagbabago ang pamantayan depende sa kung sino ang ating kinakampihan, kailangang suriin kung ebidensiya pa ba o political loyalty na ang pangunahing nagdidikta ng ating paghuhusga.
+            </p>
+          </blockquote>
+
+          <h2>
+            KOMEDYANTE LABAN SA ABOGADO O TRACK RECORD LABAN SA TRACK RECORD?
+          </h2>
+
+          <p>
+            Hindi rin naman makatarungang ikahon si Sara Duterte sa kanyang pagiging abogado lamang.
+          </p>
+
+          <p>
+            Mayroon din siyang aktuwal na karanasan sa serbisyo publiko.
+          </p>
+
+          <ul>
+            <li>Abogado at dating Court Attorney sa Korte Suprema noong 2006.</li>
+            <li>Vice Mayor ng Davao City mula 2007 hanggang 2010.</li>
+            <li>Mayor ng Davao City mula 2010 hanggang 2013 at mula 2016 hanggang 2022.</li>
+            <li>Secretary of Education mula 2022 hanggang 2024.</li>
+            <li>Vice President mula 2022 hanggang sa kanyang pagkakatanggal sa puwesto noong Disyembre 17, 2026.</li>
+          </ul>
+
+          <p>
+            Sa panahon ng kanyang pamumuno sa Department of Education, inilunsad o isinulong ng ahensiya ang mga programang kabilang sa MATATAG Agenda.
+          </p>
+
+          <p>
+            Kabilang dito ang pilot implementation ng revised MATATAG Curriculum, National Learning Camp, Catch-Up Fridays, pagpapalawak ng School-Based Feeding Program at pagpapalakas ng learner protection mechanisms.
+          </p>
+
+          <p>
+            Naglabas din ang DepEd ng Order No. 002, s. 2024 para sa pagtanggal ng administrative tasks mula sa mga tungkulin ng public school teachers, at Order No. 005, s. 2024 tungkol sa rationalization ng teacher workload at payment of teaching overload.
+          </p>
+
+          <p>
+            Sa ilalim naman ng Office of the Vice President, kabilang sa mga iniulat na programa ng kanyang tanggapan ang medical at burial assistance, disaster relief, libreng sakay at pamamahagi ng school supplies.
+          </p>
+
+          <p>
+            Sa 2025 year-end report ng OVP, halimbawa, iniulat na nakapamahagi ang Million Learners Campaign ng <strong>460,272 school bags.</strong>
+          </p>
+
+          <p>
+            Ang mga ito ay bahagi ng dokumentadong rekord ng mga programa ng kanyang mga tanggapan.
+          </p>
+
+          <p>
+            Gayunman, ang pag-uulat ng programa, bilang ng naipamahaging ayuda o dami ng benepisyaryo ay hindi pa kumpletong sukatan ng pagiging epektibo nito.
+          </p>
+
+          <p>
+            Kailangan ding suriin ang gastos, coverage, kalidad ng serbisyo, sustainability, posibleng duplication ng mga programa ng ibang ahensiya at pangmatagalang epekto sa mga benepisyaryo.
+          </p>
+
+          <p>
+            Sa educational performance, halimbawa, hindi sapat na may bagong curriculum o learning intervention.
+          </p>
+
+          <p>
+            Kailangan ding malaman kung tumaas ba ang reading proficiency, numeracy at iba pang learning outcomes, kung nabawasan ang learning gaps at kung sapat ang suportang natanggap ng mga guro.
+          </p>
+
+          <p>
+            Mismong ang Department of Education at Philippine Institute for Development Studies ay nagsagawa ng assessment sa pilot implementation ng MATATAG Curriculum, na tinalakay sa pagpupulong ng EDCOM II noong Hunyo 11, 2024.
+          </p>
+
+          <p>
+            Ipinakikita nito ang kahalagahan ng pagsusuri sa implementasyon at epekto ng isang programa, bukod sa pagkilala sa pagkakalunsad nito.
+          </p>
+
+          <p>
+            Bahagi rin ng public service record ni Duterte ang mga usapin tungkol sa pangangasiwa ng pampublikong pondo.
+          </p>
+
+          <p>
+            Noong Agosto 2024, naglabas ang Commission on Audit ng Notice of Disallowance para sa <strong>₱73.287 milyon mula sa ₱125 milyong confidential funds</strong> ng OVP noong Disyembre 2022.
+          </p>
+
+          <p>
+            Sa desisyon noong Abril 10, 2026, pinagtibay ng COA ang disallowance. Noong Oktubre 5, 2026, tinanggihan nito ang motion for reconsideration na inihain ni Duterte at ng dalawang opisyal ng kanyang tanggapan, at pinagtibay ang desisyon nito with finality sa antas ng COA.
+          </p>
+
+          <p>
+            Kabilang sa mga dahilan ang kakulangan ng sapat na dokumentaryong ebidensiya upang mapatunayan ang regularidad ng mga kinuwestiyong confidential expenditures.
+          </p>
+
+          <p>
+            May mga pagtutol ang kampo ni Duterte sa naging findings at legal na batayan ng COA, at may mga judicial remedy na maaaring gamitin alinsunod sa naaangkop na batas at proseso.
+          </p>
+
+          <p>
+            <strong>Mahalagang linawin na ang audit disallowance ay hindi awtomatikong katumbas ng criminal conviction o patunay na personal na ibinulsa ng isang opisyal ang disallowed amount.</strong>
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang dahil isang bahagi lamang ng kabuuang pondo ang disallowed ay awtomatikong napatunayang regular ang lahat ng natitirang expenditures.
+          </p>
+
+          <p>
+            Gayunman, isa itong dokumentadong accountability issue na lehitimong bahagi ng pagsusuri sa pangangasiwa ng pampublikong pondo.
+          </p>
+
+          <p>
+            Sa impeachment proceedings naman, nahatulan si Duterte ng Senate impeachment court noong Disyembre 17, 2026 kaugnay ng Article II ng Articles of Impeachment tungkol sa unexplained wealth.
+          </p>
+
+          <p>
+            Labinlimang senator-judges ang bumoto upang ma-convict siya, na nagresulta sa kanyang pagkakatanggal sa puwesto at disqualification sa paghawak ng pampublikong posisyon, alinsunod sa naging hatol ng impeachment court.
+          </p>
+
+          <p>
+            Tinanggap ni Duterte ang naging hatol ngunit sinabi niyang politikal ang naging proseso. May mga nakabinbing legal na kuwestiyon kaugnay ng impeachment proceedings na tatalakayin sa susunod na bahagi.
+          </p>
+
+          <p>
+            <strong>Mahalagang tandaan na ang impeachment conviction ay may ibang legal na katangian at epekto kaysa criminal conviction sa ordinaryong hukuman.</strong>
+          </p>
+
+          <p>
+            Ang mga accomplishments, audit findings, controversies at legal proceedings ay dapat suriin batay sa kani-kanilang dokumento, ebidensiya at legal na katayuan.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi sapat na sabihing abogado ang isang opisyal upang mapatunayan o mapabulaanan ang alinman sa mga ito.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI RIN SAPAT ANG DAMI NG BATAS AT HABA NG PANUNUNGKULAN
+          </h2>
+
+          <p>
+            Kung hindi dapat gawing awtomatikong patunay ng competence ang pagiging abogado, hindi rin dapat gawing awtomatikong patunay nito ang pagiging matagal na senador.
+          </p>
+
+          <p>
+            Sa pananaliksik na <em>Legislative Effectiveness in the United States Senate</em>, na inilathala sa <em>The Journal of Politics</em> noong 2018, ginamit ang mga legislative records mula 1973 hanggang 2015 upang sistematikong suriin ang lawmaking effectiveness ng mga senador sa Estados Unidos.
+          </p>
+
+          <p>
+            Hindi lamang simpleng bilang ng mga inihain na panukalang batas ang isinasaalang-alang sa ganitong pagsusuri.
+          </p>
+
+          <p>
+            Mahalaga rin ang kabuluhan ng mga panukala at ang kanilang pag-usad sa iba't ibang yugto ng legislative process hanggang sa posibleng pagsasabatas.
+          </p>
+
+          <p>
+            Bagama't ibang legislative system ang pinag-aralan, may mahalagang prinsipyong maaaring gamitin sa pagsusuri sa ating sariling mga mambabatas.
+          </p>
+
+          <p>
+            Hindi sapat na itanong kung ilang batas ang kanilang inakda o naipasa.
+          </p>
+
+          <p>
+            Kailangan ding itanong kung anong mga batas ang kanilang isinulong, gaano kalaki ang kanilang aktuwal na kontribusyon, sino ang nakinabang, ano ang naging epekto at kung may mga karapatang naapektuhan.
+          </p>
+
+          <p>
+            <strong>Magkaiba rin ang lawmaking effectiveness at policy effectiveness.</strong>
+          </p>
+
+          <p>
+            Maaaring mahusay ang isang mambabatas sa pagsusulong ng panukala hanggang sa maging batas ito, ngunit kailangan pa rin ng hiwalay na pagsusuri upang malaman kung naging epektibo at kapaki-pakinabang ang mismong batas nang ipatupad.
+          </p>
+
+          <p>
+            Sa kaso ni Sotto, halimbawa, may mga dokumentadong desisyon at kontrobersiyang lehitimo ring suriin.
+          </p>
+
+          <p>
+            Noong impeachment trial ni dating Pangulong Joseph Estrada noong 2001, kabilang si Sotto sa 11 senador na bumoto laban sa pagbubukas ng kontrobersiyal na second envelope na sinasabing naglalaman ng ebidensiya.
+          </p>
+
+          <p>
+            Noong 2012, naging kontrobersiyal ang kanyang pagtutol sa Reproductive Health Bill at ang mga alegasyon ng paggamit ng mga materyal na walang wastong attribution sa kanyang mga talumpati.
+          </p>
+
+          <p>
+            Noong 2017, umani rin siya ng kritisismo dahil sa kanyang pahayag tungkol sa pagiging single mother ni dating DSWD Secretary Judy Taguiwalo sa pagdinig ng Commission on Appointments.
+          </p>
+
+          <p>
+            Maaari ring suriin ang kanyang mga paninindigan sa drug policy, national security at iba pang pambansang usapin, kung saan kailangang timbangin ang layunin ng polisiya, proteksiyon sa karapatang pantao at aktuwal na epekto ng pagpapatupad.
+          </p>
+
+          <p>
+            Hindi kailangang magkapareho ang bigat ng bawat kontrobersiya, at hindi rin dapat ipakahulugan na ang lahat ng ito ay napatunayang paglabag sa batas.
+          </p>
+
+          <p>
+            Ngunit hindi dapat mabura ang mga lehitimong kritisismong ito dahil lamang sa kanyang mahabang legislative experience.
+          </p>
+
+          <p>
+            Sa parehong paraan, hindi rin dapat mabura ang dokumentadong mga programa at kontribusyon ni Sara Duterte dahil lamang sa mga kontrobersiya at legal na usaping kanyang kinaharap.
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagkilala sa nagawa ng isang opisyal ay hindi nangangahulugang kailangang sang-ayunan ang lahat ng kanyang ginawa.<br>
+              Ang pagkilala naman sa kanyang mga pagkakamali ay hindi nangangahulugang kailangan nang itanggi ang lahat ng kanyang naging kontribusyon.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <p>
+              Ang track record ay hindi panangga laban sa kritisismo. Ito mismo ang dapat maging pangunahing paksa ng kritisismo.
+            </p>
+          </blockquote>
+
+          <h2>
+            PAANO BA DAPAT PAGHAMBINGIN ANG PERFORMANCE NG DALAWANG PUBLIC OFFICIAL?
+          </h2>
+
+          <p>
+            Mahalagang tandaan na magkaiba ang tungkulin ng isang senador, mayor, department secretary at Bise Presidente.
+          </p>
+
+          <p>
+            Ang <strong>senador</strong> ay pangunahing nakatuon sa legislation, budget deliberations, legislative oversight at iba pang tungkuling konstitusyonal ng Senado.<br>
+            Ang <strong>mayor</strong> ay may executive at administrative responsibilities sa lokal na pamahalaan.<br>
+            Ang <strong>department secretary</strong> ay may responsibilidad sa pamamahala ng isang pambansang ahensiya, pagpapatupad ng polisiya at pangangasiwa sa mga programa, personnel at resources nito.<br>
+            Ang <strong>Bise Presidente</strong> naman ay may constitutional role sa presidential succession at maaaring italaga bilang miyembro ng Gabinete.
+          </p>
+
+          <p>
+            Hindi makatarungang gamitin lamang ang bilang ng mga batas na naipasa bilang sukatan ng performance ng isang mayor, tulad ng hindi rin makatarungang gamitin lamang ang bilang ng mga proyektong naipatayo bilang sukatan ng performance ng isang senador.
+          </p>
+
+          <p>
+            Hindi rin sapat na ihambing lamang ang kabuuang taon ng kanilang panunungkulan nang hindi isinasaalang-alang ang uri, lawak at kalidad ng kanilang naging responsibilidad.
+          </p>
+
+          <p>
+            Ang legislative experience ni Sotto ay bahagi ng kanyang relevant qualifications, ngunit hindi ito awtomatikong katumbas ng executive competence.
+          </p>
+
+          <p>
+            May sarili ring kabuluhan ang executive at administrative experience ni Sara Duterte bilang mayor, Education Secretary at Bise Presidente.
+          </p>
+
+          <p>
+            Ngayong nasa ibang tungkulin na si Sotto, kailangan pa ring patunayan at suriin ang kanyang aktuwal na performance bilang Bise Presidente.
+          </p>
+
+          <p>
+            May magkakatulad na pamantayang maaaring gamitin sa pagsusuri sa kanilang paglilingkod:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Relevant experience</strong> — anong kaalaman at kasanayan ang nahubog sa aktuwal na pagganap sa kanilang tungkulin?
+            </li>
+
+            <li>
+              <strong>Competence</strong> — gaano kahusay nilang nagampanan ang mga responsibilidad na ipinagkatiwala sa kanila?
+            </li>
+
+            <li>
+              <strong>Effectiveness</strong> — natugunan ba ng kanilang mga batas, polisiya at programa ang mga problemang layunin nilang solusyunan?
+            </li>
+
+            <li>
+              <strong>Efficiency</strong> — naging makatuwiran ba ang paggamit ng pampublikong pondo at iba pang resources?
+            </li>
+
+            <li>
+              <strong>Integrity</strong> — nasunod ba ang batas at mga pamantayang etikal sa kanilang mga desisyon at pagkilos?
+            </li>
+
+            <li>
+              <strong>Transparency at accountability</strong> — maayos ba nilang naipaliwanag at napanagutan ang paggamit ng kapangyarihan at pondo ng bayan?
+            </li>
+
+            <li>
+              <strong>Public impact</strong> — ano ang nasusukat at pangmatagalang pakinabang ng kanilang paglilingkod sa mamamayan?
+            </li>
+          </ul>
+
+          <p>
+            Sa ganitong paraan, hindi lamang credentials o dami ng nagawa ang sinusuri, kundi pati ang kalidad, epekto at paraan ng pagkakagawa.
+          </p>
+
+          <p>
+            Ang tunay na performance assessment ay nangangailangan ng legislative records, government reports, audit findings, independent evaluations at iba pang mapagkakatiwalaang ebidensiya.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi ito natatapos sa paghahambing ng dalawang propesyon, at hindi rin sapat ang ilang piling accomplishments o controversies upang makabuo ng kumpletong hatol tungkol sa kabuuang performance ng isang public official.
+            </p>
+          </blockquote>
+
+                            <h2>
+            KINAKAILANGAN BANG MAGING ABOGADO ANG ISANG BISE PRESIDENTE?
+          </h2>
+
+          <p>
+            <strong>Hindi.</strong>
+          </p>
+
+          <p>
+            Sa ilalim ng Article VII, Sections 2 at 3 ng 1987 Philippine Constitution, ang mga pangunahing kwalipikasyon para sa pagka-Presidente at pagka-Bise Presidente ay ang sumusunod:
+          </p>
+
+          <ul>
+            <li>Natural-born Filipino citizen.</li>
+            <li>Rehistradong botante.</li>
+            <li>Marunong bumasa at sumulat.</li>
+            <li>Hindi bababa sa 40 taong gulang sa araw ng halalan.</li>
+            <li>Residente ng Pilipinas sa loob ng hindi bababa sa sampung taon kaagad bago ang halalan.</li>
+          </ul>
+
+          <p>
+            Walang nakasaad na kailangang maging abogado, magkaroon ng partikular na propesyon o magtapos ng partikular na kurso sa kolehiyo.
+          </p>
+
+          <p>
+            Wala ring pagbabawal sa isang artista o komedyante na humawak ng nasabing posisyon dahil lamang sa kanyang propesyon.
+          </p>
+
+          <p>
+            Sa ilalim naman ng Article VII, Section 9, kapag nabakante ang posisyon ng Bise Presidente habang hindi pa tapos ang termino, ang Pangulo ay magnonomina ng kapalit mula sa mga miyembro ng Senado o Kamara.
+          </p>
+
+          <p>
+            Ang nominasyon ay kailangang kumpirmahin sa pamamagitan ng boto ng mayorya ng lahat ng miyembro ng bawat kapulungan ng Kongreso, na magkahiwalay na bumoboto.
+          </p>
+
+          <p>
+            Ito ang constitutional mechanism na ginamit sa pagpuno sa bakanteng posisyon ng Bise Presidente noong Disyembre 2026.
+          </p>
+
+          <p>
+            Alinsunod naman sa Article VI, Section 13, hindi maaaring sabay na hawakan ni Sotto ang kanyang posisyon bilang senador at Bise Presidente nang hindi nawawala ang kanyang Senate seat.
+          </p>
+
+          <p>
+            May mahalagang historical context din sa paglipat na ito ng kapangyarihan.
+          </p>
+
+          <p>
+            Magkalaban sina Duterte at Sotto sa halalan para sa pagka-Bise Presidente noong 2022.
+          </p>
+
+          <p>
+            Batay sa opisyal na congressional canvass, nakakuha si Duterte ng <strong>32,208,417 boto</strong>, samantalang nakakuha si Sotto ng <strong>8,251,267 boto.</strong>
+          </p>
+
+          <p>
+            Si Duterte ay direktang inihalal ng mamamayan noong 2022.<br>
+            Si Sotto naman ay umupo bilang Bise Presidente noong 2026 sa pamamagitan ng presidential nomination at congressional confirmation, alinsunod sa constitutional mechanism para sa pagpuno sa bakanteng posisyon.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi bagong electoral victory ang pagkakaupo ni Sotto, at hindi nito binabago ang naging resulta ng halalan noong 2022.
+            </p>
+          </blockquote>
+
+          <p>
+            Mahalaga ring banggitin na kabilang mismo si Sotto sa mga senator-judges na bumoto upang ma-convict si Duterte bago siya nominahin bilang kapalit nito.
+          </p>
+
+          <p>
+            Lehitimong suriin ang kanyang naging boto, ang kasunod niyang nominasyon at anumang usapin tungkol sa impartiality o posibleng conflict of interest.
+          </p>
+
+          <p>
+            Sinabi naman ni Sotto na ibinatay niya ang kanyang boto sa ebidensiyang iniharap sa impeachment court at hindi sa inaasahang pagkakatalaga sa kanya bilang Bise Presidente.
+          </p>
+
+          <p>
+            Ang pagkakasunod-sunod ng mga pangyayaring ito ay hindi, sa sarili lamang nito, sapat na ebidensiya ng ilegal na kasunduan o personal na motibo.
+          </p>
+
+          <p>
+            Mayroon ding mga nakabinbing legal na kuwestiyon kaugnay ng proseso.
+          </p>
+
+          <p>
+            Noong Disyembre 9, 2026, ibinasura ng Korte Suprema sa botong 9–5 ang mga petisyong kumukuwestiyon sa naging paraan ng Senate impeachment court sa pagtukoy sa bilang ng mga senator-judges na gagamiting batayan ng two-thirds conviction requirement.
+          </p>
+
+          <p>
+            Itinuring ng mayorya ng Korte Suprema ang naturang usapin bilang political question na nasa kapangyarihan ng Senado. May mga mahistrado namang tumutol sa interpretasyong ito.
+          </p>
+
+          <p>
+            Mahalaga ring tandaan na ang partikular na ruling ng Senate impeachment court ay para sa kasong iyon lamang at hindi awtomatikong nagtatakda ng binding precedent para sa lahat ng susunod na impeachment proceedings.
+          </p>
+
+          <p>
+            Sa ilalim ng interpretasyong ginamit sa naturang paglilitis, <strong>20 senator-judges ang kabilang sa denominator at 14 na boto ang kinakailangan para sa conviction.</strong>
+          </p>
+
+          <p>
+            Iginiit naman ng mga kumukuwestiyon sa interpretasyong ito na dapat nakabatay ang bilang sa lahat ng 24 na senador, kaya 16 na boto ang kinakailangan.
+          </p>
+
+          <p>
+            May mga nakabinbing motion for reconsideration tungkol sa naging desisyon ng Korte Suprema.
+          </p>
+
+          <p>
+            Humiling din sina Senators Bong Go at Robin Padilla ng temporary restraining order o status quo ante order laban sa proseso ng pagkumpirma kay Sotto.
+          </p>
+
+          <p>
+            Hanggang sa kanyang panunumpa noong Disyembre 24, 2026, walang naiulat na naipalabas na naturang kautusan. Nilinaw rin ng Korte Suprema na hindi maaapektuhan ng kanyang oath-taking ang mga nakabinbing mosyon.
+          </p>
+
+          <p>
+            Samakatuwid, kailangang paghiwalayin ang aktuwal na pag-upo ni Sotto bilang Bise Presidente, ang constitutional mechanism na ginamit at ang mga hindi pa nareresolbang legal na kuwestiyon tungkol sa proseso.
+          </p>
+
+          <p>
+            <strong>Hindi rin dapat ipagkamali ang panunumpa bilang pinal na pagresolba sa lahat ng legal challenges.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              Ang pagiging legal na kwalipikado ay hindi awtomatikong patunay ng mahusay na pamamahala.<br>
+              Ang kawalan ng titulong abogado ay hindi rin awtomatikong diskwalipikasyon.
+            </p>
+          </blockquote>
+
+          <h2>
+            PUBLIC OFFICE IS A PUBLIC TRUST
+          </h2>
+
+          <p>
+            Higit pa sa minimum qualifications para makaupo sa isang pampublikong posisyon, may mas mahalagang pamantayang itinakda ang Konstitusyon para sa lahat ng lingkod-bayan.
+          </p>
+
+          <p>
+            Nakasaad sa Article XI, Section 1 ng 1987 Philippine Constitution:
+          </p>
+
+          <blockquote>
+            <p>
+              “Public office is a public trust.”
+            </p>
+          </blockquote>
+
+          <p>
+            Itinatakda rin ng probisyong ito na ang mga public officials at employees ay dapat managot sa mamamayan sa lahat ng pagkakataon at maglingkod nang may pinakamataas na antas ng responsibilidad, integridad, katapatan at kahusayan.
+          </p>
+
+          <p>
+            Pinagtitibay ito ng Republic Act No. 6713 o <em>Code of Conduct and Ethical Standards for Public Officials and Employees.</em>
+          </p>
+
+          <p>
+            Sa ilalim ng Section 4 ng nasabing batas, kabilang sa mga pamantayang dapat sundin ng mga lingkod-bayan ang:
+          </p>
+
+          <ul>
+            <li>Commitment to public interest.</li>
+            <li>Professionalism.</li>
+            <li>Justness and sincerity.</li>
+            <li>Political neutrality.</li>
+            <li>Responsiveness to the public.</li>
+            <li>Nationalism and patriotism.</li>
+            <li>Commitment to democracy.</li>
+            <li>Simple living.</li>
+          </ul>
+
+          <p>
+            Sa Section 4(a)(2), partikular na hinihingi sa mga lingkod-bayan ang:
+          </p>
+
+          <p>
+            <strong>“the highest degree of excellence, professionalism, intelligence and skill.”</strong>
+          </p>
+
+          <p>
+            Mahalagang pansinin ang pagkakaiba ng profession at professionalism.
+          </p>
+
+          <p>
+            Ang <strong>profession</strong> ay tumutukoy sa uri ng trabaho o propesyong kinabibilangan ng isang tao.<br>
+            Ang <strong>professionalism</strong> ay tumutukoy sa kalidad, disiplina, kahusayan at responsableng pagganap niya sa kanyang tungkulin.
+          </p>
+
+          <p>
+            Maaaring magkaroon ng prestihiyosong profession ang isang tao ngunit hindi magpakita ng professionalism sa serbisyo publiko.<br>
+            Maaari ring manggaling ang isang tao sa isang propesyong hindi karaniwang iniuugnay sa politika ngunit maipakita niya ang professionalism na kinakailangan sa kanyang pampublikong tungkulin.
+          </p>
+
+          <p>
+            Ang pagiging abogado, artista, doktor, engineer, guro o negosyante ay hindi nagbibigay ng exemption sa mga pamantayang ito.
+          </p>
+
+          <p>
+            Pare-pareho silang may obligasyong unahin ang kapakanan ng bayan, gamitin nang responsable ang kapangyarihan at pampublikong pondo, at managot sa kanilang mga desisyon at pagkilos.
+          </p>
+
+          <blockquote>
+            <p>
+              Hindi prestihiyo ng propesyon ang hinihingi ng prinsipyo ng public trust, kundi integridad, kahusayan at pananagutan sa aktuwal na paglilingkod.
+            </p>
+          </blockquote>
+
+          <h2>
+            KAILAN NAWAWALAN NG BIGAT ANG ISANG ARGUMENTO?
+          </h2>
+
+          <p>
+            Walang masama sa pagiging kritikal sa pagpasok ng mga artista at sikat na personalidad sa politika.
+          </p>
+
+          <p>
+            May sapat na dahilan upang maging mapanuri sa celebrity politics, lalo na kung kasikatan lamang ang pangunahing puhunan ng isang kandidato.
+          </p>
+
+          <p>
+            Ngunit kung ilang dekada na ang lumipas at mayroon nang konkretong rekord ng kanyang paglilingkod, makatuwirang asahan na ang antas ng ating kritisismo ay umusad na rin.
+          </p>
+
+          <p>
+            Kung may maling batas siyang isinulong, punahin ang batas.<br>
+            Kung may maling desisyon siyang ginawa, suriin ang desisyon.<br>
+            Kung may kontrobersiyal siyang paninindigan, pag-aralan ang mga argumento at naging epekto nito.<br>
+            Kung may katiwaliang ibinibintang, hanapin ang ebidensiya at igiit ang pananagutan.<br>
+            Kung hindi mahusay ang kanyang performance, ipakita ang mga konkretong batayan.<br>
+            Kung may legal na kuwestiyon tungkol sa kanyang pag-upo sa puwesto, suriin ang Konstitusyon, mga dokumento at kaukulang legal na proseso.
+          </p>
+
+          <p>
+            <strong>Iyan ang makabuluhang kritisismo.</strong>
+          </p>
+
+          <p>
+            Ngunit kung ang tanging argumentong ginagamit laban sa isang opisyal ay ang kanyang pagiging komedyante, sa kabila ng pagkakaroon ng maraming taong public service record na maaari nang suriin, nagiging limitado ang mismong argumentong ginagamit upang kuwestiyunin siya.
+          </p>
+
+          <p>
+            May kabalintunaan dito.
+          </p>
+
+          <p>
+            Ang argumentong nagsimula bilang makatuwirang pagkuwestiyon sa kakayahan ng isang baguhan ay maaaring mawalan ng bigat kapag hindi na nito isinasaalang-alang ang mga ebidensiyang lumitaw sa paglipas ng panahon.
+          </p>
+
+          <blockquote>
+            <p>
+              Kung ganoon ang nangyayari, THE JOKE IS ON THE ARGUMENT ITSELF.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi dahil walang karapatang pumuna ang mamamayan, kundi dahil ang isang argumentong hindi umuusad kasabay ng mga bagong ebidensiya ay hindi na sapat para sa masusing pagsusuri.
+          </p>
+
+          <p>
+            Hindi kailangang ipagtanggol si Tito Sotto upang kilalanin ang limitasyon ng ganitong argumento.<br>
+            Hindi rin kailangang tutulan si Sara Duterte upang kilalanin na ang pagiging abogado ay hindi sapat na garantiya ng mahusay na paglilingkod.
+          </p>
+
+          <p>
+            <strong>Iisang pamantayan lamang ang kailangang gamitin sa kanilang dalawa at sa lahat ng iba pang lingkod-bayan.</strong>
+          </p>
+
+          <h2>
+            ANG BAYAN AY HINDI NANGANGAILANGAN NG PAGLALABAN NG MGA TITULO AT PROPESYON
+          </h2>
+
+          <p>
+            Hindi kailangan ng mamamayan na mamili sa pagitan ng paghanga sa isang komedyante at paghanga sa isang abogado.
+          </p>
+
+          <p>
+            Hindi rin kailangang ipagtanggol ang lahat ng nagawa ng isang opisyal upang kilalanin ang kanyang karanasan, o burahin ang lahat ng kanyang nagawa upang bigyang-katwiran ang ating pagtutol sa kanya.
+          </p>
+
+          <p>
+            Ang kailangan ng bayan ay mga mamamayang marunong kumilatis ng ebidensiya, kumilala sa mga nagawa, pumuna sa mga pagkakamali at maningil ng pananagutan nang hindi nagpapalit ng pamantayan depende sa kanilang kinakampihan.
+          </p>
+
+          <p>
+            Ang dating propesyon ay maaaring makatulong sa pag-unawa sa pinagmulan ng isang lingkod-bayan.<br>
+            Ang edukasyon ay maaaring magbigay ng pundasyon ng kanyang kaalaman.<br>
+            Ang karanasan ay maaaring magbigay ng pagkakataong matuto at humubog ng kakayahan.
+          </p>
+
+          <p>
+            Ngunit ang aktuwal na performance, integridad at pananagutan ang kailangang patuloy na suriin habang hawak niya ang kapangyarihang ipinagkatiwala ng bayan.
+          </p>
+
+          <p>
+            Ang isang abogado ay maaaring maging mahusay o hindi mahusay na lingkod-bayan.<br>
+            Ang isang komedyante ay maaari ring maging mahusay o hindi mahusay na lingkod-bayan.
+          </p>
+
+          <p>
+            Hindi ang kanilang propesyon lamang ang makapagsasabi nito.
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG NATING GAWING KAPALIT NG EBIDENSIYA ANG PROPESYON, KAPALIT NG PERFORMANCE ANG TITULO, AT KAPALIT NG MAPANURING PAG-IISIP ANG POLITICAL LOYALTY.
+            </p>
+          </blockquote>
+
+          <p>
+            Sapagkat sa serbisyo publiko, hindi lamang kung ano ka bago ka naupo ang mahalaga.
+          </p>
+
+          <p>
+            <strong>Mas mahalaga kung ano ang ginawa mo habang nakaupo, paano mo ginamit ang kapangyarihang ipinagkatiwala sa iyo, paano mo pinanagutan ang iyong mga desisyon, at ano ang naging pakinabang ng bayan sa iyong panunungkulan.</strong>
+          </p>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA SANGGUNIAN AT KARAGDAGANG BABASAHIN
+          </h2>
+
+          <p>
+            <strong>LEGAL AT CONSTITUTIONAL BASIS</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              1987 Philippine Constitution — Article VI, Sections 13 at 16; Article VII, Sections 2, 3, 8 at 9; Article XI, Sections 1 at 3.
+              <a
+                href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/353"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/353
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 6713 — <em>Code of Conduct and Ethical Standards for Public Officials and Employees</em>, Section 4.
+              <a
+                href="https://ldr.senate.gov.ph/legislative%2Bissuances/Republic%20Act%20No.%206713"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://ldr.senate.gov.ph/legislative%2Bissuances/Republic%20Act%20No.%206713
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines — <em>Press Briefer, December 9, 2026.</em>
+              <a
+                href="https://sc.judiciary.gov.ph/press-briefer-december-9-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sc.judiciary.gov.ph/press-briefer-december-9-2026/
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines — <em>Press Briefer, December 11, 2026.</em>
+              <a
+                href="https://sc.judiciary.gov.ph/press-briefer-december-11-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sc.judiciary.gov.ph/press-briefer-december-11-2026/
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>PUBLIC SERVICE AT LEGISLATIVE RECORDS</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Philippine Daily Inquirer (September 8, 2025). <em>Sotto: Longest-serving senator in history, elected 5 times.</em>
+              <a
+                href="https://newsinfo.inquirer.net/2106339/senate-pres-sotto-longest-serving-senator-in-history-elected-5-times/amp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://newsinfo.inquirer.net/2106339/senate-pres-sotto-longest-serving-senator-in-history-elected-5-times/amp
+              </a>
+            </li>
+
+            <li>
+              Philippine News Agency (July 22, 2019). <em>Senate opens first session of 18th Congress.</em>
+              <a
+                href="https://www.pna.gov.ph/articles/1075612"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.pna.gov.ph/articles/1075612
+              </a>
+            </li>
+
+            <li>
+              ABS-CBN News (December 21, 2026). <em>From vice mayor to nomination as vice president: Vicente 'Tito' Sotto III's political career.</em>
+              <a
+                href="https://www.abs-cbn.com/news/nation/2026/12/21/from-vice-mayor-to-nomination-as-vp-vicente-tito-sotto-iii-s-political-career-1250"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.abs-cbn.com/news/nation/2026/12/21/from-vice-mayor-to-nomination-as-vp-vicente-tito-sotto-iii-s-political-career-1250
+              </a>
+            </li>
+
+            <li>
+              GMA News Online (December 21, 2026). <em>Who is Tito Sotto, five-term senator Marcos nominated to be vice president?</em>
+              <a
+                href="https://www.gmanetwork.com/news/topstories/nation/1013224/who-is-tito-sotto-five-term-senator-marcos-nominated-to-be-vice-president/story/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.gmanetwork.com/news/topstories/nation/1013224/who-is-tito-sotto-five-term-senator-marcos-nominated-to-be-vice-president/story/
+              </a>
+            </li>
+
+            <li>
+              VERA Files. <em>Senate frontrunner and returnee Tito Sotto's profile.</em>
+              <a
+                href="https://verafiles.org/articles/vicente-tito-sotto-iii"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://verafiles.org/articles/vicente-tito-sotto-iii
+              </a>
+            </li>
+
+            <li>
+              Senate Legislative Reference Bureau — <em>Senate Bill No. 1354, Mental Health Act legislative history.</em>
+              <a
+                href="https://ldr.senate.gov.ph/bills/senate-bill-no-1354-17th-congress-republic"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://ldr.senate.gov.ph/bills/senate-bill-no-1354-17th-congress-republic
+              </a>
+            </li>
+
+            <li>
+              Senate Legislative Reference Bureau — <em>Senate Bill No. 1896, Universal Health Care Act legislative history.</em>
+              <a
+                href="https://issuances-library.senate.gov.ph/bills/senate-bill-no-1896-17th-congress-republic"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://issuances-library.senate.gov.ph/bills/senate-bill-no-1896-17th-congress-republic
+              </a>
+            </li>
+
+            <li>
+              SunStar Davao (June 2022). <em>Duterte-Carpio: From Davao City Mayor to Vice President.</em>
+              <a
+                href="https://www.sunstar.com.ph/davao/feature/duterte-carpio-from-davao-city-mayor-to-vice-president"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.sunstar.com.ph/davao/feature/duterte-carpio-from-davao-city-mayor-to-vice-president
+              </a>
+            </li>
+
+            <li>
+              Department of Education (January 25, 2024). <em>VP Sara vows to sustain momentum in pursuing MATATAG reforms in BER 2024.</em>
+              <a
+                href="https://depedcalabarzon.ph/?p=5879"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://depedcalabarzon.ph/?p=5879
+              </a>
+            </li>
+
+            <li>
+              Department of Education — Order No. 002, s. 2024. <em>Immediate Removal of Administrative Tasks of Public School Teachers.</em>
+              <a
+                href="https://www.deped.gov.ph/wp-content/uploads/DO_s2024_002.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.deped.gov.ph/wp-content/uploads/DO_s2024_002.pdf
+              </a>
+            </li>
+
+            <li>
+              Department of Education — Order No. 005, s. 2024. <em>Rationalization of Teachers' Workload in Public Schools and Payment of Teaching Overload.</em>
+              <a
+                href="https://www.deped.gov.ph/wp-content/uploads/DO_s2024_005.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.deped.gov.ph/wp-content/uploads/DO_s2024_005.pdf
+              </a>
+            </li>
+
+            <li>
+              EDCOM II (June 2024). <em>DepEd, PIDS conduct assessment of MATATAG pilot implementation.</em>
+              <a
+                href="https://edcom2.gov.ph/deped-pids-conduct-assessment-of-matatag-pilot-implementation/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://edcom2.gov.ph/deped-pids-conduct-assessment-of-matatag-pilot-implementation/
+              </a>
+            </li>
+
+            <li>
+              Office of the Vice President — <em>2025 Year-End Report.</em>
+              <a
+                href="https://www.youtube.com/watch?v=XxHRng7xqD4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.youtube.com/watch?v=XxHRng7xqD4
+              </a>
+            </li>
+
+            <li>
+              ABS-CBN News (October 7, 2026). <em>COA upholds disallowance of P73M of Duterte office's confidential funds.</em>
+              <a
+                href="https://www.abs-cbn.com/news/nation/2026/10/7/coa-denies-duterte-office-s-motion-for-reconsideration-on-p73-million-disallowance-1428"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.abs-cbn.com/news/nation/2026/10/7/coa-denies-duterte-office-s-motion-for-reconsideration-on-p73-million-disallowance-1428
+              </a>
+            </li>
+
+            <li>
+              SunStar (October 2026). <em>COA upholds OVP's P73.287M confidential fund disallowance.</em>
+              <a
+                href="https://www.sunstar.com.ph/manila/coa-upholds-ovps-p73287m-confidential-fund-disallowance"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.sunstar.com.ph/manila/coa-upholds-ovps-p73287m-confidential-fund-disallowance
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>ELECTORAL MANDATE, IMPEACHMENT AT CONSTITUTIONAL SUCCESSION</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              House of Representatives — <em>Official proclamation of the 2022 presidential and vice presidential election winners.</em>
+              <a
+                href="https://www.congress.gov.ph/index.php/media/photojournal/3001"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.congress.gov.ph/index.php/media/photojournal/3001
+              </a>
+            </li>
+
+            <li>
+              Rappler — <em>Official Results: 2022 Presidential and Vice Presidential Election.</em>
+              <a
+                href="https://phvote2022.rappler.com/elections/2022/races/president-vice-president/official-results"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://phvote2022.rappler.com/elections/2022/races/president-vice-president/official-results
+              </a>
+            </li>
+
+            <li>
+              Reuters (December 18, 2026). <em>Ousted Philippine VP Duterte says she accepts her conviction, did not lobby for votes.</em>
+              <a
+                href="https://www.reuters.com/world/asia-pacific/ousted-philippine-vp-duterte-says-she-accepts-her-conviction-did-not-lobby-votes-2026-12-18/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.reuters.com/world/asia-pacific/ousted-philippine-vp-duterte-says-she-accepts-her-conviction-did-not-lobby-votes-2026-12-18/
+              </a>
+            </li>
+
+            <li>
+              Presidential Communications Office (December 21, 2026). <em>President Marcos nominates Senator Vicente Sotto III for VP.</em>
+              <a
+                href="https://pco.gov.ph/news_releases/president-marcos-nominates-senator-vicente-sotto-iii-for-vp-emphasizes-shared-mission-of-serving-the-filipino-people/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pco.gov.ph/news_releases/president-marcos-nominates-senator-vicente-sotto-iii-for-vp-emphasizes-shared-mission-of-serving-the-filipino-people/
+              </a>
+            </li>
+
+            <li>
+              ABS-CBN News (December 23, 2026). <em>Sotto is new vice president.</em>
+              <a
+                href="https://www.abs-cbn.com/news/nation/2026/12/23/house-senate-tito-sotto-vp-confirmation-vote-1344"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.abs-cbn.com/news/nation/2026/12/23/house-senate-tito-sotto-vp-confirmation-vote-1344
+              </a>
+            </li>
+
+            <li>
+              ABS-CBN News (December 23, 2026). <em>Sotto's priorities: Fixing OVP, coordinating with Palace and Congress.</em>
+              <a
+                href="https://www.abs-cbn.com/news/nation/2026/12/23/sotto-s-priorities-fixing-ovp-coordinating-with-palace-and-congress-2006"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.abs-cbn.com/news/nation/2026/12/23/sotto-s-priorities-fixing-ovp-coordinating-with-palace-and-congress-2006
+              </a>
+            </li>
+
+            <li>
+              Philippine News Agency (December 23, 2026). <em>Senate, House confirm Sotto as 16th Philippine vice president.</em>
+              <a
+                href="https://www.pna.gov.ph/article/senate-house-confirm-sotto-as-16th-philippine-vice-president"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.pna.gov.ph/article/senate-house-confirm-sotto-as-16th-philippine-vice-president
+              </a>
+            </li>
+
+            <li>
+              Philstar (December 23, 2026). <em>Robin Padilla, Bong Go ask Supreme Court to halt Sotto's confirmation as VP.</em>
+              <a
+                href="https://www.philstar.com/headlines/2026/12/23/2578694/robin-padilla-bong-go-ask-supreme-court-halt-sottos-confirmation-vp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.philstar.com/headlines/2026/12/23/2578694/robin-padilla-bong-go-ask-supreme-court-halt-sottos-confirmation-vp
+              </a>
+            </li>
+
+            <li>
+              GMA News Online (December 23, 2026). <em>SC: Motions vs. ruling on votes needed to convict Sara Duterte remain pending.</em>
+              <a
+                href="https://www.gmanetwork.com/news/topstories/nation/1013533/sc-motions-vs-ruling-on-votes-needed-to-convict-sara-duterte-remain-pending/story/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.gmanetwork.com/news/topstories/nation/1013533/sc-motions-vs-ruling-on-votes-needed-to-convict-sara-duterte-remain-pending/story/
+              </a>
+            </li>
+
+            <li>
+              GMA News Online (December 24, 2026). <em>Tito Sotto sworn in as 16th Philippine vice president.</em>
+              <a
+                href="https://www.gmanetwork.com/news/topstories/nation/1013585/tito-sotto-sworn-in-as-16th-philippine-vice-president/story/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.gmanetwork.com/news/topstories/nation/1013585/tito-sotto-sworn-in-as-16th-philippine-vice-president/story/
+              </a>
+            </li>
+
+            <li>
+              ABS-CBN News (December 24, 2026). <em>Tito Sotto takes oath as vice president, vows to be 'troubleshooter'.</em>
+              <a
+                href="https://www.abs-cbn.com/news/nation/2026/12/24/tito-sotto-takes-oath-as-vice-president-1021"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.abs-cbn.com/news/nation/2026/12/24/tito-sotto-takes-oath-as-vice-president-1021
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>SOCIO-POLITICAL AT PSYCHOLOGICAL RESEARCH</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              David, C. C., &amp; Atun, J. M. L. (2015). <em>Celebrity Politics: Correlates of Voting for Celebrities in Philippine Presidential Elections.</em> Social Science Diliman, 11(2), 1–23.
+              <a
+                href="https://www.researchgate.net/publication/308985901_Celebrity_Politics_Correlates_of_Voting_for_Celebrities_in_Philippine_Presidential_Elections"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.researchgate.net/publication/308985901_Celebrity_Politics_Correlates_of_Voting_for_Celebrities_in_Philippine_Presidential_Elections
+              </a>
+            </li>
+
+            <li>
+              David, C. C., &amp; Atun, J. M. L. (2016). <em>Predicting Vote Choice for Celebrity and Political Dynasty Candidates in Philippine National Elections.</em>
+              <a
+                href="https://doi.org/10.1080/01154451.2016.1198076"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1080/01154451.2016.1198076
+              </a>
+            </li>
+
+            <li>
+              McDermott, M. L. (2005). <em>Candidate Occupations and Voter Information Shortcuts.</em> The Journal of Politics.
+              <a
+                href="https://doi.org/10.1111/j.1468-2508.2005.00314.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1468-2508.2005.00314.x
+              </a>
+            </li>
+
+            <li>
+              Quiñones, M. A., Ford, J. K., &amp; Teachout, M. S. (1995). <em>The Relationship Between Work Experience and Job Performance: A Conceptual and Meta-Analytic Review.</em> Personnel Psychology.
+              <a
+                href="https://doi.org/10.1111/j.1744-6570.1995.tb01785.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1744-6570.1995.tb01785.x
+              </a>
+            </li>
+
+            <li>
+              Nisbett, R. E., &amp; Wilson, T. D. (1977). <em>The Halo Effect: Evidence for Unconscious Alteration of Judgments.</em> Journal of Personality and Social Psychology.
+              <a
+                href="https://doi.org/10.1037/0022-3514.35.4.250"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1037/0022-3514.35.4.250
+              </a>
+            </li>
+
+            <li>
+              Taber, C. S., &amp; Lodge, M. (2006). <em>Motivated Skepticism in the Evaluation of Political Beliefs.</em> American Journal of Political Science.
+              <a
+                href="https://doi.org/10.1111/j.1540-5907.2006.00214.x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1111/j.1540-5907.2006.00214.x
+              </a>
+            </li>
+
+            <li>
+              <em>Legislative Effectiveness in the United States Senate</em> (2018). The Journal of Politics.
+              <a
+                href="https://doi.org/10.1086/697121"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1086/697121
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <em>* Ang mga kasalukuyang pangyayari at legal na katayuang tinalakay sa artikulong ito ay hanggang Disyembre 24, 2026.</em>
+          </p>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
