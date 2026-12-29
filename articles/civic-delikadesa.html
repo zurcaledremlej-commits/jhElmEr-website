@@ -1,1 +1,1747 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+     <meta
+    name="description"
+    content="DELIKADESA—MADALING IPANGARAL, PERO ISINASABUHAY MO BA? Isang fact-based na Civic Explainer tungkol sa delikadesa, kulturang Pilipino, sinumpaang tungkulin, conflict of interest, constitutional succession, moral hypocrisy, political loyalty, integridad at public accountability."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-delikadesa.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-delikadesa.html"
+  >
+
+  <title>DELIKADESA—MADALING IPANGARAL, PERO ISINASABUHAY MO BA? | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          DELIKADESA—MADALING IPANGARAL, PERO ISINASABUHAY MO BA?
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-delikadesa.png"
+            alt="Simbolikong visual ng isang opisyal na nakasuot ng barong at gumagamit ng tuwid na metal na panukat sa ibang tao, habang binabaluktot ng kanyang sariling repleksiyon sa salamin ang parehong panukat upang umangkop sa sarili, bilang representasyon ng delikadesa, moral hypocrisy, dobleng pamantayan, integridad at pananagutan."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+        <div class="article-body">
+
+          <blockquote>
+  ANG DELIKADESA AY ISANG PRINSIPYO, HINDI SANDATANG GINAGAMIT LAMANG LABAN SA KALABAN.
+</blockquote>
+
+<p>Madaling makita ang kawalan ng delikadesa ng ibang tao kapag hindi natin siya gusto, pero bakit tila nagiging mahirap itong makita kapag sarili natin o taong kinakampihan natin ang kailangang suriin?</p>
+
+<p>Kapag kalaban ang gumawa, kawalan ng delikadesa.
+<br>Kapag kakampi ang gumawa, may paliwanag, may palusot, may konsiderasyon.</p>
+
+<p>Kapag ibang tao ang nakinabang, pinagdududahan ang motibo. Kapag sariling kampo ang nakinabang, ipinaglalaban ang legalidad.</p>
+
+<p>Kapag ibang tao ang nagkamali, hinihingan ng pananagutan. Kapag sarili na ang nagkamali, humihingi ng pang-unawa.</p>
+
+<p>Hindi masama ang maningil ng delikadesa. <strong>Ang problema ay kapag ang pamantayang ginagamit natin sa pagsusuri ay nagbabago depende sa kung sino ang ating sinusuri.</strong></p>
+
+<p>Hindi rin sapat na sabihing may delikadesa o wala ang isang tao dahil lamang sang-ayon o hindi tayo sa kanyang naging desisyon.</p>
+
+<p>Sa serbisyo publiko, may mga pagkakataong ang delikadesa ay nangangahulugan ng pag-iwas sa paglahok sa isang desisyon upang hindi makompromiso ang integridad nito. May mga pagkakataon din namang ang delikadesa ay nangangahulugan ng matapat na pagtupad sa tungkulin sa kabila ng personal na kapalit nito.</p>
+
+<p>Kaya bago natin gamitin ang delikadesa bilang batayan sa paghusga sa kilos, desisyon at pagkatao ng iba, mahalagang maunawaan muna ang tunay nitong kahulugan, ang ugnayan nito sa batas at pananagutan, at kung paano ito nararapat pairalin sa sarili at sa kapwa.</p>
+
+<h2>ANO BA TALAGA ANG DELIKADESA?</h2>
+
+<p>Ang delikadesa, mula sa salitang Espanyol na delicadeza, ay karaniwang iniuugnay sa <em>sense of propriety</em> — ang pagkilala sa kung ano ang nararapat at hindi nararapat na pagkilos.</p>
+
+<p>Hindi lamang ito tungkol sa magandang asal, kahihiyan o pag-iingat sa sariling reputasyon.</p>
+
+<p>Kasama rito ang paggalang sa kapwa, pagpipigil sa sarili, pagkilala sa hangganan ng sariling kapangyarihan, pag-iwas sa hindi nararapat na pansariling pakinabang at pagkakaroon ng pananagutang moral kahit walang nakakakita.</p>
+
+<p>Sa serbisyo publiko, mas mabigat ang kahulugan nito dahil ang bawat desisyon ng isang opisyal ay maaaring makaapekto sa karapatan, kabuhayan, kaligtasan at kinabukasan ng ibang tao.</p>
+
+<blockquote>
+  Ang delikadesa ay hindi lamang ang kakayahang umiwas sa hindi nararapat, kundi ang lakas ng loob na gawin ang nararapat kahit hindi ito pabor sa sariling interes.
+</blockquote>
+
+<p><strong>Hindi sapat na marunong kang mahiya kapag nahuli. Ang mahalaga ay marunong kang kumilala ng mali bago mo pa ito gawin.</strong></p>
+
+<h2>DELIKADESA SA KULTURANG PILIPINO</h2>
+
+<p>Sa pag-aaral nina Rogelia Pe-Pua at Elizabeth Protacio-Marcelino noong 2000 tungkol sa Sikolohiyang Pilipino ni Virgilio Enriquez, ipinaliwanag ang kahalagahan ng kapwa bilang sentral na konsepto sa pag-unawa sa mga pagpapahalagang Pilipino.</p>
+
+<p>Kaugnay nito ang hiya, pakikiramdam, pakikisama, utang na loob at iba pang pagpapahalagang nakaaapekto sa ating pakikitungo sa ibang tao.</p>
+
+<p>Sa ganitong pananaw, ang hiya ay hindi lamang takot na mapahiya. May kaugnayan din ito sa pagkilala sa nararapat na pagkilos at sa dignidad ng kapwa.</p>
+
+<p>Sa philosophical study naman ni Jeremiah Reyes noong 2015 tungkol sa Filipino virtue ethics, ipinaliwanag ang kahalagahan ng loob at kapwa sa pag-unawa sa mga pagpapahalagang nakatuon sa pagpapanatili at pagpapatatag ng makabuluhang ugnayan ng tao sa kanyang kapwa.</p>
+
+<p>Mahalaga ang mga pagpapahalagang ito, ngunit sa praktikal na buhay, maaari rin silang magamit sa maling paraan.</p>
+
+<p>Ang pakikisama ay maaaring gawing dahilan upang hindi punahin ang pagkakamali ng kasama.
+<br>Ang utang na loob ay maaaring gawing dahilan upang pagbigyan ang isang taong hindi naman karapat-dapat.
+<br>Ang hiya ay maaaring maging dahilan upang itago ang katiwalian sa halip na itama ito.</p>
+
+<p><strong>At ang delikadesa ay maaaring gamitin upang pigilan ang isang taong tumutupad lamang sa kanyang tungkulin.</strong></p>
+
+<p>Hindi kasalanan ng ating kultura ang maling paggamit sa mga pagpapahalagang ito. Ang problema ay kapag ginagamit natin ang isang pagpapahalaga upang bigyang-katwiran ang paglabag sa isa pang mas mahalagang pananagutan.</p>
+
+<p>Hindi kawalan ng pakikisama ang pagtanggi sa katiwalian.
+<br>Hindi kawalan ng utang na loob ang pagpapanagot sa taong tumulong sa iyo.
+<br>Hindi kawalan ng respeto ang pagtatanong sa isang opisyal.</p>
+
+<blockquote>
+  At hindi kawalan ng delikadesa ang matapat na pagtupad sa tungkulin dahil lamang may taong hindi nasiyahan sa naging resulta nito.
+</blockquote>
+
+<h2>HINDI PERSONAL NA PAG-AARI ANG POSISYON SA GOBYERNO</h2>
+
+<p>Malinaw ang Article XI, Section 1 ng 1987 Philippine Constitution:</p>
+
+<blockquote>
+  Public office is a public trust.
+</blockquote>
+
+<p>Ang posisyon sa gobyerno ay isang tiwalang ipinagkaloob ng mamamayan, hindi personal na pag-aari ng nakaupo rito.</p>
+
+<p>Inaatasan ng Konstitusyon ang mga opisyal at kawani ng gobyerno na maging accountable sa mamamayan, maglingkod nang may integridad, responsabilidad, katapatan, kahusayan, katarungan at pagiging makabayan, at mamuhay nang simple.</p>
+
+<p>Sa Republic Act No. 6713 o Code of Conduct and Ethical Standards for Public Officials and Employees, itinakda rin ang walong pamantayan ng pagkilos sa serbisyo publiko:</p>
+
+<ul>
+  <li><strong>Commitment to public interest</strong> — kapakanan ng bayan bago ang pansariling interes.</li>
+  <li><strong>Professionalism</strong> — kakayahan, kahusayan at dedikasyon sa tungkulin.</li>
+  <li><strong>Justness and sincerity</strong> — pagiging makatarungan, tapat at magalang sa karapatan ng kapwa.</li>
+  <li><strong>Political neutrality</strong> — paglilingkod nang walang hindi makatarungang diskriminasyon dahil sa partido o political preference.</li>
+  <li><strong>Responsiveness to the public</strong> — maagap, magalang at sapat na pagtugon sa pangangailangan ng mamamayan.</li>
+  <li><strong>Nationalism and patriotism</strong> — katapatan sa bansa at pagtataguyod ng kapakanan nito.</li>
+  <li><strong>Commitment to democracy</strong> — paggalang sa Konstitusyon, demokratikong proseso at pananagutan sa mamamayan.</li>
+  <li><strong>Simple living</strong> — pamumuhay na simple at naaayon sa posisyon at kita.</li>
+</ul>
+
+<p>Hindi lamang ito para sa Pangulo, Bise Presidente, senador o kongresista.</p>
+
+<p>Saklaw nito ang mga halal at hinirang na opisyal, permanente man o pansamantalang kawani, kabilang ang mga pulis at militar, ayon sa mga probisyon ng batas.</p>
+
+<p>Hindi man nakapaloob ang lahat ng kahulugan ng delikadesa sa iisang legal na probisyon, marami sa mga prinsipyong kaugnay nito ang malinaw nang kinikilala ng Konstitusyon at ng batas.</p>
+
+<blockquote>
+  Mula sa pinakamataas na opisyal ng bansa hanggang sa ordinaryong kawani sa munisipyo, iisa ang pangunahing pananagutan: ang paglilingkod sa bayan.
+</blockquote>
+
+<h2>KAPAG ANG DELIKADESA AY INIHARAP LABAN SA SINUMPAANG TUNGKULIN</h2>
+
+<p>Muling naging mainit ang usapin ng delikadesa noong Disyembre 2026 matapos ang impeachment conviction ni dating Bise Presidente Sara Duterte at ang paghalili ni Vicente Tito Sotto III.</p>
+
+<p>Lumabas sa pampublikong diskusyon ang dalawang magkaugnay na tanong:</p>
+
+<blockquote>
+  Dapat bang umiwas sa pagboto ang isang senator-judge kung maaari siyang mapili sa posisyong posibleng mabakante?
+  <br><br>
+  At nararapat ba niyang tanggapin ang naturang posisyon pagkatapos niyang bumoto para sa conviction ng dating nakaupo rito?
+</blockquote>
+
+<p>Parehong lehitimong ethical questions ang mga ito, ngunit hindi dapat paghaluin ang dalawang magkaibang desisyon.</p>
+
+<p><strong>Ang una ay pagtupad sa tungkulin bilang senator-judge.
+<br>Ang ikalawa ay pagtanggap sa isang nominasyon pagkatapos mabakante ang posisyon.</strong></p>
+
+<p>Sa Article XI, Section 3(6) ng Konstitusyon, kinakailangang manumpa ang mga senador kapag gumaganap bilang impeachment court.</p>
+
+<p>Ang kanilang panunumpa ay nakatuon sa pagbibigay ng impartial justice alinsunod sa Konstitusyon at mga batas.</p>
+
+<p>Hindi lamang panunumpa ang batayan ng tungkuling ito.</p>
+
+<p>Sa Rule III ng Rules of Procedure on Impeachment Trials ng Senado, inaatasan ang mga senator-judge na pairalin ang political neutrality habang isinasagawa ang paglilitis.
+<br>Sa Rule XXI naman, ang itinakdang paraan ng pagboto sa bawat article of impeachment ay guilty o not guilty kapag tinawag ang pangalan ng senador.</p>
+
+<p>Hindi sila nanumpang protektahan ang kanilang mga kaibigan, partido o personal na ambisyon. Hindi rin sila nanumpang umiwas sa isang desisyon dahil lamang maaaring hindi ito magustuhan ng publiko.</p>
+
+<p>Kung sapat ang ebidensiya para sa conviction ayon sa tapat na pagsusuri ng isang senator-judge at sa pamantayang inilalapat sa paglilitis, iyon ang dapat niyang pagbatayan.
+<br>Kung hindi sapat ang ebidensiya, dapat din niyang kilalanin iyon.</p>
+
+<p>Kung mayroon namang konkretong personal na interes na maaaring makompromiso ang kanyang impartiality, nararapat itong ihayag at harapin ayon sa mga naaangkop na tuntunin.</p>
+
+<p>May pagkakaiba ang <strong>abstention</strong> o hindi pagbibigay ng boto para sa conviction o acquittal, at <strong>inhibition o recusal</strong> na tumutukoy sa pag-iwas sa paglahok sa isang usapin dahil sa isang partikular na dahilan.</p>
+
+<p>Hindi rin maaaring basta ipalagay na ang lahat ng tuntunin sa inhibition ng ordinaryong hukom ay awtomatikong umiiral sa mga senator-judge ng isang constitutional impeachment court.</p>
+
+<p>Bagama't guilty o not guilty ang nakasaad na paraan ng final voting, hindi sapat ang naturang probisyon upang sabihing awtomatikong ilegal ang bawat abstention o upang magtakda ng blanket prohibition laban sa anumang lehitimong procedural exception.</p>
+
+<p>Kung walang sapat na batayan para umiwas sa tungkulin, hindi makatwirang gawing obligasyong moral ang hindi pagboto dahil lamang sa isang hypothetical na oportunidad.</p>
+
+<p>Sa kabilang banda, kung may konkretong conflict of interest, hindi sapat na gamiting depensa ang panunumpa upang balewalain ito.</p>
+
+<blockquote>
+  Hindi awtomatikong delikadesa ang hindi pagboto, tulad ng hindi rin awtomatikong kawalan ng delikadesa ang pagboto.
+</blockquote>
+
+<p>Ang dahilan, ebidensiya at mga pangyayari sa likod ng desisyon ang kailangang suriin.</p>
+
+<h2>ISANG BOTO, ISANG POSISYON AT MARAMING HINDI PA TIYAK NA PANGYAYARI</h2>
+
+<p>Noong Disyembre 17, 2026, hinatulan ng Senate impeachment court si Sara Duterte ng guilty sa Article II ng Articles of Impeachment, na may kaugnayan sa unexplained wealth at mga usapin sa deklarasyon ng kanyang assets at liabilities.</p>
+
+<p>Nagresulta ang botohan sa <strong>15 guilty, apat na not guilty at isang botong para sa mistrial</strong> ni Senator Alan Peter Cayetano na itinala bilang abstention.</p>
+
+<p><strong>Mahalagang linawin na ang conviction sa impeachment court ay hindi katumbas ng criminal conviction.</strong></p>
+
+<p>Sa Article XI, Section 3(7) ng Konstitusyon, ang impeachment judgment ay limitado sa pagtanggal sa posisyon at disqualification sa paghawak ng pampublikong posisyon. Hiwalay na usapin ang criminal prosecution, trial at punishment ayon sa batas.</p>
+
+<p>Batay sa computation na inilapat ng impeachment court sa 20 senador na itinuring na legally and factually capable of participating, 14 na boto ang kinakailangan para sa conviction.</p>
+
+<p>Kabilang si Sotto sa 15 bumoto para sa conviction.</p>
+
+<p>Kung hindi niya ibinigay ang kanyang guilty vote habang nananatili ang ibang boto at ang naturang threshold, 14 pa rin ang guilty votes.</p>
+
+<p>Magkakaroon pa rin ng conviction sa ganoong hypothetical scenario.</p>
+
+<p><strong>Ibig sabihin, sa aktuwal na resulta, hindi indispensable ang kanyang boto upang maabot ang kinakailangang bilang para sa conviction.</strong></p>
+
+<p>Ngunit pagsusuri ito batay sa natapos nang botohan. Hindi nito pinatutunayan na alam na niya bago bumoto kung ano ang magiging eksaktong resulta.</p>
+
+<p>Hindi rin nito awtomatikong pinatutunayang wala siyang conflict of interest. Mahalaga ang integridad ng bawat boto, decisive man ito o hindi.</p>
+
+<p>Mahalaga ring kilalanin na ang computation ng 14 na boto ay partikular na inilapat sa naturang impeachment proceedings.</p>
+
+<p>Noong Disyembre 9, 2026, ibinasura ng Supreme Court ang mga petisyong kumukuwestiyon sa naging ruling ng impeachment court tungkol sa voting threshold. Itinuring ng mayorya ng Korte na political question ang partikular na usapin ng denominator na iniharap dito.</p>
+
+<p>Ayon sa opisyal na press briefer ng Supreme Court noong Disyembre 11, ang naturang ruling ng impeachment court ay inilapat <em>pro hac vice</em> — para lamang sa partikular na pagkakataong iyon at hindi bilang binding precedent sa mga susunod na impeachment proceedings.</p>
+
+<p><strong>Hindi ito nagtatakda ng permanenteng 14-vote threshold para sa lahat ng impeachment trials.</strong></p>
+
+<p>Iginiit naman nina Senators Robin Padilla at Christopher Bong Go na dapat nakabatay ang two-thirds requirement sa buong 24-member Senate, kaya 16 na boto umano ang kinakailangan. Humiling din sila sa Supreme Court na pigilan ang confirmation ng nominasyon ni Sotto.</p>
+
+<p>Kinumpirma ng Supreme Court noong Disyembre 23, 2026 na nakabinbin pa ang mga kaugnay na motions at wala pang inilalabas na temporary restraining order o status quo ante order ang Court En Banc.</p>
+
+<p><strong>Hindi rin automatic succession ang paghalili sa nabakanteng posisyon ng Bise Presidente.</strong></p>
+
+<p>Sa Article VII, Section 9 ng Konstitusyon, kinakailangang:</p>
+
+<ul>
+  <li>Magkaroon ng vacancy sa Office of the Vice President.</li>
+  <li>Magnomina ang Pangulo mula sa mga miyembro ng Senado o House of Representatives.</li>
+  <li>Kumpirmahin ang nominee ng mayorya ng lahat ng miyembro ng bawat kapulungan ng Kongreso, na magkahiwalay na bumoboto.</li>
+</ul>
+
+<p>Sa kaso ni Sotto, naganap ang conviction noong Disyembre 17, presidential nomination noong Disyembre 21, congressional confirmation noong Disyembre 23 at panunumpa noong Disyembre 24, 2026.</p>
+
+<p>Nilinaw ng Supreme Court na ang pangangasiwa sa kanyang panunumpa ay hindi nangangahulugang pinangungunahan o nireresolba na ang mga nakabinbing legal challenges.</p>
+
+<p>Hindi dapat ipagkamali ang pagpapatupad ng umiiral na desisyon sa pagtatapos ng lahat ng kaugnay na legal na usapin.</p>
+
+<blockquote>
+  Hindi awtomatikong nagiging Bise Presidente ang isang senator-judge dahil bumoto siya para sa conviction.
+</blockquote>
+
+<p>Hindi rin sapat ang sarili niyang boto upang matiyak na siya ang pipiliin ng Pangulo o makakakuha ng kinakailangang confirmation.</p>
+
+<p>Kung ang simpleng posibilidad na mapili ang sapat nang dahilan upang hindi bumoto, maaari ring lumitaw ang parehong tanong sa ibang kwalipikadong senador, dahil kabilang din sila sa maaaring pagpilian ng Pangulo.</p>
+
+<p><strong>Ngunit may malaking pagkakaiba ang pagiging kabilang lamang sa maaaring pagpilian at ang pagkakaroon ng konkretong personal na interes sa magiging resulta ng isang paglilitis.</strong></p>
+
+<h2>ANG NANGYARI PAGKATAPOS AY HINDI AWTOMATIKONG PATUNAY NG MOTIBO NOONG UNA</h2>
+
+<p>Mahalagang paghiwalayin ang apat na sitwasyon:</p>
+
+<ul>
+  <li>Posibilidad na mapili sa isang posisyon.</li>
+  <li>Personal na ambisyong makuha ang posisyon.</li>
+  <li>Naunang usapan o konkretong pangako tungkol sa posisyon.</li>
+  <li>Paggamit ng opisyal na kapangyarihan upang makuha ang posisyon.</li>
+</ul>
+
+<p><strong>Hindi awtomatikong pinatutunayan ng isa ang lahat ng iba pa.</strong></p>
+
+<p>Katotohanang tumakbo si Sotto bilang Bise Presidente noong 2022. Ngunit hindi sapat ang dating kandidatura upang patunayang ang pagkakaroon ng panibagong oportunidad ang naging motibo ng kanyang boto sa impeachment.</p>
+
+<p>Noong mismong araw ng pagboto, Disyembre 17, ipinaliwanag ni Sotto na sa kanyang pagsusuri ay hindi nakapagharap ang respondent at ang depensa ng sapat na corroborating evidence upang maipaliwanag at mapabulaanan ang mga alegasyon tungkol sa unexplained wealth.</p>
+
+<p>Ito ang kanyang inilahad na dahilan noong mismong araw ng pagboto, bago pa man ipahayag ang pormal na nominasyon sa kanya.</p>
+
+<p>Sa mga sumunod na pampublikong ulat, itinanggi rin niyang ang posibilidad ng pansariling pakinabang ang naging batayan ng kanyang boto.</p>
+
+<p>Mahalaga ang mga pahayag na ito sa pagtatatag ng chronology at ng kanyang ipinaliwanag na posisyon, ngunit hindi sila independiyenteng patunay ng kanyang personal na motibo.</p>
+
+<p>Sa ulat ng ABS-CBN noong Disyembre 21, sinabi rin ni Sotto na may presidential emissary na lumapit sa kanya ilang araw bago ang pormal na nominasyon upang itanong kung tatanggapin niya ang posisyon sakaling mabakante ito.</p>
+
+<p>Iniulat din na noong Linggo, Disyembre 20, nakatanggap siya ng tawag mula kay Executive Secretary Ralph Recto upang isaayos ang pagpupulong nila ng Pangulo kinabukasan.</p>
+
+<p>Ang naturang tawag ay naganap pagkatapos ng conviction. Gayunman, hindi nito natitiyak kung kailan eksaktong naganap ang unang komunikasyon sa pamamagitan ng emissary, kung ito ay bago o pagkatapos ng botohan, at kung ano ang buong nilalaman ng kanilang pag-uusap.</p>
+
+<p>Mahalagang detalye ito sa anumang seryosong pagsusuri ng posibleng conflict of interest.</p>
+
+<blockquote>
+  Hindi dapat ipagpalagay na napatunayan nang may kasunduan bago bumoto. Hindi rin dapat ipagpalagay na napatunayan nang walang anumang naunang komunikasyon.
+</blockquote>
+
+<p>Sa social psychology, may tinatawag na <strong>hindsight bias.</strong></p>
+
+<p>Ipinaliwanag nina Neal Roese at Kathleen Vohs sa kanilang research review noong 2012 ang tendensiyang tingnan ang isang naganap nang resulta na parang mas madali itong mahulaan bago pa man ito nangyari.</p>
+
+<p>Dahil alam na natin ngayon kung sino ang naging successor, maaaring magmukhang tiyak sa ating pananaw ang isang resulta na hindi pa naman tiyak noong ginagawa ang naunang desisyon.</p>
+
+<p><strong>Ang dapat suriin ay kung ano ang alam, napag-usapan o makatwirang inaasahan ng isang opisyal noong panahong kailangan niyang magdesisyon.</strong></p>
+
+<p>Hindi lamang kung ano ang nangyari pagkatapos.</p>
+
+<p>Gayunman, hindi rin kailangang garantisado ang pansariling pakinabang bago magkaroon ng posibleng conflict of interest. Ang isang konkretong interes o makatwirang inaasahang benepisyo ay maaari nang mangailangan ng ethical scrutiny.</p>
+
+<blockquote>
+  Ang pakinabang na dumating pagkatapos ng isang desisyon ay hindi, sa sarili lamang nito, patunay na iyon ang dahilan ng desisyon.
+</blockquote>
+
+<p>Mahalagang paghiwalayin ang posibilidad, makatwirang pagdududa, konkretong ebidensiya at napatunayang paratang.</p>
+
+<h2>CONFLICT OF INTEREST — HINDI LAHAT AY HAKA-HAKA, HINDI RIN LAHAT AY KATIWALIAN</h2>
+
+<p>Sa international guidelines ng Organisation for Economic Co-operation and Development o OECD, kinikilala ang tatlong sitwasyon ng conflict of interest.</p>
+
+<p><strong>ACTUAL CONFLICT OF INTEREST</strong> — may umiiral na pansariling interes na maaaring makaimpluwensiya nang hindi nararapat sa kasalukuyang opisyal na tungkulin.
+<br><strong>POTENTIAL CONFLICT OF INTEREST</strong> — may pansariling interes na maaaring sumalungat sa opisyal na tungkulin kung magkaroon ng kaugnay na responsibilidad o partikular na sitwasyon sa hinaharap.
+<br><strong>APPARENT CONFLICT OF INTEREST</strong> — sa makatwirang pananaw ng iba, maaaring magmukhang naiimpluwensiyahan ng pansariling interes ang pagtupad sa tungkulin, kahit hindi naman talaga ito ang nangyayari.</p>
+
+<p><strong>Hindi nangangahulugang may katiwalian agad kapag may conflict of interest.</strong></p>
+
+<p>Ngunit kapag hindi ito natukoy, naipaliwanag o napamahalaan nang maayos, maaari nitong pahinain ang integridad ng isang institusyon.</p>
+
+<p>Halimbawa, kung ang isang miyembro ng procurement committee ay may personal na interes sa negosyong maaaring makinabang sa kontratang kanyang sinusuri, hindi sapat na sabihin niyang magiging patas naman siya.</p>
+
+<p>Maaaring kailanganin ang disclosure, inhibition, divestment o iba pang hakbang ayon sa umiiral na batas at mga tuntunin.</p>
+
+<p>Sa Pilipinas, ang partikular na depinisyon ng conflict of interest sa Section 3(i) ng RA 6713 ay nakatuon sa mga tungkulin o substantial interests ng isang opisyal sa pribadong korporasyon o negosyo na maaaring sumalungat sa matapat na pagtupad ng kanyang opisyal na tungkulin.</p>
+
+<p>May mga hiwalay ding probisyon tungkol sa financial and material interests, paggamit ng confidential information, pagtanggap ng regalo at iba pang ipinagbabawal na gawain.</p>
+
+<p>Mas malawak ang pangkalahatang ethical framework ng OECD kaysa sa partikular na statutory definition na iyon. Kinikilala rin nito ang posibilidad ng conflicts na nagmumula sa personal na ugnayan, affiliations at iba pang hindi direktang pinansiyal na interes.</p>
+
+<p>Hindi maaaring basta gamitin ang international guidelines bilang awtomatikong legal na disqualification sa Philippine impeachment proceedings.</p>
+
+<p>Gayunman, kapaki-pakinabang ang mga ito sa pag-unawa kung bakit mahalagang suriin hindi lamang ang aktuwal na katiwalian, kundi pati ang makatwirang panganib na makompromiso ang impartiality at public trust.</p>
+
+<blockquote>
+  Hindi dapat gamitin ang delikadesa upang piliting talikuran ang isang lehitimong tungkulin.
+  <br>Hindi rin dapat gamitin ang tungkulin upang pagtakpan ang pansariling interes.
+</blockquote>
+
+<h2>LEGAL BA? NARARAPAT BA?</h2>
+
+<blockquote>
+  Hindi lahat ng legal ay awtomatikong moral.
+  <br>Hindi rin lahat ng itinuturing na imoral ay awtomatikong ilegal.
+</blockquote>
+
+<p>Maaaring legal ang pagtanggap sa isang posisyon ngunit mayroon pa ring makatwirang tanong tungkol sa ethical propriety nito.</p>
+
+<p>Sa kaso ng isang dating senator-judge na tumanggap ng posisyong nabakante matapos ang conviction, lehitimong itanong kung ang naturang pagtanggap ay maaaring lumikha ng appearance of impropriety.</p>
+
+<p>Ang pagtanggi sa posisyon ay maaaring maging isang personal na moral choice upang maiwasan ang naturang pagdududa.
+<br>Ngunit ang personal na moral choice ay hindi awtomatikong katumbas ng legal na obligasyon o disqualification.</p>
+
+<p>Hindi rin nangangahulugang napatunayan na ang masamang motibo ng isang opisyal dahil lamang may ibang taong naniniwalang mas nararapat sana siyang tumanggi.</p>
+
+<p>Sa halip na basta magdeklara ng kawalan o pagkakaroon ng delikadesa, mas mahalagang itanong:</p>
+
+<p><strong>Ano ang personal na interes na umiiral noong ginawa ang desisyon?
+<br>May naunang pangako, kasunduan o komunikasyon bang dapat ipaliwanag?
+<br>May sapat bang batayan upang sabihing naapektuhan ang impartiality?
+<br>Nasunod ba ang mga naaangkop na legal at constitutional processes?
+<br>At sapat ba ang transparency upang matugunan ang makatwirang pagdududa ng publiko?</strong></p>
+
+<p>Hindi kailangang patunayan muna ng mamamayan ang katiwalian bago siya magkaroon ng lehitimong dahilan upang magtanong tungkol sa posibleng conflict of interest.</p>
+
+<p>Ngunit may pananagutan din siyang huwag ituring na napatunayang katotohanan ang isang alegasyong wala pang sapat na ebidensiya.</p>
+
+<p><strong>Magkaiba ang evidentiary burden ng isang nag-aakusa at ang ethical responsibility ng isang opisyal na maging transparent sa mga usaping may kinalaman sa public trust.</strong></p>
+
+<p>Ang legalidad ay sinusuri ayon sa batas.
+<br>Ang ethical propriety ay sinusuri ayon sa tungkulin, interes, mga pangyayari at epekto sa tiwala ng publiko.</p>
+
+<p><strong>Pareho silang mahalaga, ngunit hindi sila magkapareho.</strong></p>
+
+<h2>KAPAG ANG NANGANGARAL NG DELIKADESA AY SIYA RING SINUSUKAT NITO</h2>
+
+<p>Noong Disyembre 25, 2026, sinabi ni dating Bise Presidente Sara Duterte na kung siya ang nasa katayuan ng kanyang successor bilang dating senator-judge, hindi niya tatanggapin ang posisyon dahil sa delikadesa.</p>
+
+<p>Pitong araw bago nito, noong Disyembre 18, iniulat at ipinakita sa mga video ng news organizations na itinaas niya ang kanyang gitnang daliri nang tanungin kung ano ang kanyang mensahe kay Pangulong Ferdinand Marcos Jr.</p>
+
+<p>Magkaiba ang konteksto ng dalawang pangyayari, ngunit parehong maaaring suriin sa mas malawak na usapin ng sense of propriety at moral consistency.</p>
+
+<p><strong>Hindi lamang sa pagtanggap o pagtanggi sa isang posisyon nasusukat ang delikadesa.</strong></p>
+
+<p>Nasusukat din ito sa paraan ng pagsasalita, pakikitungo sa ibang tao, pagharap sa kritisismo, hindi pagkakasundo, pananagutan at pagkatalo.</p>
+
+<p>Maaaring maging matapang nang hindi nang-iinsulto.
+<br>Maaaring maging direkta nang hindi nanghahamak.
+<br>Maaaring kuwestiyunin ang isang desisyon nang hindi kinakailangang gumamit ng mapanlait na pananalita o kilos.</p>
+
+<p>Hindi rin nangangahulugang kawalan ng delikadesa ang paggamit ng lehitimong legal remedies upang ipagtanggol ang sariling karapatan.</p>
+
+<p>Sa pagkakataong iyon, dating opisyal na si Duterte, kaya ang naturang gesture ay mas angkop suriin sa konteksto ng personal na asal, dignidad at moral consistency, hindi awtomatikong bilang paglabag sa RA 6713 ng isang incumbent public official.</p>
+
+<p>Hindi rin magkapareho ang uri at posibleng bigat ng isang institutional conflict of interest at isang usapin ng personal na asal.</p>
+
+<p>Ang una ay maaaring makaapekto sa impartiality at integridad ng paggamit ng opisyal na kapangyarihan. Ang ikalawa ay maaaring suriin ayon sa propriety, paggalang at konteksto ng pagkilos.</p>
+
+<p><strong>Ang paggamit ng parehong moral na pamantayan ay hindi nangangahulugang magkapareho ang uri, bigat at legal na epekto ng lahat ng pagkilos.</strong></p>
+
+<p>Hindi rin sapat ang isang gesture upang makagawa ng konklusyon tungkol sa kabuuang pagkatao ng isang indibidwal.</p>
+
+<p>Ngunit maaaring suriin ang isang partikular na kilos ayon sa mga pagpapahalagang hinihingi rin ng isang tao sa iba.</p>
+
+<p>May kailangan ding iwasang logical fallacy na tinatawag na <em>tu quoque</em> — ang pagbabasura sa isang argumento dahil hindi ito isinasabuhay ng mismong taong nagsasabi nito.</p>
+
+<blockquote>
+  Kung tama ang isang prinsipyo, hindi ito nagiging mali dahil lamang hindi ito nasunod ng nangangaral.
+</blockquote>
+
+<p>Ngunit hindi rin nangangahulugang dapat nang ilibre sa pagsusuri ang kanyang sariling pagkilos.</p>
+
+<p><strong>Magkaiba ang katotohanan ng isang prinsipyo at ang moral credibility ng taong nangangaral nito.</strong></p>
+
+<p>Parehong maaaring suriin, ngunit hindi dapat paghaluin.</p>
+
+<h2>MORAL HYPOCRISY — KAPAG MAS MADALING MAGMUKHANG TAMA KAYSA GUMAWA NG TAMA</h2>
+
+<p>Sa mga pag-aaral nina C. Daniel Batson at mga kasama noong 1997 at 1999, sinuri ang behavioral phenomenon na tinatawag na <strong>moral hypocrisy.</strong></p>
+
+<p>Sa mga kontroladong eksperimento, nakita kung paano maaaring gumamit ang ilang tao ng paraang mukhang patas habang pinananatili ang desisyong nagbibigay sa kanila ng personal na pakinabang.</p>
+
+<p>Sa kanilang 1997 study, halimbawa, ang ilan sa mga participants na gumamit ng coin toss bilang tila patas na paraan ng pagpapasya ay nauwi pa rin sa pagpili ng gawaing mas kapaki-pakinabang para sa kanilang sarili.</p>
+
+<p>Sa sumunod na pag-aaral noong 1999, sinuri rin kung paano maaaring umiwas ang isang tao sa tahasang paghahambing ng kanyang sariling kilos sa moral na pamantayang kinikilala niya.</p>
+
+<p>Hindi nito pinatutunayang mapagkunwari ang lahat ng tao. Hindi rin maaaring gamitin ang mga kontroladong eksperimento bilang psychological diagnosis ng isang partikular na politiko o direktang sukatan ng asal ng buong populasyon.</p>
+
+<p>Ngunit nagbibigay ito ng mahalagang paliwanag kung bakit maaaring magkaroon ng agwat sa pagitan ng moral na prinsipyong ipinahahayag ng isang tao at ng kanyang aktuwal na pagkilos.</p>
+
+<p>Maaaring ipaglaban ng isang opisyal ang transparency ngunit umiwas sa mga lehitimong tanong tungkol sa kanyang sariling pamamahala.
+<br>Maaaring kondenahin ng isang politiko ang favoritism ngunit humingi ng hindi nararapat na espesyal na konsiderasyon para sa kanyang mga kakampi.
+<br>Maaaring mangaral ang isang tao tungkol sa respeto ngunit hindi ito maipakita kapag siya ang pinupuna.
+<br>Maaari ring mangyari ito sa ordinaryong mamamayan.</p>
+
+<blockquote>
+  Ang mahalagang tanong ay hindi lamang kung anong prinsipyo ang sinasabi nating pinaniniwalaan natin.
+  <br>Ang tanong ay kung sinusunod pa rin ba natin ito kapag may personal na kapalit ang pagsunod dito.
+</blockquote>
+
+<h2>BAKIT MADALAS NAGBABAGO ANG ATING PAMANTAYAN?</h2>
+
+<p>May paliwanag din dito ang social psychology.</p>
+
+<p>Ang <strong>in-group bias</strong> ay ang tendensiyang maging mas paborable sa mga taong itinuturing nating kabilang sa sariling grupo.</p>
+
+<p>Mayroon ding <strong>motivated reasoning,</strong> na tinalakay ni Ziva Kunda sa kanyang research review noong 1990. Ipinapaliwanag nito kung paano maaaring maimpluwensiyahan ng konklusyong nais nating marating ang paraan ng paghahanap, pagpili at pagsusuri natin sa impormasyon.</p>
+
+<p>Sa isang pag-aaral nina Pierce Ekstrom at mga kasama na inilathala sa Personality and Social Psychology Bulletin noong 2025, sinuri sa tatlong eksperimento kung paano tumutugon ang mga tao sa misconduct ng mga politiko.</p>
+
+<p>Sa ilang sitwasyon, mas positibo ang naging pagtanggap ng mga partisan sa mga paliwanag na nagtatanggi o nagbibigay-katwiran sa misconduct ng politikong kabilang sa sarili nilang partido, kumpara sa pananahimik nito.</p>
+
+<p>Hindi nakita ang parehong benepisyo sa mga paliwanag ng politikong kabilang sa kabilang grupo.</p>
+
+<p>Hindi ito nangangahulugang ganito ang lahat ng botante. Hindi rin ito direktang pagsukat sa ugali ng mga Pilipino.</p>
+
+<p>Ngunit ipinapakita nito kung paano maaaring maimpluwensiyahan ng political identity ang ating moral judgment.</p>
+
+<p>Sa Pilipinas, mayroon ding mga pag-aaral tungkol sa epekto ng personal, pampamilya at panlipunang ugnayan sa politika.</p>
+
+<p>Sa pag-aaral nina Cesi Cruz, Julien Labonne at Pablo Querubín na inilathala sa American Economic Review noong 2017, sinuri ang family networks ng mahigit 20 milyong indibidwal mula sa humigit-kumulang 15,000 komunidad sa Pilipinas.</p>
+
+<p>Natuklasan nilang mas madalas nagmumula ang mga kandidato sa mga pamilyang may mas sentral na ugnayan sa komunidad, at nakatutulong ang ganitong network sa pagkakaroon ng electoral advantage.</p>
+
+<p>Sa hiwalay na pag-aaral ni Cesi Cruz na inilathala noong 2019 tungkol sa social networks at vote buying, gumamit siya ng survey ng 864 na sambahayan mula sa apat na munisipalidad sa Isabela pagkatapos ng 2010 elections.</p>
+
+<p>Natuklasang mas madalas maging target ng vote buying ang mga indibidwal na may mas maraming ugnayan sa pamilya at mga kaibigan.</p>
+
+<p>Lokal na sample ito, hindi nationwide survey, kaya hindi dapat gamitin upang magtakda ng pangkalahatang prevalence ng vote buying sa buong Pilipinas.</p>
+
+<p>Hindi masama ang pagkakaroon ng malapit na pamilya, komunidad o samahan. Hindi rin pinatutunayan ng mga pag-aaral na ang lahat ng political supporters ay nakikilahok sa patronage o vote buying.</p>
+
+<p>Ang ipinapakita ng mga ito ay ang kapangyarihan ng personal at panlipunang ugnayan sa paghubog ng political behavior.</p>
+
+<p><strong>Nagiging problema ito kapag ang katapatan sa isang tao o grupo ay mas makapangyarihan na kaysa sa patas na pamantayan ng pananagutan.</strong></p>
+
+<p>Kapag ang maling gawain ay tinatanggap dahil kamag-anak, kaibigan, kababayan o kakampi ang gumawa nito, kailangang suriin kung prinsipyo pa ba ang ipinaglalaban o personal na katapatan na lamang.</p>
+
+<blockquote>
+  Hindi kailangang talikuran ang sariling grupo upang maging makatarungan.
+  <br>Kailangan lamang kilalanin na maaari ring magkamali ang taong ating pinagkakatiwalaan.
+</blockquote>
+
+          <h2>MAY TUNAY NA HALAGA ANG INTEGRIDAD SA PANG-ARAW-ARAW NA BUHAY</h2>
+
+<p>Sa Global Corruption Barometer–Asia 2020 ng Transparency International, lumabas na sa Pilipinas:</p>
+
+<ul>
+  <li><strong>86%</strong> ng mga respondent ang nagturing sa government corruption bilang malaking problema.</li>
+  <li><strong>19%</strong> ng mga gumamit ng mga sinuring serbisyong pampubliko ang nag-ulat na nagbayad sila ng suhol sa nakaraang 12 buwan.</li>
+</ul>
+
+<p>Hindi ito kasalukuyang survey at hindi rin direktang sukatan ng delikadesa.</p>
+
+<p>Ngunit ipinapakita nito na ang usapin ng public-service integrity ay may konkretong kaugnayan sa karanasan ng ordinaryong mamamayan.</p>
+
+<p>Sa OECD Survey on Drivers of Trust in Public Institutions na inilathala noong 2024, gamit ang datos noong 2023 mula sa 30 bansang kasapi ng OECD, <strong>39%</strong> ang nag-ulat ng mataas o katamtamang mataas na tiwala sa kanilang national government, samantalang <strong>44%</strong> ang may mababa o walang tiwala.</p>
+
+<p>Kabilang sa mahahalagang salik na kaugnay ng institutional trust ang fairness, integrity, accountability, paggamit ng mapatutunayang ebidensiya sa paggawa ng desisyon at paniniwalang kumikilos ang mga institusyon para sa kapakanan ng publiko.</p>
+
+<p>Hindi datos ng Pilipinas ang mga porsiyentong ito at hindi rin nangangahulugang kawalan lamang ng delikadesa ang sanhi ng mababang tiwala sa gobyerno.</p>
+
+<p>Ngunit nagbibigay ang mga pag-aaral ng mas malawak na konteksto kung bakit mahalaga ang ethical governance sa isang lipunan.</p>
+
+<p><strong>Kapag humihina ang tiwala sa institusyon, hindi lamang reputasyon ng politiko ang nakataya.</strong>
+<br>Nakataya rin ang tiwala ng mamamayan na patas ang pagpapatupad ng batas, makatarungan ang paggamit ng pondo at hindi kinakailangang magkaroon ng kakilala o koneksiyon upang makatanggap ng serbisyong nararapat sa kanya.</p>
+
+<p>Para sa ordinaryong mamamayan, ang integridad sa serbisyo publiko ay hindi abstract na konsepto.</p>
+
+<p>Maaari itong mangahulugan ng ayuda na makarating sa tunay na nangangailangan, permit na maaprubahan nang hindi kailangang manuhol, kontratang hindi pinaboran ang kakilala at reklamong pinakinggan kahit walang makapangyarihang padrino.</p>
+
+<p><strong>Diyan nagiging konkreto ang halaga ng delikadesa.</strong></p>
+
+<h2>HINDI LAMANG ITO PARA SA MGA NASA MATAAS NA POSISYON</h2>
+
+<p>May delikadesang kailangang pairalin ang opisyal na may kapangyarihang mag-apruba ng kontrata.
+<br>May delikadesang kailangang pairalin ang kawani na humahawak ng dokumento ng mamamayan.
+<br>May delikadesang kailangang pairalin ang opisyal ng barangay na namamahagi ng ayuda.
+<br>May delikadesang kailangang pairalin ang pulis na nagpapatupad ng batas.
+<br>May delikadesang kailangang pairalin ang sinumang may kapangyarihang magdesisyon para sa kapakanan ng ibang tao.</p>
+
+<p>Kapag may kamag-anak na humihingi ng hindi nararapat na espesyal na pagtrato, kaya bang tumanggi?
+<br>Kapag may pagkakamaling nagawa, kaya bang aminin at itama?
+<br>Kapag may lehitimong tanong mula sa mamamayan, kaya bang sumagot nang hindi nananakot o nanghahamak?
+<br>Kapag may personal na interes na maaaring makompromiso ang tungkulin, kaya bang ihayag at pamahalaan ito nang maayos?
+<br>Kapag hindi na makatwirang maipagpatuloy ang paghawak sa isang posisyon, kaya bang bumitaw?</p>
+
+<blockquote>
+  At kapag ang pagtupad sa tungkulin ay maaaring makasira sa sariling popularidad, kaya pa rin bang gawin ang nararapat?
+</blockquote>
+
+<p>Gayunman, hindi dapat umasa lamang ang isang lipunan sa personal na delikadesa ng mga opisyal nito.</p>
+
+<p>Kailangan din ng malinaw na mga tuntunin, transparent na proseso, independent oversight, mekanismo ng reklamo, wastong imbestigasyon at pagpapatupad ng pananagutan.</p>
+
+<p><strong>Hindi kapalit ng accountability ang personal na konsensiya.</strong></p>
+
+<p>Hindi rin awtomatikong nawawala ang lahat ng posibleng legal na pananagutan sa isang paglabag dahil lamang nagbitiw sa posisyon ang isang opisyal. Nakadepende ang mga legal na epekto nito sa uri ng pananagutan, umiiral na batas at mga pangyayari.</p>
+
+<blockquote>
+  Ang delikadesa ay mahalagang katangian ng isang lingkod ng bayan, ngunit kailangan din ng mga institusyong hindi umaasa lamang sa kabutihang-loob ng mga nakaupo rito.
+</blockquote>
+
+<h2>MAY PANANAGUTAN DIN ANG MAMAMAYAN</h2>
+
+<p>Bilang mamamayan, may sarili rin tayong pamantayang dapat suriin.</p>
+
+<blockquote>
+  Kapag ang politikong hindi natin gusto ay gumawa ng isang bagay na itinuturing nating mali, pareho rin ba ang magiging pagsusuri natin kung ang paborito nating politiko ang gumawa nito?
+</blockquote>
+
+<p><strong>Pareho ba ang hinihingi nating ebidensiya?
+<br>Pareho ba ang ating pag-unawa sa batas?
+<br>Pareho ba ang hinihingi nating pananagutan?
+<br>Pareho ba ang ating pagpapahalaga sa dignidad, respeto at integridad?</strong></p>
+
+<p>Hindi kailangang maging magkapareho ang lahat ng konklusyon dahil maaaring magkakaiba ang ebidensiya, tungkulin, konteksto at bigat ng mga pangyayari.</p>
+
+<p>Ang pagkakaroon ng iisang pamantayan ay hindi nangangahulugang magkakapareho na ang lahat ng pagkilos o pare-pareho ang antas ng pananagutan.
+<br><strong>Ang ibig sabihin nito ay walang taong awtomatikong ligtas sa pagsusuri dahil lamang sa kanyang pangalan, posisyon, partido o relasyon sa atin.</strong></p>
+
+<blockquote>
+  Hindi nangangahulugang wala kang pinapanigan kapag marunong kang kumilala ng tama at mali sa magkabilang panig.
+  <br>Nangangahulugan lamang itong hindi mo isinuko ang sariling kakayahang magsuri kapalit ng katapatan sa isang personalidad.
+</blockquote>
+
+<h2>ANG TUNAY NA SUKATAN NG DELIKADESA</h2>
+
+<p>Ang delikadesa ay hindi nasusukat sa dami ng beses na binanggit mo ito sa iyong mga talumpati.</p>
+
+<p>Hindi ito nasusukat sa taas ng pinag-aralan, bigat ng apelyido, haba ng karanasan, laki ng kayamanan o dami ng tagasuporta.</p>
+
+<p>Hindi rin ito isang katangiang awtomatikong taglay ng isang tao dahil lamang sa kanyang propesyon o posisyon.</p>
+
+<p><strong>Nasusukat ito sa pagkakapare-pareho ng kanyang prinsipyo, pananalita, pagkilos at pagtupad sa pananagutan.</strong></p>
+
+<p>Sa kakayahang unahin ang tungkulin kaysa pansariling interes.
+<br>Sa kahandaang magpaliwanag kapag may makatwirang pagdududa.
+<br>Sa paggalang sa kapwa kahit may hindi pagkakasundo.
+<br>Sa pagkilala sa sariling pagkakamali kahit walang pumipilit.</p>
+
+<p><strong>At sa pagtanggap na ang pamantayang hinihingi sa iba ay dapat ding kayang sundin ng sarili.</strong></p>
+
+<p>Maaaring magpalit ang Pangulo.
+<br>Maaaring magpalit ang Bise Presidente.
+<br>Maaaring magpalit ang mga nakaupo sa Senado, Kongreso at mga lokal na pamahalaan.</p>
+
+<p><strong>Ngunit hindi dapat magpalit ang pamantayan ng integridad at pananagutan sa bawat pagpapalit ng personalidad na nasa kapangyarihan.</strong></p>
+
+<blockquote>
+  ANG DELIKADESA AY HINDI NAMIMILI NG TAONG PAGLALAPATAN — PAREHO ANG PAMANTAYAN SA NANGANGARAL AT SA PINANGANGARALAN.
+</blockquote>
+          
+        </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+        <section class="article-sources" aria-labelledby="sources-heading">
+
+  <h2 class="sources-title" id="sources-heading">MGA SANGGUNIAN</h2>
+
+  <h3>LEGAL AT CONSTITUTIONAL BASIS</h3>
+
+  <ul class="sources-list">
+
+    <li>
+      <a href="https://lawphil.net/consti/cons1987.html" target="_blank" rel="noopener noreferrer">1987 Philippine Constitution — Article VII, Section 9; Article XI, Sections 1, 3(6) at 3(7).</a>
+    </li>
+
+    <li>
+      <a href="https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html" target="_blank" rel="noopener noreferrer">Republic Act No. 6713 — Code of Conduct and Ethical Standards for Public Officials and Employees, particularly Sections 2, 3, 4, 7 at 9.</a>
+    </li>
+
+    <li>
+      <a href="https://senate.gov.ph/hq/uploads/stand_alone/pdfs/16394881-a838-4d3e-90ee-af89cede94b7.pdf" target="_blank" rel="noopener noreferrer">Senate of the Philippines — The Rules of the Senate, 2026 Edition. Rules of Procedure on Impeachment Trials, particularly Rule III, pp. 106–107; Rule XXI, pp. 114–115; prescribed oath.</a>
+    </li>
+
+    <li>
+      <a href="https://sc.judiciary.gov.ph/press-briefer-december-11-2026/" target="_blank" rel="noopener noreferrer">Supreme Court of the Philippines — Press Briefer, December 11, 2026, regarding the impeachment voting threshold.</a>
+    </li>
+
+    <li>
+      <a href="https://sc.judiciary.gov.ph/senior-associate-justice-leonen-to-administer-oath-of-office-of-vice-president-sotto/" target="_blank" rel="noopener noreferrer">Supreme Court of the Philippines — Constitutional succession, oath of Vice President Sotto and pending motions, December 23, 2026.</a>
+    </li>
+
+  </ul>
+
+  <h3>SOCIO-CULTURAL AT BEHAVIORAL RESEARCH</h3>
+
+  <ul class="sources-list">
+
+    <li>
+      <a href="https://doi.org/10.1111/1467-839X.00054" target="_blank" rel="noopener noreferrer">Pe-Pua, R. &amp; Protacio-Marcelino, E. (2000). Sikolohiyang Pilipino (Filipino Psychology): A Legacy of Virgilio G. Enriquez. Asian Journal of Social Psychology.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1080/09552367.2015.1043173" target="_blank" rel="noopener noreferrer">Reyes, J. (2015). Loób and Kapwa: An Introduction to a Filipino Virtue Ethics. Asian Philosophy.</a>
+    </li>
+
+    <li>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/9177020/" target="_blank" rel="noopener noreferrer">Batson, C. D., et al. (1997). In a Very Different Voice: Unmasking Moral Hypocrisy. Journal of Personality and Social Psychology.</a>
+    </li>
+
+    <li>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/10510506/" target="_blank" rel="noopener noreferrer">Batson, C. D., et al. (1999). Moral Hypocrisy: Appearing Moral to Oneself Without Being So. Journal of Personality and Social Psychology.</a>
+    </li>
+
+    <li>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/2270237/" target="_blank" rel="noopener noreferrer">Kunda, Z. (1990). The Case for Motivated Reasoning. Psychological Bulletin.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1177/1745691612454303" target="_blank" rel="noopener noreferrer">Roese, N. J. &amp; Vohs, K. D. (2012). Hindsight Bias. Perspectives on Psychological Science.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1257/aer.20150343" target="_blank" rel="noopener noreferrer">Cruz, C., Labonne, J. &amp; Querubín, P. (2017). Politician Family Networks and Electoral Outcomes: Evidence from the Philippines. American Economic Review.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1177/0010414018784062" target="_blank" rel="noopener noreferrer">Cruz, C. (2019). Social Networks and the Targeting of Vote Buying. Comparative Political Studies.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1177/01461672241247084" target="_blank" rel="noopener noreferrer">Ekstrom, P. D., et al. (2025). On the Defensive: Identity, Language, and Partisan Reactions to Political Scandal. Personality and Social Psychology Bulletin.</a>
+    </li>
+
+  </ul>
+
+  <h3>PUBLIC INTEGRITY, CORRUPTION AT INSTITUTIONAL TRUST</h3>
+
+  <ul class="sources-list">
+
+    <li>
+      <a href="https://legalinstruments.oecd.org/en/instruments/130" target="_blank" rel="noopener noreferrer">OECD — Recommendation of the Council on Guidelines for Managing Conflict of Interest in the Public Service.</a>
+    </li>
+
+    <li>
+      <a href="https://doi.org/10.1787/9a20554b-en" target="_blank" rel="noopener noreferrer">OECD — Survey on Drivers of Trust in Public Institutions: 2024 Results.</a>
+    </li>
+
+    <li>
+      <a href="https://www.transparency.org/en/countries/philippines" target="_blank" rel="noopener noreferrer">Transparency International — Global Corruption Barometer–Asia 2020, Philippines.</a>
+    </li>
+
+  </ul>
+
+  <h3>CONTEMPORARY CASE REFERENCES</h3>
+
+  <ul class="sources-list">
+
+    <li>
+      <a href="https://www.gmanetwork.com/news/topstories/nation/1012946/senate-reaches-14-votes-to-convict-sara-duterte/story/" target="_blank" rel="noopener noreferrer">GMA News — Sara Duterte Found Guilty, 15 Votes Oust VP, December 17, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.gmanetwork.com/news/topstories/nation/1012964/tito-sotto-s-vote-sara-duterte-guilty/story/" target="_blank" rel="noopener noreferrer">GMA News — Tito Sotto's Vote: Sara Duterte Guilty, December 17, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.abs-cbn.com/news/nation/2026/12/18/sara-duterte-flashes-middle-finger-in-message-for-marcos-1425" target="_blank" rel="noopener noreferrer">ABS-CBN News — Sara Duterte Flashes Middle Finger in Message for Marcos, December 18, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.abs-cbn.com/news/nation/2026/12/21/anc-marcos-nominates-sen-tito-sotto-as-next-vice-president-following-ouster-of-sara-duterte-2240" target="_blank" rel="noopener noreferrer">ABS-CBN News — Marcos Nominates Sen. Tito Sotto as Next Vice President Following Ouster of Sara Duterte, December 21, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.gmanetwork.com/news/topstories/nation/1013451/robin-padilla-bong-go-ask-sc-to-stop-sotto-s-confirmation-as-vp/story/" target="_blank" rel="noopener noreferrer">GMA News — Robin Padilla, Bong Go Ask SC to Stop Sotto's Confirmation as VP, December 22, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.gmanetwork.com/news/topstories/nation/1013502/house-confirms-tito-sotto-s-nomination-as-vice-president/story/" target="_blank" rel="noopener noreferrer">GMA News — Tito Sotto Confirmed by Congress as Vice President, December 23, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.gmanetwork.com/news/topstories/nation/1013585/tito-sotto-sworn-in-as-16th-philippine-vice-president/story/" target="_blank" rel="noopener noreferrer">GMA News — Tito Sotto Sworn In as 16th Philippine Vice President, December 24, 2026.</a>
+    </li>
+
+    <li>
+      <a href="https://www.abs-cbn.com/news/nation/2026/12/25/sara-duterte-says-she-would-ve-declined-vp-post-if-she-were-sotto-out-of-delicadeza-1314" target="_blank" rel="noopener noreferrer">ABS-CBN News — Sara Duterte Says She Would've Declined VP Post If She Were Sotto Out of Delicadeza, December 25, 2026.</a>
+    </li>
+
+  </ul>
+
+</section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
