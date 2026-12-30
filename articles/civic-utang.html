@@ -1,1 +1,2550 @@
+<!--
+======================================================
+jhElmEr WEBSITE
+MOTHER CIVIC EXPLAINER TEMPLATE — VERSION 2
+======================================================
 
+FILE:
+_templates/civic-article.html
+
+PURPOSE:
+Ito ang permanenteng mother template para sa lahat ng
+Civic Explainer articles ng jhElmEr website.
+
+Huwag direktang gamitin o baguhin ang mother file para
+sa isang published article.
+
+------------------------------------------------------
+PUBLISHING WORKFLOW
+------------------------------------------------------
+
+1. Duplicate ang civic-article.html mula sa
+   /_templates/ folder at ilagay ang duplicate sa
+   /articles/ folder.
+
+2. Palitan ang filename ng duplicate.
+
+   Halimbawa:
+   civic-red-tagging.html
+   civic-human-rights-due-process.html
+   civic-school-safety-act.html
+
+3. Palitan lamang ang sumusunod:
+
+   • Browser page title
+   • Meta description
+   • Canonical article URL
+   • Open Graph article URL
+   • Article title
+   • Main image filename
+   • Main image alt text
+   • Full article body
+   • Sources / References
+
+4. Idagdag ang bagong article sa pinakataas ng:
+
+   ../all-civic-explainers.html
+
+5. Gawin itong Latest Civic Explainer sa:
+
+   ../civic-explainers.html
+
+6. Gawin itong Latest Civic Explainer sa:
+
+   ../index.html
+
+7. Siguraduhing pareho ang article link sa:
+
+   • Homepage Latest Civic Explainer
+   • Civic Explainers Category Page
+   • Complete Civic Explainers Archive
+
+8. Test bago mag-commit:
+
+   • Header navigation
+   • Back navigation
+   • Main image
+   • Article text
+   • Source links
+   • Mobile portrait
+   • Mobile landscape
+   • Desktop
+
+------------------------------------------------------
+DO NOT MODIFY
+------------------------------------------------------
+
+• Header structure
+• Main navigation structure
+• Back navigation structure
+• Article layout structure
+• CSS class names
+• Typography system
+• Responsive behavior
+• Existing ../ navigation paths
+
+------------------------------------------------------
+IMPORTANT PATH RULE
+------------------------------------------------------
+
+Ang mother template ay naka-store sa /_templates/
+folder.
+
+Ang lahat ng published Civic Explainer articles ay
+inilalagay sa /articles/ folder.
+
+Ang mga relative path sa template ay nakasulat para
+sa FINAL PUBLISHED ARTICLE na nasa /articles/ folder.
+
+Kaya ang links papunta sa root files ay gumagamit ng:
+
+../
+
+Ang article images ay inilalagay sa:
+
+articles/images/
+
+Kaya ang image path sa article ay:
+
+images/filename.png
+images/filename.jpg
+
+Panatilihin ang original image extension.
+
+Ang canonical at Open Graph URL ng bawat published article
+ay dapat gumamit ng FINAL article filename.
+
+Halimbawa:
+
+https://jhelmersimplengtao.com/articles/civic-red-tagging.html
+
+======================================================
+END OF DEVELOPER NOTES
+======================================================
+-->
+
+<!DOCTYPE html>
+<html lang="tl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/favicon.png"
+>
+
+<link
+  rel="shortcut icon"
+  href="/favicon.ico"
+>
+   
+      <meta
+    name="description"
+    content="NOONG MANGUNGUTANG KA, ANG GALING MONG MAKIUSAP—NGAYONG KAILANGAN NANG MAGBAYAD, IKAW PA ANG KAILANGANG SUYUIN. Isang fact-based na Civic Explainer tungkol sa personal na pagpapautang, financial inclusion, impormal na social safety net, financial shame, social capital, legal na obligasyon sa pagbabayad ng utang, karapatan ng nagpautang, tiwala at pananagutan."
+  >
+
+  <link
+    rel="canonical"
+    href="https://jhelmersimplengtao.com/articles/civic-utang.html"
+  >
+
+  <meta
+    property="og:url"
+    content="https://jhelmersimplengtao.com/articles/civic-utang.html"
+  >
+
+  <title>NOONG MANGUNGUTANG KA, ANG GALING MONG MAKIUSAP—NGAYONG KAILANGAN NANG MAGBAYAD, IKAW PA ANG KAILANGANG SUYUIN | jhElmEr</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../main.css?v=3">
+
+  <style>
+    /* =========================================================
+       CIVIC EXPLAINER ARTICLE PAGE — VERSION 2
+
+       BLACK BRAND AREA
+       CREAM CONTENT AREA
+
+       TITLE → IMAGE → BODY → SOURCES
+    ========================================================= */
+
+    .civic-article-page {
+      min-height: 100vh;
+      margin: 0;
+
+      color: #242321;
+      background: #f4f0e8;
+    }
+
+    .civic-article-page,
+    .civic-article-page *,
+    .civic-article-page *::before,
+    .civic-article-page *::after {
+      box-sizing: border-box;
+    }
+
+    /* =========================================================
+       ARTICLE BACK NAVIGATION
+    ========================================================= */
+
+    .article-back-navigation {
+      position: relative;
+      z-index: 25;
+
+      border-top: 1px solid rgba(213, 173, 54, 0.12);
+      border-bottom: 1px solid rgba(213, 173, 54, 0.18);
+
+      background: #090a0c;
+    }
+
+    .article-back-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 7%;
+
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .article-back-link {
+      min-height: 38px;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      color: rgba(245, 241, 232, 0.68);
+
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition:
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .article-back-link:hover,
+    .article-back-link:focus-visible {
+      color: #d5ad36;
+      outline: none;
+      transform: translateX(-3px);
+    }
+
+    .article-back-arrow {
+      color: #d5ad36;
+
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .article-back-divider {
+      color: rgba(245, 241, 232, 0.22);
+
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       ARTICLE MAIN AREA
+    ========================================================= */
+
+    .civic-article-main {
+      position: relative;
+
+      width: 100%;
+      min-height: 100vh;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 88% 17%,
+          rgba(213, 173, 54, 0.08),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 12% 72%,
+          rgba(123, 30, 30, 0.045),
+          transparent 24%
+        ),
+        #f4f0e8;
+    }
+
+    .civic-article-main::before {
+      content: "";
+
+      position: absolute;
+      top: 72px;
+      right: -315px;
+
+      width: 650px;
+      height: 650px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .civic-article-main::after {
+      content: "";
+
+      position: absolute;
+      top: 245px;
+      right: -190px;
+
+      width: 390px;
+      height: 390px;
+
+      border: 1px solid rgba(213, 173, 54, 0.1);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 78px 7% 112px;
+    }
+
+    /* =========================================================
+       ARTICLE HEADER
+    ========================================================= */
+
+    .article-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 0 40px;
+    }
+
+    .article-title {
+      margin: 0;
+
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.91;
+      letter-spacing: -0.027em;
+      text-wrap: balance;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       MAIN ARTICLE IMAGE
+    ========================================================= */
+
+    .article-image-figure {
+      width: 100%;
+      margin: 0 0 62px;
+    }
+
+    .article-image-frame {
+      position: relative;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: 18px;
+
+      background: #111214;
+
+      box-shadow:
+        0 22px 55px rgba(22, 20, 16, 0.16);
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+
+      object-fit: contain;
+    }
+
+    /* =========================================================
+       ARTICLE READING AREA
+    ========================================================= */
+
+    .article-reading-area {
+      width: 100%;
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      color: #47443f;
+
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.94;
+    }
+
+    .article-body p {
+      margin: 0 0 1.65em;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+
+    .article-body em {
+      color: #35322e;
+    }
+
+    .article-body h2,
+    .article-body h3 {
+      color: #171717;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .article-body h2 {
+      margin: 2.25em 0 0.72em;
+
+      font-size: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .article-body h3 {
+      margin: 2em 0 0.7em;
+
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.75em;
+      padding-left: 1.35em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.62em;
+      padding-left: 0.25em;
+    }
+
+    .article-body blockquote {
+      position: relative;
+
+      margin: 2.35em 0;
+      padding: 27px 30px 27px 34px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(213, 173, 54, 0.28);
+      border-left: 4px solid #d5ad36;
+      border-radius: 0 14px 14px 0;
+
+      color: #25231f;
+      background: rgba(255, 252, 245, 0.72);
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.32;
+
+      box-shadow:
+        0 12px 32px rgba(33, 29, 21, 0.06);
+    }
+
+    .article-body blockquote::after {
+      content: "";
+
+      position: absolute;
+      top: -70px;
+      right: -70px;
+
+      width: 150px;
+      height: 150px;
+
+      border: 1px solid rgba(213, 173, 54, 0.14);
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    .article-body blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body a {
+      color: #8b6810;
+
+      text-decoration-color: rgba(139, 104, 16, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .article-body a:hover,
+    .article-body a:focus-visible {
+      color: #6f5010;
+      text-decoration-color: #6f5010;
+      outline: none;
+    }
+
+    /* =========================================================
+       SOURCES / REFERENCES
+    ========================================================= */
+
+    .article-sources {
+      margin-top: 70px;
+      padding: 34px 0 0;
+
+      border-top: 1px solid rgba(139, 104, 16, 0.3);
+    }
+
+    .sources-title {
+      margin: 0 0 24px;
+
+      color: #7b1e1e;
+
+      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding: 0;
+
+      display: grid;
+      gap: 16px;
+
+      list-style: none;
+    }
+
+    .sources-list li {
+      position: relative;
+
+      padding-left: 23px;
+
+      color: #66615a;
+
+      font-size: 0.84rem;
+      line-height: 1.72;
+    }
+
+    .sources-list li::before {
+      content: "";
+
+      position: absolute;
+      top: 0.69em;
+      left: 0;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+      background: #d5ad36;
+    }
+
+    .sources-list li.source-group-title {
+  Padding-left: 0;
+
+  Color: #66615a;
+
+  Font-weight: 700;
+  Line-height: 1.5;
+}
+
+.sources-list li.source-group-title::before {
+  Content: none;
+  Display: none;
+}
+
+    .sources-list a {
+      color: #5b4930;
+
+      overflow-wrap: anywhere;
+
+      text-decoration-color: rgba(139, 104, 16, 0.44);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+    }
+
+    .sources-list a:hover,
+    .sources-list a:focus-visible {
+      color: #7b1e1e;
+      text-decoration-color: #7b1e1e;
+      outline: none;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+      .article-container {
+        max-width: 940px;
+      }
+
+      .article-header {
+        max-width: 860px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+      .article-back-inner {
+        padding: 17px 30px;
+      }
+
+      .article-container {
+        padding: 55px 30px 84px;
+      }
+
+      .article-header {
+        margin-bottom: 31px;
+      }
+
+      .article-title {
+        font-size: clamp(3rem, 14vw, 5.15rem);
+        line-height: 0.92;
+      }
+
+      .article-image-figure {
+        margin-bottom: 43px;
+      }
+
+      .article-image-frame {
+        border-radius: 14px;
+
+        box-shadow:
+          0 17px 42px rgba(22, 20, 16, 0.14);
+      }
+
+      .article-body {
+        font-size: 0.98rem;
+        line-height: 1.88;
+      }
+
+      .article-body p {
+        margin-bottom: 1.52em;
+      }
+
+      .article-body blockquote {
+        padding: 24px 24px 24px 27px;
+
+        border-radius: 0 12px 12px 0;
+      }
+
+      .article-sources {
+        margin-top: 56px;
+        padding-top: 29px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 430px) {
+      .article-back-inner {
+        padding: 14px 27px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .article-back-divider {
+        display: none;
+      }
+
+      .article-back-link {
+        min-height: 34px;
+
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .article-container {
+        padding: 48px 27px 72px;
+      }
+
+      .article-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+      .article-image-figure {
+        margin-bottom: 36px;
+      }
+
+      .article-image-frame {
+        border-radius: 12px;
+      }
+
+      .article-body {
+        font-size: 0.95rem;
+        line-height: 1.84;
+      }
+
+      .article-body blockquote {
+        padding: 21px 19px 21px 21px;
+      }
+
+      .sources-list li {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       LANDSCAPE MOBILE
+    ========================================================= */
+
+    @media (
+      max-width: 950px
+    ) and (
+      orientation: landscape
+    ) {
+      .article-back-inner {
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .article-container {
+        max-width: 850px;
+        padding-top: 50px;
+      }
+
+      .article-header {
+        max-width: 780px;
+      }
+
+      .article-title {
+        font-size: clamp(3.45rem, 8vw, 5.3rem);
+      }
+
+      .article-image-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .article-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .article-reading-area {
+        max-width: 720px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="civic-article-page">
+
+  <!-- ===================================
+       HEADER
+  =================================== -->
+
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="../index.html"
+      aria-label="jhElmEr homepage"
+    >
+      <img
+        src="../header-logo.png"
+        alt="jhElmEr Simpleng Tao"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="main-nav"
+      id="main-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a
+        class="active"
+        href="../civic-explainers.html"
+        aria-current="page"
+      >
+        Civic Explainers
+      </a>
+
+      <a href="../text-slogan.html">
+        Text Slogans
+      </a>
+
+      <a href="../music.html">
+        Music
+      </a>
+
+      <a href="../about.html">
+        About
+      </a>
+
+      <a href="../contact.html">
+        Contact
+      </a>
+
+      <a href="../privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- ===================================
+       ARTICLE BACK NAVIGATION
+  =================================== -->
+
+  <div
+    class="article-back-navigation"
+    role="navigation"
+    aria-label="Article return navigation"
+  >
+
+    <div class="article-back-inner">
+
+      <a
+        class="article-back-link"
+        href="../civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Civic Explainers
+        </span>
+      </a>
+
+      <span
+        class="article-back-divider"
+        aria-hidden="true"
+      >
+        /
+      </span>
+
+      <a
+        class="article-back-link"
+        href="../all-civic-explainers.html"
+      >
+        <span
+          class="article-back-arrow"
+          aria-hidden="true"
+        >
+          ←
+        </span>
+
+        <span>
+          Lahat ng Civic Explainers
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CIVIC EXPLAINER ARTICLE
+  =================================== -->
+
+  <main class="civic-article-main">
+
+    <article class="article-container">
+
+      <!-- ===================================
+           ARTICLE TITLE
+
+           PALITAN SA BAWAT BAGONG ARTICLE
+      =================================== -->
+
+            <header class="article-header">
+
+        <h1 class="article-title">
+          NOONG MANGUNGUTANG KA, ANG GALING MONG MAKIUSAP—NGAYONG KAILANGAN NANG MAGBAYAD, IKAW PA ANG KAILANGANG SUYUIN
+        </h1>
+
+      </header>
+
+      <!-- ===================================
+           MAIN IMAGE
+
+           ILAGAY ANG IMAGE SA:
+           articles/images/
+
+           PALITAN ANG:
+           • filename
+           • alt text
+      =================================== -->
+
+            <figure class="article-image-figure">
+
+        <div class="article-image-frame">
+
+          <img
+            class="article-image"
+            src="images/civic-utang.png"
+            alt="Simbolikong visual ng isang nangutang na nakaupo sa ibabaw ng malaking bitak-bitak na sobre habang hawak ang pera at umiiwas sa nagpautang na pasan ang bigat nito, kasama ang anino ng dating nakikiusap, bilang representasyon ng hindi pagtupad sa obligasyon, pag-abuso sa tiwala, pagbabaligtad ng pananagutan at pinansiyal na pasaning naipapasa sa taong tumulong."
+          >
+
+        </div>
+
+      </figure>
+
+      <div class="article-reading-area">
+
+        <!-- ===================================
+             FULL ARTICLE BODY
+
+             PALITAN ANG MGA PARAGRAPH
+        =================================== -->
+
+                <div class="article-body">
+
+          <p>
+            May mga taong napakahusay makiusap kapag nangangailangan, ngunit kailangan pang paalalahanan, habulin at suyuin kapag sila na ang dapat tumupad sa kanilang ipinangako.
+          </p>
+
+          <p>
+            Noong nangangailangan ka, alam mo kung paano lumapit, magpakumbaba at mangako.
+          </p>
+
+          <p>
+            Magbabayad ka agad kapag nakaluwag-luwag.
+            <br>
+            Magbabayad ka kapag nagkatrabaho.
+            <br>
+            Magbabayad ka kapag nagkaroon na ng pera.
+          </p>
+
+          <p>
+            Ginawa mo ang lahat para pagkatiwalaan ka.
+          </p>
+
+          <p>
+            Pero ngayong panahon na para tuparin ang ipinangako mo, nasaan na ang parehong pagkukusa, pagsisikap at pagpapakumbabang ipinakita mo noong nangangailangan ka?
+          </p>
+
+          <p>
+            Dahil ba hindi ka sinisingil, hindi mo na kailangang magkusa?
+            <br>
+            Dahil ba mabait ang nagpautang, maaari mo nang ipagpaliban nang ipagpaliban ang pagbabayad nang hindi man lang nakikipag-usap sa kanya?
+          </p>
+
+          <p>
+            Ang masaklap, ang taong tumulong pa ang kailangang mag-ingat sa kanyang pananalita, maghanap ng tamang pagkakataong maningil at magpaliwanag kung bakit kailangan na rin niya ang sarili niyang pera.
+          </p>
+
+          <p>
+            <strong>Noong nangungutang ka, ikaw ang humihingi ng pabor. Pero bakit ngayong kailangan mo nang magbayad, parang ikaw pa ang gumagawa ng pabor sa taong pinagkakautangan mo?</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              HINDI PABOR ANG PAGBABAYAD NG UTANG. PAGTUPAD ITO SA OBLIGASYONG KUSANG-LOOB MONG TINANGGAP.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi kahirapan o kawalan ng kakayahang magbayad ang pinupuna rito. <strong>Ang pinupuna ay ang sadyang pag-iwas sa pananagutan at pag-abuso sa konsiderasyong ibinibigay ng taong minsang tumulong sa iyo.</strong>
+          </p>
+
+          <p>
+            Sapagkat ang hindi pagtupad sa kasunduan ay hindi lamang usapin ng perang hindi naibalik. May kaakibat itong posibleng pinansiyal na epekto sa nagpautang, pagkasira ng personal na relasyon at paghina ng kultura ng pagtutulungan.
+          </p>
+
+          <p>
+            At upang maunawaan ang bigat ng usaping ito, kailangang kilalanin muna natin kung ano talaga ang nakataya sa pagpapautang sa pagitan ng magkakakilala.
+          </p>
+
+          <h2>
+            HINDI LANG PERA ANG IPINAUTANG SA IYO
+          </h2>
+
+          <p>
+            Sa Pilipinas, mahalagang bahagi ng pagtugon sa pangangailangang pinansiyal ang paglapit sa pamilya, kamag-anak at mga kaibigan.
+          </p>
+
+          <p>
+            Ayon sa <em>2021 Financial Inclusion Survey</em> ng Bangko Sentral ng Pilipinas (BSP), isang nationally representative survey na sumaklaw sa 1,200 respondents na edad 15 pataas:
+          </p>
+
+          <ul>
+
+            <li>
+              <strong>45%</strong> ng populasyong edad 15 pataas ang may outstanding loan o hindi pa lubusang nababayarang utang noong 2021, mula sa <strong>33%</strong> noong 2019.
+            </li>
+
+            <li>
+              <strong>47%</strong> ng mga borrower ang may pinagkakautangan na pamilya, kaibigan o kamag-anak.
+            </li>
+
+            <li>
+              <strong>57%</strong> ng mga borrower ang may utang mula sa informal credit sources.
+            </li>
+
+            <li>
+              <strong>4%</strong> ng mga borrower ang nag-ulat na sa bangko sila nangutang.
+            </li>
+
+          </ul>
+
+          <p>
+            Maaaring higit sa isa ang pinagkakautangan ng bawat respondent, kaya hindi dapat basta pagsamahin ang mga porsiyentong ito.
+          </p>
+
+          <p>
+            Ibig sabihin, noong panahong saklaw ng survey, <strong>halos isa sa bawat dalawang borrower ang nangutang sa pamilya, kamag-anak o mga kaibigan.</strong>
+          </p>
+
+          <p>
+            Sa mas bagong <em>2025 Consumer Finance and Inclusion Survey</em> ng BSP, na ang mga resulta ay inilathala noong 2026, bumaba sa <strong>25%</strong> ang bahagi ng populasyong may outstanding loan.
+          </p>
+
+          <p>
+            Iniulat din ng BSP na noong 2025:
+          </p>
+
+          <ul>
+
+            <li>
+              <strong>16%</strong> ng kabuuang adult population ang nanghiram mula sa formal credit channels.
+            </li>
+
+            <li>
+              <strong>10%</strong> ng kabuuang adult population ang umasa sa informal credit sources.
+            </li>
+
+          </ul>
+
+          <p>
+            Mahalagang linawin na ang mga porsiyentong ito ay nakabatay sa kabuuang adult population, samantalang ang naunang 47%, 57% at 4% noong 2021 ay nakabatay lamang sa mga taong may utang.
+          </p>
+
+          <p>
+            Hindi dapat direktang paghambingin ang mga ito nang hindi isinasaalang-alang ang magkaibang populasyong pinagbabatayan.
+          </p>
+
+          <p>
+            Ipinapakita ng mga survey na nagbabago ang paraan ng pangungutang ng mga Pilipino, ngunit nananatiling mahalaga ang pag-unawa sa papel ng personal na pagpapautang sa pagtugon sa pangangailangang pinansiyal.
+          </p>
+
+          <p>
+            Hindi ito datos tungkol sa dami ng mga taong sadyang hindi nagbabayad. Ang pagkakaroon ng outstanding loan ay hindi awtomatikong nangangahulugang overdue o delinquent ang utang.
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang lahat ng nangungutang sa pamilya o kaibigan ay umaabuso sa kanilang relasyon.
+          </p>
+
+          <p>
+            Sa ganitong uri ng utang, maaaring walang collateral, walang interes at hindi komplikado ang proseso ng pangungutang.
+          </p>
+
+          <p>
+            Hindi dahil walang halaga ang perang hinihiram mo, kundi dahil may taong handang magtiwala sa iyo.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG TIWALANG IBINIGAY SA IYO ANG NAGBUKAS NG PAGKAKATAONG MAKAHIRAM KA. HUWAG MO ITONG SUKLIAN NG PANG-AABUSO.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PANGUNGUTANG SA MGA KAKILALA AY BAHAGI NG ATING IMPORMAL NA SOCIAL SAFETY NET
+          </h2>
+
+          <p>
+            Sa pag-aaral nina Marcel Fafchamps at Susan Lund na <em>Risk-Sharing Networks in Rural Philippines</em>, na inilathala noong 2003 sa <em>Journal of Development Economics</em>, sinuri kung paano hinaharap ng mga sambahayan ang biglaang problema sa kita at gastusin.
+          </p>
+
+          <p>
+            Gumamit ang mga mananaliksik ng datos mula sa 206 randomly selected households sa apat na komunidad sa Cordillera, na nakalap mula Hulyo 1994 hanggang Marso 1995.
+          </p>
+
+          <p>
+            Natuklasan nila na ang impormal na pangungutang at pagtanggap ng tulong mula sa pamilya at mga kaibigan ay mahalagang paraan ng pagharap sa mga problemang pinansiyal.
+          </p>
+
+          <p>
+            Hindi lamang basta pangungutang ng pera ang nangyayari rito. Sa pamamagitan ng paghiram ng pera na may maluwag na kondisyon sa pagbabayad at kadalasang walang interes, nagkakaroon ng pagkakataon ang mga sambahayan na maibsan ang epekto ng biglaang kagipitang pinansiyal.
+          </p>
+
+          <p>
+            Sinusuportahan din ang kahalagahan ng personal na ugnayan ng isang 2014 discussion paper ni Marjorie C. Pajaron mula sa University of the Philippines School of Economics.
+          </p>
+
+          <p>
+            Gumamit ang pag-aaral ng datos mula sa mga pamilyang agrikultural upang suriin kung paano nila hinaharap ang biglaang pagbaba ng kita, kabilang ang mga problemang nauugnay sa pagbabago ng dami ng ulan.
+          </p>
+
+          <p>
+            Nakakita ang pag-aaral ng ebidensiyang nakatutulong ang personal na ugnayan sa pamilya at kaibigan upang bahagyang maprotektahan ang kakayahan ng mga sambahayan na matugunan ang kanilang mga gastusin.
+          </p>
+
+          <p>
+            Ngunit mayroon din itong mahalagang natuklasan: nababawasan ang impormal na pangungutang habang lumalala ang mga problemang dulot ng abnormal na dami o kakulangan ng ulan (rainfall shocks) na sinuri sa pag-aaral.
+          </p>
+
+          <p>
+            Isa sa mga posibleng dahilan, ayon sa mananaliksik, ay parehong nakararanas ng kagipitan ang nangungutang at nagpautang.
+          </p>
+
+          <p>
+            <strong>Ibig sabihin, ang taong inaasahan mong tutulong sa iyo ay maaari ring nakararanas ng sarili niyang problemang pinansiyal.</strong>
+          </p>
+
+          <p>
+            Hindi walang hanggan ang kakayahan ng personal networks na sumalo sa pangangailangan ng bawat miyembro nito.
+          </p>
+
+          <p>
+            Ang mga pag-aaral na ito ay nakabatay sa partikular na mga komunidad at panahon. Hindi sila awtomatikong kumakatawan sa lahat ng sambahayang Pilipino, ngunit malinaw nilang ipinakikita ang mahalagang papel at limitasyon ng personal na pagtutulungan.
+          </p>
+
+          <p>
+            Sa madaling salita, ang mga taong maaari nating lapitan sa panahon ng kagipitan ay bahagi ng ating <strong>impormal na social safety net</strong>—isang sandalan kapag hindi sapat ang sariling kita, ipon o ibang mapagkukunan ng tulong.
+          </p>
+
+          <p>
+            Sila ang maaaring malapitan kapag:
+          </p>
+
+          <ul>
+
+            <li>
+              Biglang nawalan ng trabaho.
+            </li>
+
+            <li>
+              May nagkasakit sa pamilya.
+            </li>
+
+            <li>
+              Kulang ang pambayad sa matrikula.
+            </li>
+
+            <li>
+              Nagkaroon ng emergency.
+            </li>
+
+            <li>
+              Kinapos sa pang-araw-araw na gastusin.
+            </li>
+
+          </ul>
+
+          <p>
+            Ngunit hindi nangangahulugang walang sariling pangangailangan ang mga taong tumutulong.
+          </p>
+
+          <p>
+            Maaaring ang perang ipinahiram sa iyo ay bahagi ng kanilang emergency fund, ipon para sa anak, puhunan sa negosyo o perang matagal din nilang pinagpaguran.
+          </p>
+
+          <p>
+            Maaaring hindi sila mayaman. Nagkataon lamang na handa silang magbigay ng konsiderasyon noong nangangailangan ka.
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG MONG IPAGKAMALI ANG KAKAYAHAN NG ISANG TAONG TUMULONG SA IYO SA KAWALAN NIYA NG SARILING PANGANGAILANGAN.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI NAWAWALA ANG PROBLEMANG PINANSIYAL KUNG INILILIPAT MO LAMANG ITO SA TAONG TUMULONG SA IYO
+          </h2>
+
+          <p>
+            Kapag nanghiram ka ng pera dahil sa isang emergency, nabibigyan ka ng pagkakataong matugunan ang iyong agarang pangangailangan.
+          </p>
+
+          <p>
+            Ngunit kapag hindi mo naibalik ang pera sa napagkasunduang panahon, maaaring ang taong nagpautang naman ang mawalan ng perang kailangan niya.
+          </p>
+
+          <p>
+            Halimbawa, nanghiram ka ng ₱10,000 para sa isang emergency at nangakong ibabalik ito makalipas ang tatlong buwan.
+          </p>
+
+          <p>
+            Nagpahiram ang isang kaibigan gamit ang bahagi ng kanyang ipon dahil inaasahan niyang maibabalik din ito bago niya kailanganin.
+          </p>
+
+          <p>
+            Lumipas ang tatlong buwan.
+            <br>
+            Lumipas pa ang ilang buwan.
+          </p>
+
+          <p>
+            Hanggang sa siya naman ang nagkaroon ng emergency, ngunit hindi niya magamit ang halagang inaasahan niyang mababawi dahil hindi mo pa ito nababayaran.
+          </p>
+
+          <p>
+            Maaaring mapilitan siyang:
+          </p>
+
+          <ul>
+
+            <li>
+              Galawin ang natitira niyang emergency fund.
+            </li>
+
+            <li>
+              Ipagpaliban ang mahahalagang gastusin ng kanyang pamilya.
+            </li>
+
+            <li>
+              Bawasan ang perang inilaan niya sa negosyo o iba pang pangangailangan.
+            </li>
+
+            <li>
+              Mangutang sa ibang tao o sa isang lending institution.
+            </li>
+
+            <li>
+              Magbayad ng interes sa perang kinailangan niyang hiramin dahil hindi niya mabawi ang halagang ipinahiram niya.
+            </li>
+
+          </ul>
+
+          <p>
+            Hindi ito awtomatikong nangyayari sa bawat hindi nababayarang utang, ngunit isa ito sa mga posibleng kahihinatnan.
+          </p>
+
+          <p>
+            Sa economics, may tinatawag na <strong>opportunity cost</strong>—ang halaga ng pinakamainam na alternatibong paggamit ng isang resource na kailangang isuko dahil hindi ito magagamit sa paraang iyon.
+          </p>
+
+          <p>
+            Kahit walang interes ang ipinahiram sa iyo, hindi nangangahulugang walang pinansiyal na halaga o epekto sa nagpautang ang matagal na hindi pagbabalik ng halagang ipinahiram niya.
+          </p>
+
+          <p>
+            <strong>Ang pansamantalang solusyon sa problema mo ay maaaring maging simula naman ng problema ng taong tumulong sa iyo.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG MONG GAWING PROBLEMA NG TAONG TUMULONG SA IYO ANG OBLIGASYONG IKAW ANG DAPAT HUMARAP.
+            </p>
+          </blockquote>
+
+                            <h2>
+            BAKIT ANG NAGPAUTANG PA ANG NAHIHIYANG MANINGIL?
+          </h2>
+
+          <p>
+            Isa sa pinakamalaking kabalintunaan sa personal na pagpapautang ay kung minsan, ang taong tumulong pa ang kailangang mag-ipon ng lakas ng loob para hingin ang sarili niyang pera.
+          </p>
+
+          <p>
+            Siya pa ang nag-iingat sa paraan ng pagsingil.
+            <br>
+            Siya pa ang nag-aalala na baka sumama ang loob mo.
+            <br>
+            Siya pa ang nag-a-adjust upang hindi ka mapahiya.
+          </p>
+
+          <p>
+            Samantalang ikaw, na dating kusang lumalapit noong nangangailangan, ay naghihintay pang singilin bago gumawa ng paraan upang tuparin ang iyong obligasyon.
+          </p>
+
+          <p>
+            At kapag naningil na, kung minsan ay siya pa ang lumalabas na walang konsiderasyon, mukhang pera o nanggigipit.
+          </p>
+
+          <p>
+            <strong>Nasaan ang lohika roon?</strong>
+          </p>
+
+          <p>
+            Hindi niya kasalanang kailangan na rin niya ang perang ipinahiram niya sa iyo.
+            <br>
+            Hindi kawalan ng pakikisama ang pagpapaalala sa isang napagkasunduan.
+            <br>
+            Hindi rin kawalan ng malasakit ang pagtatakda ng hangganan sa pagtulong.
+          </p>
+
+          <p>
+            Ang pakikisama, hiya at utang na loob ay maaaring magkaroon ng positibong papel sa pagpapanatili ng magandang samahan.
+          </p>
+
+          <p>
+            Ngunit nawawala ang kabuluhan ng mga ito kapag ginagamit upang iparamdam sa taong nagpautang na mali siyang maningil o obligasyon niyang patuloy na magparaya.
+          </p>
+
+          <p>
+            Kung inaasahan mong bibigyan ka ng konsiderasyon dahil may pinagdaraanan ka, bakit hindi mo rin bigyan ng konsiderasyon ang posibilidad na may sariling pangangailangan ang taong pinagkakautangan mo?
+          </p>
+
+          <p>
+            <strong>Hindi dapat one-sided ang konsiderasyon.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              ANG TAONG NANININGIL NG UTANG NA DAPAT NANG BAYARAN AY HINDI HUMIHINGI NG PABOR. SINISINGIL NIYA ANG OBLIGASYONG IKAW MISMO ANG TUMANGGAP.
+            </p>
+          </blockquote>
+
+          <h2>
+            MAGKAIBA ANG WALANG KAKAYAHANG MAGBAYAD AT WALANG PAGKUKUSANG TUPARIN ANG OBLIGASYON
+          </h2>
+
+          <p>
+            Hindi lahat ng hindi nakakabayad sa takdang panahon ay masamang tao.
+          </p>
+
+          <p>
+            May mga nawalan ng trabaho, nagkasakit, nalugi sa negosyo o nakaranas ng mga problemang hindi nila inaasahan.
+            <br>
+            May mga taong gustong magbayad ngunit talagang walang sapat na kakayahan.
+          </p>
+
+          <p>
+            Dapat kilalanin ang realidad na ito.
+          </p>
+
+          <p>
+            Ang pagkakaroon ng trabaho ay hindi rin awtomatikong nangangahulugang sapat na ang kita upang mabayaran agad ang lahat ng obligasyon.
+          </p>
+
+          <p>
+            Maaaring may pangunahing pangangailangan sa pagkain, tirahan, gamot at iba pang gastusing hindi maaaring basta isantabi.
+          </p>
+
+          <p>
+            Ngunit hindi rin dapat gawing pangkalahatang palusot ang kahirapan upang bigyang-katwiran ang sadyang pag-iwas, pagsisinungaling o pagbalewala sa taong nagpautang.
+          </p>
+
+          <blockquote>
+            <p>
+              Magkaiba ang walang maibayad at may maibabayad ngunit sadyang inuuna ang mga gastusing hindi naman kailangan.
+            </p>
+
+            <p>
+              Magkaiba ang hindi pa nakakabayad ngunit patuloy na nakikipag-usap at ang sadyang hindi na nagpaparamdam hangga't hindi hinahanap.
+            </p>
+
+            <p>
+              Magkaiba ang humihingi ng karagdagang panahon at ang basta na lamang nagdedesisyong ipagpaliban ang pagbabayad nang walang pahintulot ng nagpautang.
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi rin awtomatikong patunay ng kakayahang magbayad ang nakikitang paggala, pagkain sa labas o pagbili ng isang bagay. Hindi natin palaging alam ang pinagmulan ng pera o buong kalagayang pinansiyal ng isang tao.
+          </p>
+
+          <p>
+            Ngunit kung mayroon kang sariling perang maaari nang ilaan sa pagbabayad habang sinasadya mong unahin ang mga luho at balewalain ang utang na dapat nang bayaran, hindi na lamang kakulangan sa pera ang usapin.
+          </p>
+
+          <p>
+            <strong>Usapin na rin ito ng prayoridad at pananagutan.</strong>
+          </p>
+
+          <p>
+            Hindi hinihingi sa iyo na pabayaan ang pangunahing pangangailangan ng iyong pamilya.
+          </p>
+
+          <p>
+            Ang hinihingi ay huwag mong pabayaan ang obligasyong tinanggap mo at magkusa kang gumawa ng makatotohanang paraan upang matupad ito.
+          </p>
+
+          <blockquote>
+            <p>
+              HINDI KAHIRAPAN ANG PINUPUNA RITO. ANG PINUPUNA AY ANG SADYANG PAGTALIKOD SA PANANAGUTAN SA KABILA NG KAKAYAHANG GUMAWA NG PARAAN.
+            </p>
+          </blockquote>
+
+          <h2>
+            BAKIT MAY MGA TAONG UMIIWAS KAPAG MAY UTANG?
+          </h2>
+
+          <p>
+            May paliwanag din ang behavioral science sa ganitong pag-uugali.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Joe J. Gladstone at mga kasamahan na <em>Financial Shame Spirals: How Shame Intensifies Financial Hardship</em>, na inilathala noong 2021 sa <em>Organizational Behavior and Human Decision Processes</em>, sinuri ang kaugnayan ng kahihiyan at problemang pinansiyal.
+          </p>
+
+          <p>
+            Hindi lamang ito isang simpleng survey.
+          </p>
+
+          <p>
+            Binubuo ito ng <strong>anim na pag-aaral na may kabuuang 9,110 participants</strong>, gamit ang experimental research, historical financial records at mga datos mula sa surveys.
+          </p>
+
+          <p>
+            Natuklasan ng mga mananaliksik na ang kahihiyan tungkol sa kalagayang pinansiyal ay maaaring magtulak sa isang tao na umiwas sa pagharap sa kanyang problema.
+          </p>
+
+          <p>
+            Ang pag-iwas na ito ay maaari namang humantong sa mga desisyong lalong nagpapalala sa kanyang paghihirap.
+          </p>
+
+          <p>
+            Sa isa pang pag-aaral nina Michael Moorhouse at mga kasamahan na <em>Helping Those That Hide: Anticipated Stigmatization Drives Concealment and a Destructive Cycle of Debt</em>, na inilathala noong 2023 sa <em>Journal of Marketing Research</em>, sinuri ang epekto ng takot na mahusgahan dahil sa pagkakautang.
+          </p>
+
+          <p>
+            Ipinakita ng kanilang research na ang takot na malaman ng ibang tao ang problemang pinansiyal ay maaaring magresulta sa pagtatago ng utang, pag-iwas sa paghingi ng tulong at maging sa paggastos sa mga social situation upang mapanatili ang impresyong maayos ang kalagayan sa buhay.
+          </p>
+
+          <p>
+            Ang mga pag-uugaling ito ay maaaring maging hadlang sa pagbawas ng utang at makasama sa kapakanan ng nangutang.
+          </p>
+
+          <p>
+            Hindi partikular na sinukat ng mga pag-aaral na ito ang pag-uugali ng lahat ng Pilipinong nangungutang sa kanilang mga kakilala.
+          </p>
+
+          <p>
+            Gayunman, nagbibigay ang mga ito ng mahalagang paliwanag kung bakit ang ilang taong may problemang pinansiyal ay umiiwas sa pagharap dito.
+          </p>
+
+          <p>
+            Hindi lahat ng pag-iwas ay nagmumula sa kawalan ng konsensya. Maaari rin itong magmula sa hiya, takot o matinding problemang pinansiyal.
+          </p>
+
+          <p>
+            <strong>Ngunit ang pagkakaroon ng paliwanag sa isang pag-uugali ay hindi nangangahulugang wala nang pananagutan ang taong gumagawa nito.</strong>
+          </p>
+
+          <p>
+            Kung nahihiya kang humarap dahil wala ka pang maibayad, sikapin mong humanap ng maayos at ligtas na paraan upang makipag-usap.
+          </p>
+
+          <p>
+            Noong kailangan mo ng tulong, dinaig mo ang hiya mo para makalapit.
+          </p>
+
+          <p>
+            Bakit ngayong kailangan mong managot, hahayaan mong ang parehong hiya ang maging dahilan upang hindi ka na makipag-usap?
+          </p>
+
+          <p>
+            Hindi nababawasan ang utang dahil lamang iniiwasan mong harapin ito. Hindi rin naaayos ang nasisirang tiwala sa pamamagitan ng pananahimik.
+          </p>
+
+          <p>
+            Sa kabilang banda, ipinahihiwatig din ng mga pag-aaral na hindi produktibong solusyon ang panghihiya sa taong may problemang pinansiyal, sapagkat maaari nitong lalong palalain ang pag-iwas.
+          </p>
+
+          <p>
+            <strong>Maaaring maging matatag sa paniningil nang hindi nanghahamak ng pagkatao.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              ANG HIYA AY MAAARING MAGPALIWANAG KUNG BAKIT KA UMIIWAS, PERO HINDI NITO INAALIS ANG OBLIGASYON MONG HARAPIN ANG PROBLEMA.
+            </p>
+          </blockquote>
+
+          <h2>
+            HINDI MO KAILANGANG HINTAYING SINGILIN KA BAGO KA MAGKUSA
+          </h2>
+
+          <p>
+            Hindi sapat na alam mo o natatandaan mo sa sarili mong may utang ka.
+          </p>
+
+          <p>
+            Hindi nababasa ng nagpautang ang iniisip mo.
+          </p>
+
+          <p>
+            Hindi niya alam kung balak mo pa bang magbayad, kung may problema ka o kung tuluyan mo nang kinalimutan ang inyong pinagkasunduan.
+          </p>
+
+          <p>
+            Kung talagang wala ka pang maibabayad, hindi naman kailangang magkunwari na mayroon.
+          </p>
+
+          <p>
+            Maaari kang magkusa na:
+          </p>
+
+          <ul>
+
+            <li>
+              Kilalanin ang natitira mong obligasyon.
+            </li>
+
+            <li>
+              Magpaliwanag nang tapat tungkol sa iyong kasalukuyang kalagayan.
+            </li>
+
+            <li>
+              Humingi ng pasensya kung hindi mo natupad ang napagkasunduang petsa.
+            </li>
+
+            <li>
+              Makiusap para sa makatotohanang palugit o installment arrangement.
+            </li>
+
+            <li>
+              Magbigay ng regular na update, lalo na kung may pagbabago sa inyong napag-usapan.
+            </li>
+
+            <li>
+              Magbayad ayon sa bagong kasunduang kaya mong tuparin.
+            </li>
+
+          </ul>
+
+          <p>
+            Kung hindi pa talaga kayang bayaran nang buo, maaaring magmungkahi ng paunti-unting pagbabayad na naaayon sa iyong kakayahan at katanggap-tanggap sa nagpautang.
+          </p>
+
+          <p>
+            Huwag mangako ng panibagong petsa kung alam mong hindi mo rin ito kayang tuparin.
+          </p>
+
+          <p>
+            Huwag ding ituring na awtomatikong aprubado ang pagpapaliban o installment arrangement dahil lamang nagpaalam ka.
+          </p>
+
+          <p>
+            Sa ilalim ng <strong>Article 1248 ng Civil Code</strong>, bilang pangkalahatang tuntunin, hindi maaaring pilitin ang nagpautang na tumanggap ng bahagyang pagbabayad kung hindi ito napagkasunduan. Hindi rin maaaring basta pilitin ang nangutang na magbayad nang hulugan kung hindi iyon ang kasunduan, maliban sa mga eksepsiyong pinahihintulutan ng batas.
+          </p>
+
+          <p>
+            Kaya kailangan ang pagsang-ayon ng magkabilang panig sa pagbabago ng paraan ng pagbabayad.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG PAGHINGI NG PALUGIT AY PAKIUSAP, HINDI ISANG BAGONG KASUNDUANG MAAARI MONG IPILIT.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang simpleng pagkukusang makipag-usap ay maaaring magsilbing pagkilala sa abalang naidudulot ng iyong hindi pa pagbabayad.
+          </p>
+
+          <p>
+            Hindi nito agad mababayaran ang utang mo, ngunit maaari nitong ipakita na pinahahalagahan mo pa rin ang tiwala at respetong ibinigay sa iyo.
+          </p>
+
+          <p>
+            At tandaan, <strong>ang paghingi ng pasensya ay hindi kapalit ng pagbabayad.</strong> Dapat itong samahan ng makatotohanang pagsisikap na matupad ang obligasyon.
+          </p>
+
+          <blockquote>
+            <p>
+              KUNG NAGAWA MONG MAGKUSA NOONG NANGUNGUTANG KA, MATUTO KA RING MAGKUSA NGAYONG IKAW NA ANG MAY PANANAGUTAN.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG PAGBABAYAD NG UTANG AY HINDI LAMANG MORAL NA RESPONSIBILIDAD—ISA RIN ITONG LEGAL NA OBLIGASYON
+          </h2>
+
+          <p>
+            Sa ilalim ng <strong>Republic Act No. 386 o Civil Code of the Philippines</strong>, may malinaw na legal na batayan ang obligasyong magbayad ng utang.
+          </p>
+
+          <h3>
+            Article 1159 — Obligations arising from contracts
+          </h3>
+
+          <p>
+            Ang mga obligasyon mula sa isang kontrata ay may bisa ng batas sa pagitan ng mga nagkasundo at dapat tuparin nang may good faith o katapatan sa kasunduan.
+          </p>
+
+          <p>
+            Hindi maaaring basta balewalain ng isang panig ang obligasyong kusang-loob niyang tinanggap.
+          </p>
+
+          <h3>
+            Article 1953 — Obligation of the borrower
+          </h3>
+
+          <p>
+            Sa isang simple loan o <em>mutuum</em>, naililipat sa nangutang ang ownership ng perang natanggap niya, ngunit kaakibat nito ang obligasyong ibalik sa nagpautang ang katumbas na halaga.
+          </p>
+
+          <p>
+            Hindi kinakailangang ang mismong mga perang papel na natanggap niya ang ibalik.
+          </p>
+
+          <p>
+            Kaya kapag sinasabing may karapatan ang nagpautang na singilin ang sarili niyang pera, ang tinutukoy ay ang halagang may legal siyang karapatang mabawi alinsunod sa kasunduan.
+          </p>
+
+          <p>
+            <strong>Ang pautang ay hindi donasyon o regalo.</strong>
+          </p>
+
+          <h3>
+            Article 1956 — Interest on loans
+          </h3>
+
+          <p>
+            Hindi maaaring singilin bilang napagkasunduang interes sa pautang ang interes na hindi hayagang napagkasunduan nang nakasulat.
+          </p>
+
+          <p>
+            Iba pa rito ang legal interest bilang danyos na maaaring ipataw kapag natugunan ang mga kondisyon sa ilalim ng batas, kabilang ang <strong>Article 2209</strong>.
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang awtomatikong legal o maipatutupad ang anumang interes dahil lamang nakasulat ito. Maaaring hindi kilalanin o bawasan ng hukuman ang interes na labis at unconscionable alinsunod sa naaangkop na batas at jurisprudence.
+          </p>
+
+          <p>
+            <strong>Hindi rin awtomatikong nawawala ang obligasyon dahil walang pormal o notarized na kasulatan.</strong>
+          </p>
+
+          <p>
+            Maaaring magkaroon ng legal na bisa ang isang verbal loan agreement o pasalitang kasunduan sa pangungutang, basta mapatutunayan ang pagkakaroon ng utang, ang aktuwal na pagtanggap ng hiniram na pera at ang mga napagkasunduang kondisyon nito.
+          </p>
+
+          <p>
+            Mahalaga rito ang mga dokumento, text messages, chat conversations, pagkilala sa utang at iba pang katibayan.
+          </p>
+
+          <p>
+            Sa ilalim naman ng <strong>Article 1169</strong>, bilang pangkalahatang tuntunin, kailangan ang judicial o extrajudicial demand upang maituring na nasa legal delay o default ang debtor, maliban sa mga eksepsiyong itinakda ng batas.
+          </p>
+
+          <p>
+            Ngunit magkaiba ang pagkakaroon ng obligasyong magbayad, ang pagiging due and demandable nito at ang pagiging nasa legal default.
+          </p>
+
+          <p>
+            <strong>Ang kawalan ng pagsingil ay hindi, sa sarili lamang nito, katumbas ng pagpapatawad o pagkansela ng utang.</strong>
+          </p>
+
+          <p>
+            Mahalaga ring tandaan na ang karapatang maningil ay dapat nakabatay sa tunay, lehitimo at mapatutunayang obligasyon.
+          </p>
+
+          <p>
+            Kung may hindi pagkakaunawaan tungkol sa mismong pagkakaroon ng utang, interes, mga naunang pagbabayad o natitirang balanse, may karapatan ang magkabilang panig na ilahad ang kanilang katibayan at lutasin ang dispute sa wastong paraan.
+          </p>
+
+          <p>
+            Hindi sapat ang basta pagsasabi ng isang tao na may utang sa kanya upang awtomatikong mapatunayan ang kanyang buong claim.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG UTANG AY HINDI NAGIGING REGALO DAHIL LAMANG HINDI KA SINISINGIL.
+            </p>
+          </blockquote>
+
+                            <h2>
+            PAANO KUNG ANG PANGAKO MO AY MAGBABAYAD KA KAPAG NAKALUWAG-LUWAG?
+          </h2>
+
+          <p>
+            May mga partikular na probisyon ang Civil Code tungkol sa panahon ng pagtupad sa isang obligasyon.
+          </p>
+
+          <h3>
+            Article 1179 — Obligations demandable at once
+          </h3>
+
+          <p>
+            Kung ang isang obligasyon ay walang itinakdang kondisyon o palugit at maituturing na pure obligation, maaari itong maging demandable agad.
+          </p>
+
+          <p>
+            Gayunman, kung mahihinuha mula sa kalikasan ng obligasyon at mga pangyayari na may nilayong palugit ang magkabilang panig, maaaring pumasok ang Article 1197.
+          </p>
+
+          <p>
+            Hindi awtomatikong dahilan ang kawalan ng eksaktong petsa upang sabihing hindi na maaaring maningil ang nagpautang.
+          </p>
+
+          <h3>
+            Article 1180 — Payment when the debtor's means permit
+          </h3>
+
+          <p>
+            Kapag nangako ang isang debtor na magbabayad kapag pinahihintulutan na ng kanyang kakayahang pinansiyal, itinuturing itong obligasyong may period, alinsunod sa Article 1197.
+          </p>
+
+          <h3>
+            Article 1197 — Judicial fixing of the period
+          </h3>
+
+          <p>
+            Sa mga naaangkop na pagkakataon, maaaring itakda ng hukuman ang panahon ng pagtupad sa obligasyon, kabilang ang mga kasong nakadepende sa kagustuhan ng debtor ang haba ng palugit.
+          </p>
+
+          <p>
+            Isinasaalang-alang dito ng hukuman ang mga kondisyon at panahong malamang na nilayon ng magkabilang panig noong ginawa ang kasunduan.
+          </p>
+
+          <p>
+            <strong>Sa madaling salita, hindi nangangahulugang maaari nang ipagpaliban nang walang hanggan ang pagbabayad dahil lamang ang ipinangako mo ay magbabayad ka kapag nakaluwag-luwag.</strong>
+          </p>
+
+          <p>
+            Hindi rin nangangahulugang awtomatikong maaari nang pilitin ang agarang pagbabayad sa lahat ng ganitong pautang.
+          </p>
+
+          <p>
+            Mahalaga pa ring suriin ang eksaktong kasunduan at kung kailangan munang magtakda ng period ang hukuman.
+          </p>
+
+          <p>
+            Iba rin ang sitwasyon kung may malinaw na takdang petsa ng pagbabayad o kung ang kasunduan ay nakadepende sa isang partikular na pangyayari o kondisyon.
+          </p>
+
+          <p>
+            Ngunit anuman ang eksaktong legal na kondisyon ng inyong kasunduan, maaari kang magkusa nang makipag-usap, magpaliwanag at magmungkahi ng paraan upang mabayaran ang utang.
+          </p>
+
+          <p>
+            Hindi mo kailangang hintaying magkaroon pa ng legal na alitan bago mo harapin ang iyong pananagutan.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG PANGAKONG MAGBABAYAD KAPAG NAKALUWAG-LUWAG AY HINDI PAHINTULOT PARA KALIMUTAN ANG UTANG HANGGA'T HINDI KA SINISINGIL.
+            </p>
+          </blockquote>
+
+          <h2>
+            WALANG NAKUKULONG DAHIL LANG SA UTANG—PERO HINDI IBIG SABIHIN NA WALA NANG PANANAGUTAN
+          </h2>
+
+          <p>
+            Sa ilalim ng <strong>Article III, Section 20 ng 1987 Philippine Constitution:</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              “No person shall be imprisoned for debt or non-payment of a poll tax.”
+            </p>
+          </blockquote>
+
+          <p>
+            Hindi maaaring ipakulong ang isang tao dahil lamang sa ordinaryong hindi pagbabayad ng utang.
+          </p>
+
+          <p>
+            Ngunit hindi nangangahulugang wala nang legal na karapatan ang nagpautang na singilin at mabawi ang perang dapat nang bayaran.
+          </p>
+
+          <p>
+            Maaaring dumaan sa mga naaangkop na legal na proseso:
+          </p>
+
+          <h3>
+            Maayos na pakikipag-usap at written demand.
+          </h3>
+
+          <p>
+            Maaaring pormal na ipaalam ng nagpautang ang halaga ng utang at hilinging tuparin ang obligasyong maaari nang singilin.
+          </p>
+
+          <h3>
+            Barangay conciliation.
+          </h3>
+
+          <p>
+            Maaaring dumaan sa Katarungang Pambarangay upang magkaroon ng maayos na pag-uusap at kasunduan, kung saklaw at kinakailangan ito sa ilalim ng Local Government Code.
+          </p>
+
+          <p>
+            Hindi lahat ng personal na utang ay kinakailangang dumaan muna sa barangay. Nakadepende ito sa tirahan ng magkabilang panig, katangian ng dispute at mga eksepsiyong itinakda ng batas.
+          </p>
+
+          <h3>
+            Small claims proceedings.
+          </h3>
+
+          <p>
+            Sa ilalim ng <em>Rules on Expedited Procedures in the First Level Courts</em>, maaaring gamitin ang small claims procedure para sa mga kwalipikadong money claim na hindi lalampas sa <strong>₱1 milyon</strong>, hindi kasama ang interest at costs.
+          </p>
+
+          <p>
+            Kabilang dito ang mga kwalipikadong claim para sa hindi nabayarang pautang.
+          </p>
+
+          <h3>
+            Iba pang naaangkop na civil action.
+          </h3>
+
+          <p>
+            Kung hindi saklaw ng small claims procedure ang usapin, maaaring may ibang legal na remedyo depende sa halaga, kondisyon at katangian ng claim.
+          </p>
+
+          <p>
+            Gayunman, <strong>ang pagkapanalo sa isang collection case ay hindi garantiya ng agarang pagkakabalik ng pera.</strong>
+          </p>
+
+          <p>
+            Maaaring kailanganin pa ang execution of judgment o ang legal na pagpapatupad ng desisyon ng hukuman. Ang aktuwal na recovery ay maaari ring maapektuhan ng kakayahang magbayad at pagkakaroon ng mga ari-ariang maaaring legal na pagkunan ng bayad, alinsunod sa mga umiiral na tuntunin at exemptions.
+          </p>
+
+          <p>
+            Mahalaga ring malaman na may <strong>prescriptive periods</strong> o mga itinakdang panahon para sa pagsasampa ng legal na aksyon.
+          </p>
+
+          <p>
+            Sa ilalim ng <strong>Articles 1144, 1145 at 1150 ng Civil Code</strong>, bilang pangkalahatang tuntunin, <strong>sampung taon</strong> ang panahon para sa aksyon batay sa written contract at <strong>anim na taon</strong> para sa oral contract, mula sa panahong maaari nang legal na isampa ang naturang aksyon.
+          </p>
+
+          <p>
+            Gayunman, maaaring maputol ang pagtakbo ng prescriptive period dahil sa mga pangyayaring itinakda ng batas, gaya ng:
+          </p>
+
+          <ul>
+
+            <li>
+              Pagsasampa ng aksyon sa hukuman.
+            </li>
+
+            <li>
+              Nakasulat na extrajudicial demand ng creditor.
+            </li>
+
+            <li>
+              Nakasulat na pagkilala ng debtor sa kanyang utang.
+            </li>
+
+          </ul>
+
+          <p>
+            Nakasaad ang mga ito sa <strong>Article 1155 ng Civil Code.</strong>
+          </p>
+
+          <p>
+            Ang wastong pagtukoy sa prescriptive period ay nakadepende sa partikular na mga pangyayari, kabilang ang petsa kung kailan naging demandable ang obligasyon at kung may naganap na legal na interruption ng prescription.
+          </p>
+
+          <p>
+            Kaya hindi dapat ipagpalagay na maaaring ipagpaliban nang walang hanggan ang legal na pagsingil.
+          </p>
+
+          <p>
+            May hiwalay ding mga pagkakataong maaaring magkaroon ng criminal liability kung napatunayan ang lahat ng elemento ng isang hiwalay na krimen, gaya ng estafa.
+          </p>
+
+          <p>
+            <strong>Ngunit ang simpleng hindi pagbabayad ng utang o hindi pagtupad sa pangakong magbayad ay hindi awtomatikong estafa.</strong>
+          </p>
+
+          <p>
+            Mahalaga ring tandaan na ang karapatang maningil ay hindi lisensiya para manakot, manlait, mang-harass o mamahiya sa publiko.
+          </p>
+
+          <p>
+            Ang paglalantad ng personal na impormasyon at iba pang mapang-abusong paraan ng paniningil ay maaari ring magkaroon ng legal na kahihinatnan, depende sa mga pangyayari at naaangkop na batas.
+          </p>
+
+          <p>
+            <strong>May karapatan ang nagpautang.
+            <br>
+            May karapatan din ang nangutang.</strong>
+          </p>
+
+          <p>
+            Ngunit ang proteksiyon ng batas laban sa pagkakakulong dahil sa utang ay hindi proteksiyon laban sa lahat ng legal na paraan ng paniningil.
+          </p>
+
+          <blockquote>
+            <p>
+              ANG KARAPATANG HINDI MAKULONG DAHIL SA UTANG AY HINDI KARAPATANG HUWAG MAGBAYAD NG UTANG.
+            </p>
+          </blockquote>
+
+          <h2>
+            ANG NASISIRANG TIWALA AY MAY TUNAY NA HALAGA
+          </h2>
+
+          <p>
+            Sa larangan ng economics at sociology, may konseptong tinatawag na <strong>social capital.</strong>
+          </p>
+
+          <p>
+            Ito ay tumutukoy sa mga ugnayan, tiwala at koneksiyon sa pagitan ng mga tao na nakatutulong sa kanilang pagtutulungan at pagbibigay ng suporta sa isa't isa.
+          </p>
+
+          <p>
+            Sa pag-aaral nina Alexander Karaivanov at Anke Kessler na <em>(Dis)advantages of Informal Loans – Theory and Evidence</em>, na inilathala noong 2018 sa <em>European Economic Review</em>, sinuri ang mga pagkakaiba ng formal at informal lending.
+          </p>
+
+          <p>
+            Gumamit ang mga mananaliksik ng economic model at empirical data mula sa mga sambahayan sa kanayunan ng Thailand upang suriin ang papel ng personal na ugnayan sa pangungutang.
+          </p>
+
+          <p>
+            Ipinakita ng kanilang modelo na kapag sapat ang social capital sa pagitan ng mga tao, maaaring makautang sa mga kakilala nang mas mababa ang interes at hindi nangangailangan ng malaking collateral.
+          </p>
+
+          <p>
+            Maaari pa nga itong magkaroon ng zero interest at zero collateral.
+          </p>
+
+          <p>
+            Ngunit may kapalit na panganib.
+          </p>
+
+          <blockquote>
+            <p>
+              Kung sa formal lending ay maaaring ari-arian ang magsilbing collateral, sa pangungutang sa mga kakilala ay maaaring ang mismong personal na relasyon ang malagay sa panganib kapag hindi natupad ang kasunduan.
+            </p>
+          </blockquote>
+
+          <p>
+            Ipinakita rin ng kanilang modelo kung bakit maaaring magkaroon ng malaking kapalit sa parehong panig ang pagkasira ng personal na ugnayan dahil sa hindi pagbabayad.
+          </p>
+
+          <p>
+            Ang empirical findings mula sa rural Thailand ay naaayon sa mga pangunahing prediction ng kanilang modelo tungkol sa pagpili at kondisyon ng formal at informal credit.
+          </p>
+
+          <p>
+            Bagaman hindi mula sa Pilipinas ang datos ng pag-aaral, nagbibigay ito ng economic framework na makatutulong sa pag-unawa kung bakit mahalaga ang tiwala sa pangungutang sa pagitan ng magkakakilala.
+          </p>
+
+          <p>
+            Sa pangungutang sa mga kakilala, hindi lamang pera ang maaaring mawala kapag hindi natupad ang kasunduan.
+          </p>
+
+          <p>
+            Maaaring mawala ang:
+          </p>
+
+          <ul>
+
+            <li>
+              Tiwalang matagal na binuo.
+            </li>
+
+            <li>
+              Magandang reputasyon.
+            </li>
+
+            <li>
+              Maayos na pagkakaibigan o samahan ng pamilya.
+            </li>
+
+            <li>
+              Kakayahang makalapit muli sa panahon ng emergency.
+            </li>
+
+            <li>
+              Kahandaan ng ibang tao na tumulong sa hinaharap.
+            </li>
+
+          </ul>
+
+          <p>
+            At hindi lamang ang isang nangutang ang maaaring maapektuhan.
+          </p>
+
+          <p>
+            Kapag paulit-ulit na inaabuso ang kabutihan ng isang tao, maaari siyang maging mas maingat o tuluyang tumigil sa pagpapautang.
+          </p>
+
+          <p>
+            Sa economics, maituturing itong isang posibleng <strong>negative spillover effect</strong>—ang negatibong epekto ng isang kilos o transaksyon na umaabot maging sa mga taong hindi direktang kasangkot dito.
+          </p>
+
+          <p>
+            Halimbawa, dahil sa masamang karanasan sa isang nangutang, maaaring magdesisyon ang nagpautang na hindi na muling magpahiram kahit sa ibang kakilala.
+          </p>
+
+          <p>
+            Sa susunod, maaaring may ibang taong tunay na nangangailangan ngunit hindi na niya matulungang tulad ng dati.
+          </p>
+
+          <p>
+            Maaaring mapilitan naman ang taong iyon na mangutang sa ibang mapagkukunan na mas mataas ang interes o mas mahigpit ang mga kondisyon sa pangungutang.
+          </p>
+
+          <p>
+            Hindi ito nangangahulugang bawat hindi nababayarang utang ay awtomatikong sisira sa buong komunidad.
+          </p>
+
+          <p>
+            Hindi rin direktang sinusukat ng mga nabanggit na pag-aaral kung gaano kadalas nagaganap ang partikular na spillover effect na ito sa Pilipinas.
+          </p>
+
+          <p>
+            Ngunit ipinapakita nito ang isang makatwirang posibleng mekanismo kung paano maaaring magkaroon ng mas malawak na panlipunang epekto ang paulit-ulit na pang-aabuso sa tiwala.
+          </p>
+
+          <p>
+            <strong>Kapag humihina ang tiwala sa pagitan ng mga tao, maaari ring humina ang kanilang kahandaang magtulungan.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              SA TUWING INAABUSO MO ANG KABUTIHAN NG ISANG TAO, MAAARI MONG MAWASAK ANG PAGKAKATAON NG IBANG TAONG MATULUNGAN DIN NIYA.
+            </p>
+          </blockquote>
+
+          <h2>
+            SA MGA TAONG NAGPAUTANG, HINDI MO KAILANGANG IKAHIYA ANG PAGHINGI NG SARILI MONG PERA
+          </h2>
+
+          <p>
+            Hindi mo kailangang patunayan na gipit ka na rin bago ka magkaroon ng karapatang maningil ng utang na dapat nang bayaran.
+            <br>
+            Hindi mo kailangang maubos muna ang sarili mong ipon bago mo singilin ang taong nangako sa iyong magbabayad.
+          </p>
+
+          <p>
+            At hindi mo kailangang patuloy na magpautang para lamang mapanatili ang tingin ng ibang tao na mabait ka.
+          </p>
+
+          <p>
+            <strong>May pagkakaiba ang pagiging matulungin at pagpapahintulot na paulit-ulit kang abusuhin.</strong>
+          </p>
+
+          <p>
+            Sa mga susunod na pagpapautang, makabubuting:
+          </p>
+
+          <ul>
+
+            <li>
+              Magkaroon ng malinaw at nakasulat na kasunduan tungkol sa halaga ng pautang, petsa ng pagbabayad, lehitimong interes kung mayroon, at iba pang kondisyon.
+            </li>
+
+            <li>
+              Linawin kung paano babayaran ang utang sakaling magkaroon ng problemang pinansiyal ang nangutang.
+            </li>
+
+            <li>
+              Itago ang mga dokumento, mensahe, patunay ng pagpapadala ng pera at pagkilala sa utang.
+            </li>
+
+            <li>
+              Itala ang mga bahagyang pagbabayad at natitirang balanse upang maiwasan ang hindi pagkakaunawaan.
+            </li>
+
+            <li>
+              Magtakda ng limitasyon sa halagang kaya mong ipahiram nang hindi nalalagay sa panganib ang pangunahing pangangailangan at emergency fund ng iyong pamilya.
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>Hindi kawalan ng tiwala ang pagkakaroon ng malinaw na kasunduan.</strong>
+            <br>
+            Proteksiyon ito sa parehong panig at sa relasyong nais ninyong mapanatili.
+          </p>
+
+          <p>
+            Kung hindi na kayang magpautang, may karapatan kang tumanggi.
+          </p>
+
+          <p>
+            At kung nagdesisyon kang patawarin ang isang utang, dapat itong magmula sa sarili mong pagpapasya, hindi dahil napilitan ka na lamang sumuko sa paniningil.
+          </p>
+
+          <blockquote>
+            <p>
+              HINDI NASUSUKAT ANG KABUTIHAN MO SA DAMI NG PANG-AABUSONG KAYA MONG TIISIN.
+            </p>
+          </blockquote>
+
+          <h2>
+            HUWAG KANG MAKALIMOT SA MGA TAONG TUMULONG NOONG NANGANGAILANGAN KA
+          </h2>
+
+          <p>
+            Hindi permanente ang kalagayan ng isang tao.
+          </p>
+
+          <p>
+            Maaaring maayos ang buhay mo ngayon, ngunit hindi mo alam kung ano ang mangyayari bukas.
+            <br>
+            Maaaring dumating muli ang panahong mawalan ka ng trabaho, magkasakit, magkaroon ng emergency o mangailangan ng tulong na hindi mo kayang tugunan nang mag-isa.
+          </p>
+
+          <p>
+            Kaya huwag mong kalimutan ang mga taong minsang nagbukas ng kanilang pinto para sa iyo.
+          </p>
+
+          <p>
+            Alalahanin mo kung gaano kahalaga sa iyo ang tulong nila noong hindi mo alam kung saan ka kukuha ng perang kailangan mo.
+            <br>
+            Alalahanin mo kung gaano kalaking ginhawa ang naramdaman mo noong may taong pumayag na magpahiram sa iyo sa kabila ng kawalan ng katiyakan kung kailan niya ito mababawi.
+          </p>
+
+          <p>
+            Hindi mo kailangang maging sunud-sunuran sa kanila habang buhay bilang kapalit ng kanilang pagtulong.
+          </p>
+
+          <p>
+            Hindi rin nila pag-aari ang iyong pagkatao dahil nagpautang sila sa iyo.
+          </p>
+
+          <p>
+            Ngunit nararapat mong tuparin ang obligasyong kusang-loob mong tinanggap at pahalagahan ang tiwalang naging dahilan kung bakit ka nila tinulungan.
+          </p>
+
+          <p>
+            Ang paghiram ng pera ay hindi nangangahulugang kailangan mong magkaroon ng utang na loob sa nagpautang habang buhay.
+          </p>
+
+          <p>
+            <strong>Ang kailangan ay matapat na pagtupad sa kasunduan, pagkilala sa kabutihang ipinakita sa iyo at paggalang sa taong tumulong.</strong>
+          </p>
+
+          <p>
+            Huwag mo siyang alalahanin lamang kapag may panibago kang kailangan.
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG MONG GAWING PANSAMANTALA ANG RESPETONG IPINAKITA MO SA ISANG TAO DAHIL PANSAMANTALA LANG ANG PANGANGAILANGAN MO SA KANYA.
+            </p>
+          </blockquote>
+
+          <h2>
+            TANDAAN MO, MAY KAPALIT ANG BAWAT GINAGAWA MO
+          </h2>
+
+          <p>
+            Kung karma ang tawag mo rito, hindi kailangang hintayin ang isang misteryosong kamalasan para makita ang posibleng epekto ng iyong mga ginagawa.
+          </p>
+
+          <p>
+            May mga natural na kahihinatnan ang mga desisyong ginagawa natin.
+          </p>
+
+          <p>
+            Amg taong paulit-ulit na sumisira sa kanyang mga pangako ay maaaring mawalan na ng tiwala ang ibang tao.
+            <br>
+            Ang taong umaabuso sa konsiderasyon ay maaaring mawalan na ng mga taong handang magbigay nito.
+            <br>
+            Ang taong nakakaalala lamang sa kapwa kapag may kailangan ay maaaring dumating sa puntong wala nang gustong tumugon sa kanyang mga pakiusap.
+          </p>
+
+          <p>
+            <strong>Hindi dahil masama na ang mga taong dating tumutulong.
+            <br>
+            Kundi dahil natuto na silang protektahan ang kanilang sarili.</strong>
+          </p>
+
+          <p>
+            Kaya habang may pagkakataon ka pang itama ang iyong pagkukulang, gawin mo.
+            <br>
+            Kung kaya mong magbayad, magbayad ka.
+            <br>
+            Kung hindi pa kaya, magkusa kang makipag-usap.
+            <br>
+            Kung hindi mo natupad ang pangako mo, matuto kang humingi ng pasensya at gumawa ng makatotohanang paraan upang maitama ito.
+          </p>
+
+          <blockquote>
+            <p>
+              HUWAG MONG HINTAYING MANGAILANGAN KA ULIT BAGO MO MAALALA ANG TAONG PINAGKAKAUTANGAN MO.
+            </p>
+          </blockquote>
+
+          <p>
+            Ang kultura ng pagtutulungan ay hindi lamang nakasalalay sa pagkakaroon ng mga taong handang tumulong.
+            <br>
+            Nakasalalay rin ito sa pagkakaroon ng mga taong marunong magpahalaga at managot kapag sila ang tinulungan.
+          </p>
+
+          <p>
+            <strong>HUWAG MONG GAWING KAPARUSAHAN SA TAONG TUMULONG SA IYO ANG KABUTIHANG IPINAKITA NIYA NOONG NANGANGAILANGAN KA.</strong>
+          </p>
+
+          <blockquote>
+            <p>
+              TANDAAN MO, MINSAN ANG TINATAWAG MONG KARMA AY HINDI KAMALASANG IPINADALA SA IYO—KUNDI ANG PAGKAWALA NG MGA TAONG IKAW MISMO ANG NAGTURO NA HUWAG KA NANG PAGTIWALAAN.
+            </p>
+          </blockquote>
+
+                </div>
+
+        <!-- ===================================
+             SOURCES / REFERENCES
+
+             PALITAN SA BAWAT BAGONG ARTICLE
+        =================================== -->
+
+                <section
+          class="article-sources"
+          aria-labelledby="sources-heading"
+        >
+
+          <h2
+            class="sources-title"
+            id="sources-heading"
+          >
+            MGA BATAYAN AT SANGGUNIAN
+          </h2>
+
+          <p>
+            <strong>OFFICIAL DATA AT FINANCIAL INCLUSION</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Bangko Sentral ng Pilipinas — 2021 Financial Inclusion Survey. Nationwide survey methodology, outstanding loans and sources of borrowing.
+              <br>
+              <a
+                href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2021/2021FISToplineReport.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2021/2021FISToplineReport.pdf
+              </a>
+            </li>
+
+            <li>
+              Bangko Sentral ng Pilipinas — 2025 Consumer Finance and Inclusion Survey.
+              <br>
+              Official report link:
+              <br>
+              <a
+                href="https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.bsp.gov.ph/Inclusive%20Finance/Financial%20Inclusion%20Reports%20and%20Publications/2025/2025CFISreport.pdf
+              </a>
+              <br>
+              Official BSP announcement published through the Philippine Information Agency:
+              <br>
+              <a
+                href="https://pia.gov.ph/press-release/bsp-survey-shows-gains-in-youth-and-womens-financial-access-formal-lending-financial-literacy/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pia.gov.ph/press-release/bsp-survey-shows-gains-in-youth-and-womens-financial-access-formal-lending-financial-literacy/
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>ECONOMIC RESEARCH AT SOCIAL CAPITAL</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Fafchamps, M. &amp; Lund, S. (2003). Risk-Sharing Networks in Rural Philippines. Journal of Development Economics, 71(2), 261–287.
+              <br>
+              <a
+                href="https://doi.org/10.1016/S0304-3878(03)00029-4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/S0304-3878(03)00029-4
+              </a>
+            </li>
+
+            <li>
+              Pajaron, M. C. (2014). Remittances, Informal Loans, and Assets as Risk-Coping Mechanisms: Evidence from Agricultural Households in Rural Philippines. University of the Philippines School of Economics, Discussion Paper No. 2014-16.
+              <br>
+              <a
+                href="https://pre.econ.upd.edu.ph/upsedp/index.php/dp/article/view/1470"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://pre.econ.upd.edu.ph/upsedp/index.php/dp/article/view/1470
+              </a>
+            </li>
+
+            <li>
+              Karaivanov, A. &amp; Kessler, A. (2018). (Dis)advantages of Informal Loans – Theory and Evidence. European Economic Review, 102, 100–128.
+              <br>
+              <a
+                href="https://doi.org/10.1016/j.euroecorev.2017.12.005"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.euroecorev.2017.12.005
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>BEHAVIORAL SCIENCE AT PSYCHOLOGICAL RESEARCH</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Gladstone, J. J., Jachimowicz, J. M., Greenberg, A. E. &amp; Galinsky, A. D. (2021). Financial Shame Spirals: How Shame Intensifies Financial Hardship. Organizational Behavior and Human Decision Processes, 167, 42–56.
+              <br>
+              <a
+                href="https://doi.org/10.1016/j.obhdp.2021.06.002"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1016/j.obhdp.2021.06.002
+              </a>
+            </li>
+
+            <li>
+              Moorhouse, M., Goode, M., Cotte, J. &amp; Widney, J. (2023). Helping Those That Hide: Anticipated Stigmatization Drives Concealment and a Destructive Cycle of Debt. Journal of Marketing Research, 60(6), 1135–1153.
+              <br>
+              <a
+                href="https://doi.org/10.1177/00222437221146521"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/10.1177/00222437221146521
+              </a>
+            </li>
+
+          </ul>
+
+          <p>
+            <strong>LEGAL NA BATAYAN</strong>
+          </p>
+
+          <ul class="sources-list">
+
+            <li>
+              Republic Act No. 386 — Civil Code of the Philippines.
+              <br>
+              Kabilang ang Articles 19–21, 1144, 1145, 1150, 1155, 1159, 1169, 1179, 1180, 1197, 1248, 1953, 1956 at 2209.
+              <br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html
+              </a>
+            </li>
+
+            <li>
+              1987 Philippine Constitution — Article III, Section 20.
+              <br>
+              <a
+                href="https://lawphil.net/consti/cons1987.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/consti/cons1987.html
+              </a>
+            </li>
+
+            <li>
+              Republic Act No. 7160 — Local Government Code of 1991, Sections 408–412, Katarungang Pambarangay.
+              <br>
+              <a
+                href="https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines — Rules on Expedited Procedures in the First Level Courts, A.M. No. 08-8-7-SC.
+              <br>
+              <a
+                href="https://sc.judiciary.gov.ph/sc-issues-rules-on-expedited-procedures-in-the-first-level-courts/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sc.judiciary.gov.ph/sc-issues-rules-on-expedited-procedures-in-the-first-level-courts/
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines — Amendments to the Rules on Expedited Procedures in the First-Level Courts, approved November 4, 2026.
+              <br>
+              <a
+                href="https://sc.judiciary.gov.ph/sc-amends-rules-on-expedited-procedures-in-the-first-level-courts/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sc.judiciary.gov.ph/sc-amends-rules-on-expedited-procedures-in-the-first-level-courts/
+              </a>
+            </li>
+
+            <li>
+              Supreme Court of the Philippines — Small Claims Resources, complete rules, downloadable forms and execution-related documents.
+              <br>
+              <a
+                href="https://sc.judiciary.gov.ph/small-claims/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://sc.judiciary.gov.ph/small-claims/
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================
+       MOBILE NAVIGATION SCRIPT
+  =================================== -->
+
+  <script>
+    const menuToggle =
+      document.querySelector(".menu-toggle");
+
+    const mainNav =
+      document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          mainNav.classList.toggle("is-open");
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        );
+      });
+
+      mainNav
+        .querySelectorAll("a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("is-open");
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+          });
+        });
+    }
+  </script>
+
+</body>
+
+</html>
